@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="Segoe UI, system-ui, sans-serif" role="img" aria-label="1. Click “More info”. 2. Click “Run anyway”">
+<rect width="340" height="300" rx="12" fill="#26272b" stroke="#f5b544" stroke-dasharray="6 5"/>
+<rect x="380" width="340" height="300" rx="12" fill="#26272b" stroke="#f5b544" stroke-dasharray="6 5"/>
+<g fill="#e8e9ec"><text x="20" y="40" font-size="17" font-weight="700">Windows protected your PC</text><text x="400" y="40" font-size="17" font-weight="700">Windows protected your PC</text></g>
+<g fill="#a9adb6" font-size="12"><foreignObject x="20" y="60" width="300" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="font:12px Segoe UI,sans-serif;color:#a9adb6">Microsoft Defender SmartScreen prevented an unrecognized app from starting.</div></foreignObject><text x="400" y="80">App: Kairos-Setup.exe</text></g>
+<text x="20" y="150" font-size="15" fill="#f5b544" text-decoration="underline">More info</text>
+<ellipse cx="90" cy="146" rx="86" ry="22" fill="none" stroke="#f5b544" stroke-width="3"/>
+<rect x="540" y="240" width="160" height="36" rx="6" fill="#f5b544"/><text x="620" y="263" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1505">Run anyway</text>
+<g fill="#e8e9ec" font-size="15" font-weight="600"><text x="20" y="325">1. Click “More info”</text><text x="380" y="325">2. Click “Run anyway”</text></g>
+<text x="20" y="285" font-size="11" fill="#a9adb6">Illustration, not a screenshot</text>
+</svg>
