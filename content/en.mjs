@@ -160,7 +160,8 @@ export default {
 <tr><td>A device code (a cryptographic digest; it doesn’t identify your hardware) and the name Windows gives the computer</td><td>The 2-device limit and one trial per device</td></tr>
 <tr><td>Plan, trial and access dates, beta codes used, referral code and who referred whom</td><td>Unlocking Pro</td></tr>
 <tr><td>Sign-in sessions (only a digest of the key) and e-mail links sent</td><td>Security</td></tr>
-<tr><td>Feedback you send, with the screenshot and diagnostics only if you tick them</td><td>Fixing problems</td></tr>
+<tr><td>A cryptographic digest of the e-mail and device that used a trial (kept even if the account is deleted)</td><td>One trial per person and device</td></tr>
+<tr><td>Feedback you send, with diagnostics only if you tick them (a screenshot is only passed on to the team)</td><td>Fixing problems</td></tr>
 <tr><td>Game requests and votes (a vote keeps a digest of the network address)</td><td>Choosing what to build</td></tr></table>
 <p>When payments open, Paddle will be the seller and will handle payment data; Kairos will keep the subscription’s identifier and state.</p>
 <h2>Feedback</h2><p>Nothing is sent unless you click. Diagnostics are shown first and never include page content, names or passwords.</p>

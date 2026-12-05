@@ -160,7 +160,8 @@ export default {
 <tr><td>Um código do aparelho (um resumo criptográfico; não identifica as peças do computador) e o nome que o Windows dá a ele</td><td>Limite de 2 aparelhos e um teste por aparelho</td></tr>
 <tr><td>Plano, datas do teste e do acesso, códigos beta usados, código de indicação e quem indicou quem</td><td>Liberar o Pro</td></tr>
 <tr><td>Sessões de acesso (somente o resumo da chave) e links de e-mail enviados</td><td>Segurança</td></tr>
-<tr><td>Comentários que você enviar, com a captura de tela e o diagnóstico só se você marcar</td><td>Corrigir problemas</td></tr>
+<tr><td>Um resumo criptográfico do e-mail e do aparelho que já usaram o teste (fica mesmo se a conta for excluída)</td><td>Um teste por pessoa e aparelho</td></tr>
+<tr><td>Comentários que você enviar, com o diagnóstico só se você marcar (a captura de tela é apenas repassada à equipe)</td><td>Corrigir problemas</td></tr>
 <tr><td>Pedidos de jogos e votos (o voto guarda um resumo do endereço de rede)</td><td>Escolher o que fazer</td></tr></table>
 <p>Quando o pagamento abrir, a Paddle será a vendedora e tratará os dados de pagamento; o Kairos guardará o identificador e a situação da assinatura.</p>
 <h2>Comentários</h2><p>Nada é enviado sem você clicar. O diagnóstico é mostrado antes e nunca inclui o conteúdo de páginas, nomes ou senhas.</p>
