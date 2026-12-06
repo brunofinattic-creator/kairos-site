@@ -1,6 +1,6 @@
 {
   "name": "Kairos",
-  "api": "",
+  "api": "https://kairos-api.kairos-browser.workers.dev",
   "discord": "",
   "noindex": true,
   "releases": "brunofinattic-creator/kairos-releases"
