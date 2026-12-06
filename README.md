@@ -2,7 +2,7 @@
 
 Static, no dependencies: `node build.mjs` writes `dist/` (Portuguese at the root, English under
 `en/`) and fails on a missing translation, a broken link or a forbidden word. A push to `main`
-publishes it with GitHub Pages.
+publishes it with GitHub Pages (also deployed to Cloudflare Pages, project `kairos-browser`: `npx wrangler pages deploy dist --project-name kairos-browser --branch main --force`).
 
 `site.config.json`:
 
