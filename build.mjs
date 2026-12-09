@@ -4,6 +4,7 @@
 //   node build.mjs
 // The Paddle client-side token is never committed: leave `paddle.token` empty in
 // site.config.json and pass it at deploy time with PADDLE_CLIENT_TOKEN (and PADDLE_ENV).
+// A local test against the server's runner: SITE_API=http://127.0.0.1:8787.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,6 +18,13 @@ const releases = `https://github.com/${config.releases}/releases`
 // Trademarks that aren't ours.
 const FORBIDDEN = /pok[eé]\s?mon/i
 const problems = []
+
+// The Kairos server the pages call. SITE_API overrides it for a local test
+// (http://127.0.0.1:8787, the server's local runner); never committed.
+const api = process.env.SITE_API || config.api || ''
+if (api && !/^https:\/\/[^/]+$|^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(api)) {
+  problems.push(`api must be an https origin (or a local http one), not ${api}`)
+}
 
 const paddle = {
   environment: process.env.PADDLE_ENV || config.paddle?.environment || 'sandbox',
@@ -197,7 +205,7 @@ ${body}
   }
   const data = {
     releases: config.releases,
-    api: config.api,
+    api,
     lang: content.lang,
     strings: s.js,
     ...(slug === 'buy' && paddle.token ? { paddle } : {}),
@@ -323,5 +331,5 @@ const bytes = written
 console.log(
   `Built ${slugs.length * 2} pages into dist/ (${Math.round(bytes / 1024)} KB in all; Paddle: ${
     paddle.token ? paddle.environment : 'no token, purchases closed'
-  })`,
+  }; server: ${api || 'none'})`,
 )

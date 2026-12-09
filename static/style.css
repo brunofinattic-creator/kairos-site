@@ -295,3 +295,8 @@ footer.site nav a:hover, footer.site nav a[aria-current='page'] { color: var(--a
   .brand { font-size: 19px; }
   .btn-lg { width: 100%; }
 }
+/* VIP key pages (comprar, recuperar): forms and the key shown once. */
+.form { display: grid; gap: 10px; max-width: 420px; margin: 12px 0; }
+.form .btn { justify-self: start; }
+.key-box { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 6px; }
+.key { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 1.15rem; letter-spacing: 0.04em; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--panel); user-select: all; overflow-wrap: anywhere; }

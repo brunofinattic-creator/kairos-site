@@ -34,12 +34,25 @@ missing (browser screens, to be taken from a test instance with fake data): `tab
 `kairos/docs/design/battle-center/*-pt-BR.png` (fixture data), cropped and encoded with
 `ffmpeg -i in.png -vf crop=W:H:X:Y -c:v libwebp -quality 78 out.webp`.
 
-Checkout (`comprar.html`): Paddle's default payment link should point at
-`https://<site>/comprar`; Paddle appends `?_ptxn=txn_…` for the transaction the Kairos server
-created. The page shows the purchase summary first and opens Paddle.js's overlay on click.
+VIP purchase (`comprar.html` / `en/buy.html`, plan: `kairos/docs/plans/licensing.md` §3.2): the
+page makes a random claim secret, sends only its SHA-256 to `POST /v1/vip/purchase`, opens Paddle's
+overlay for the transaction the server created, then asks `POST /v1/vip/claim` with the secret until
+the key is ready and shows it once (with Copy). The order is kept in `localStorage` for 7 days, so
+coming back to the page shows a paid key again. `?renew=<licence id>` (from the app's Renew button)
+renews instead: no new key. Paddle's default payment link can point at this page; a `?_ptxn` it
+adds is ignored.
+
+Lost key (`recuperar.html` / `en/recover.html`): the e-mail form asks `POST /v1/vip/recover` (always
+the same answer); the e-mailed link `#t=…` makes a new key once (`/v1/vip/recover/confirm`). The
+"Paddle receipt" form (`/v1/vip/recover/receipt`) works only while the server has no e-mail set up.
+
+Local test: run the Kairos server (`npm run server` in `kairos`, port 8787), then
+`SITE_API=http://127.0.0.1:8787 PADDLE_CLIENT_TOKEN=test_… node build.mjs` and
+`python -m http.server 5500 -d dist`, and open `http://127.0.0.1:5500/comprar.html` (the server
+answers CORS for that origin by default). Don't commit a build made this way.
 
 Before launch: legal review of `termos`, `privacidade` and `reembolso` (marked PENDING REVIEW), fill
 the controller, contact e-mail and governing law (the `[…]` placeholders in both languages), confirm
 prices and the refund text, add the screenshots and videos, set `noindex` to false. A custom domain:
 add a `CNAME` file to `static/` and set it in the repository's Pages settings (and in the app's
-`SITE_CHECKOUT_ORIGINS`).
+`SITE_ORIGINS`, `src/shared/payment.ts`, and the server's `SITE_ORIGIN`).

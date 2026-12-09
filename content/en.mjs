@@ -32,8 +32,21 @@ export default {
       voted: 'Voted',
       votes: 'votes',
       checkoutOpening: 'Opening the payment…',
-      checkoutError:
-        "Couldn't open the payment. Check your connection and try again, or go back to Kairos and click Buy VIP again.",
+      checkoutError: "Couldn't open the payment. Check your connection and try again.",
+      checkoutUnavailable: "Purchases aren't available right now. Please try later.",
+      checkoutRenewUnknown: "We couldn't find the licence to renew. You can buy a new one.",
+      checkoutRevoked: 'This licence was refunded and cannot be renewed. You can buy a new one.',
+      checkoutBusy: 'Too many tries. Wait a few minutes and try again.',
+      checkoutSlow: "Paddle hasn't confirmed it yet. Keep this page open, or come back to it in this browser later.",
+      until: 'until {date}',
+      copied: 'Copied!',
+      copyFailed: 'Select the key and copy it with Ctrl+C.',
+      recoverSent: 'If this e-mail bought Kairos VIP, a link arrives in a moment. It works for 30 minutes, once. Check your spam folder too.',
+      recoverBadEmail: 'Check the e-mail you typed.',
+      recoverLinkGone: 'This link has expired or was already used. Ask for another one below.',
+      recoverNotFound: "We couldn't find a purchase with this e-mail and this code.",
+      recoverByEmail: 'Recovery now works with the e-mail link, in the form above.',
+      recoverError: "Couldn't reach the server. Try again in a moment.",
     },
   },
   nav: [
@@ -44,13 +57,19 @@ export default {
   ],
   footerNav: ['download', 'changelog', 'games', 'creators', 'contact', 'terms', 'privacy', 'refunds'],
 
-  checkoutClosed: `<div class="callout">{icon:lock}<p><strong>Purchases are not open yet.</strong> A small beta with a few players comes first; when sales open, it is announced on Discord and the <strong>Buy VIP</strong> button shows up in Kairos. Nothing is charged today.</p></div>
+  checkoutClosed: `<div class="callout">{icon:lock}<p><strong>Purchases are not open yet.</strong> A small beta with a few players comes first; when sales open, it is announced on Discord. Nothing is charged today.</p></div>
 <h2>How it will work</h2>
-<ol><li>In Kairos, open <strong>Settings → Account → Kairos VIP</strong> and click <strong>Buy VIP</strong>.</li><li>The payment opens in your browser, on this page, with Paddle's checkout.</li><li>Once Paddle confirms it, the licence key appears in Kairos by itself and VIP turns on for this PC.</li></ol>`,
+<ol><li>On this page, click <strong>Continue to payment</strong> and pay with Paddle's secure checkout.</li><li>Your licence key shows up here as soon as Paddle confirms it (and arrives by e-mail once sending is on).</li><li>In Kairos, open <strong>Settings → Account</strong>, paste the key and click <strong>Activate</strong>.</li></ol>`,
   checkoutOpen: `{sandbox}<div id="checkout" class="checkout">
-<div data-state="start"><div class="callout">{icon:arrow}<p><strong>Buying starts in Kairos.</strong> Open <strong>Settings → Account → Kairos VIP</strong> and click <strong>Buy VIP</strong>. Kairos opens this page with your order, and the key goes straight back to it after payment.</p></div></div>
-<div data-state="ready" hidden><div class="callout">{icon:shield}<p>Your order is ready. Check the summary below, then open Paddle's secure payment. The final amount is shown in the checkout before you confirm.</p></div><p><button class="btn btn-lg" id="pay" type="button">{icon:lock}Continue to payment</button></p><p class="note" id="pay-status" role="status"></p></div>
-<div data-state="done" hidden><div class="callout ok">{icon:check}<p><strong>Payment sent. Thank you!</strong> Go back to Kairos: the key appears in <strong>Settings → Account → Kairos VIP</strong> as soon as Paddle confirms it, usually within a minute. Keep the receipt Paddle e-mailed you: its transaction code (txn_…) lets you recover the key.</p></div></div>
+<div data-state="start"><div class="callout">{icon:shield}<p><span data-mode="buy">Pay with Paddle's secure checkout. Your licence key shows up <strong>on this page</strong> right after payment; the final amount is shown in the checkout before you confirm.</span><span data-mode="renew" hidden><strong>Renewal:</strong> 12 more months for your current licence. The key stays the same; after paying, click <strong>Check now</strong> in Kairos.</span></p></div><p><button class="btn btn-lg" id="pay" type="button">{icon:lock}Continue to payment</button></p><p class="note" id="pay-status" role="status"></p></div>
+<div data-state="waiting" hidden><div class="callout">{icon:refresh}<p><strong>Confirming the payment…</strong> It usually takes a few seconds. Don't close this page.</p></div><p class="note" id="wait-status" role="status"></p></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Payment confirmed. Thank you!</strong> This is your licence key:</p></div>
+<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copy key</button></p><p class="note" id="copy-status" role="status"></p>
+<ol><li>In Kairos, open <strong>Settings → Account</strong>.</li><li>Paste the key in <strong>Licence key</strong> and click <strong>Activate</strong>.</li></ol>
+<p class="note">Keep the key somewhere safe: it works on 1 PC at a time. Lost it? Use <a href="{page:recover}">Recover your key</a> with the purchase e-mail.</p></div>
+<div data-state="renewed" hidden><div class="callout ok">{icon:check}<p><strong>Renewal confirmed. Thank you!</strong> Your VIP now runs <span id="renewed-until"></span>. In Kairos, click <strong>Check now</strong> in Settings → Account.</p></div></div>
+<div data-state="gone" hidden><div class="callout">{icon:key}<p><strong>Payment confirmed.</strong> The key can no longer be shown here (the time ran out or it was replaced). Get a new key from <a href="{page:recover}">Recover your key</a> with the purchase e-mail.</p></div></div>
+<div data-state="failed" hidden><div class="callout">{icon:lock}<p><strong>The payment wasn't completed.</strong> Nothing was charged for this order.</p></div><p><button class="btn" id="pay-again" type="button">Try again</button></p></div>
 <noscript><p class="callout">{icon:lock}The payment needs JavaScript on this page.</p></noscript>
 </div>`,
 
@@ -216,7 +235,7 @@ export default {
 <p>{icon:lock}<span>Paid through Paddle; Kairos never sees your card</span></p>
 </div>
 <div class="howbuy">
-<div class="callout">{icon:lock}<p><strong>Sales are not open yet.</strong> A small beta with a few players comes first. When they open, buying starts in Kairos (<strong>Settings → Account → Kairos VIP</strong>), the payment opens in your browser and the key arrives in the app by itself. It will be announced on Discord. <a href="{page:buy}">How buying works</a></p></div>
+<div class="callout">{icon:lock}<p><strong>Sales are not open yet.</strong> A small beta with a few players comes first. When they open, you buy here on the site, with Paddle's checkout, and the key shows on screen right after payment. It will be announced on Discord. <a href="{page:buy}">How buying works</a></p></div>
 <p class="note">The places-left count is updated by hand. Prices in Brazilian reais (BRL); the final amount is shown in the checkout before you pay. <a href="{page:refunds}">Refunds</a> · <a href="{page:terms}">Terms</a></p>
 </div>
 </div>
@@ -226,12 +245,12 @@ export default {
 <div class="wrap">
 <header class="section-head"><p class="kicker">Licence</p><h2>How the licence works</h2><p>No account, no password: one licence key, kept on your PC.</p></header>
 <div class="cards">
-<div class="card"><h3>{icon:key}Licence key</h3><p>After payment, the key appears in Kairos and is saved, encrypted, on this PC. Keep Paddle's receipt.</p></div>
-<div class="card"><h3>{icon:pc}1 PC at a time</h3><p>New PC? Click <strong>Deactivate this PC</strong>, or just activate the key on the new one: the old one is deactivated by itself. Up to 3 moves every 30 days.</p></div>
+<div class="card"><h3>{icon:key}Licence key</h3><p>After payment, the key shows on the purchase page. Paste it in Settings → Account in Kairos. Keep the key and Paddle's receipt.</p></div>
+<div class="card"><h3>{icon:pc}1 PC at a time</h3><p>New PC? Click <strong>Deactivate this PC</strong>, or just activate the key on the new one: the old one is deactivated by itself. 1 move every 30 days.</p></div>
 <div class="card"><h3>{icon:offline}Offline</h3><p>Kairos checks the licence when it starts and once a day. Without a connection, VIP keeps working for up to 7 days.</p></div>
 <div class="card wide"><h3>{icon:calendar}When VIP expires</h3><p>The VIP analysis locks, but <strong>nothing is deleted</strong>. Battles captured while VIP was active stay fully viewable, with CSV, forever. New battles keep being saved and show in full if you renew. The browser stays free. Kairos reminds you 30, 7 and 1 day before.</p></div>
 <div class="card"><h3>{icon:refresh}Manual renewal</h3><p>We never charge you on our own. You renew if you want to, at the price published that day.</p></div>
-<div class="card"><h3>{icon:undo}Lost your key?</h3><p>In Kairos, use the purchase e-mail and the transaction code from the receipt (txn_…). You get a new key; the old one stops working.</p></div>
+<div class="card"><h3>{icon:undo}Lost your key?</h3><p>On <a href="{page:recover}">Recover your key</a>, type the purchase e-mail and get a link for a new key. The old one stops activating new PCs.</p></div>
 <div class="card"><h3>{icon:shield}7-day refund <span class="pending">PENDING REVIEW</span></h3><p>A 7-day right of withdrawal. A refund deactivates the licence; your battles stay on your PC. <a href="{page:refunds}">Details</a></p></div>
 <div class="card"><h3>{icon:chat}Community support</h3><p>Questions and problems go to Discord. This is a personal project: there is no one-to-one support or response time.</p></div>
 </div>
@@ -259,8 +278,8 @@ export default {
 <details><summary>Do I have to pay to use the browser?</summary><p>No. The browser, profiles, idle mode, mosaic, taught fields, alerts and battle capture are free forever. VIP is only for the Battle Center analysis.</p></details>
 <details><summary>Does VIP renew by itself?</summary><p>No. It is one payment for 12 months. At the end you choose whether to renew, at the price published that day. The founding offer only covers the first year.</p></details>
 <details><summary>What happens when VIP expires?</summary><p>The analysis locks until you renew, but nothing is deleted. Battles captured while VIP was active stay fully viewable, with CSV. The browser and battle capture keep working.</p></details>
-<details><summary>Can I use it on two PCs?</summary><p>One PC at a time. To switch, deactivate it on the old PC or just activate the key on the new one (up to 3 moves every 30 days).</p></details>
-<details><summary>I lost my key. What now?</summary><p>In Settings → Account → Kairos VIP, use “Lost your key?” with the purchase e-mail and the transaction code (txn_…) from Paddle's receipt. A new key is created and the old one stops working.</p></details>
+<details><summary>Can I use it on two PCs?</summary><p>One PC at a time. To switch, deactivate it on the old PC or just activate the key on the new one (1 move every 30 days).</p></details>
+<details><summary>I lost my key. What now?</summary><p>On <a href="{page:recover}">Recover your key</a> (or “Lost your key?” in Settings → Account), type the purchase e-mail: a link arrives that makes a new key. The old one stops activating new PCs; the PC already activated keeps working.</p></details>
 <details><summary>Can I get a refund?</summary><p>Yes: a 7-day right of withdrawal from the purchase <span class="pending">PENDING REVIEW</span>. A refund deactivates the licence and leaves your battles alone. See <a href="{page:refunds}">refunds</a>.</p></details>
 <details><summary>How do I pay?</summary><p>Through Paddle's checkout; Paddle is the reseller that sells and bills Kairos VIP. The available payment methods are shown in the checkout. Kairos never sees your card details.</p></details>
 <details><summary>Google sign-in doesn't work in Kairos</summary><p>Google refuses sign-in in some browsers that aren't Chrome. Kairos never pretends to be Chrome or copies cookies from another browser, so it doesn't always work. When the game has an e-mail and password login, use that; Kairos explains this in its toolbar when it happens.</p></details>
@@ -317,7 +336,7 @@ export default {
 <ul>
 <li><strong>Price:</strong> {price:standard} for 12 months. Founding offer: {price:founding} for the first 12 months, only for the first {slots:foundingSlots} paid purchases (not for life). The checkout shows your price before you confirm.</li>
 <li><strong>No automatic renewal.</strong> One payment; renewing is a new purchase, at the price published that day.</li>
-<li><strong>1 PC at a time</strong>, with up to 3 moves every 30 days.</li>
+<li><strong>1 PC at a time</strong>, with 1 move every 30 days.</li>
 <li><strong>When it expires:</strong> the analysis locks, nothing is deleted; battles captured while VIP was active stay viewable, with CSV.</li>
 <li><strong>Refunds:</strong> a 7-day right of withdrawal <span class="pending">PENDING REVIEW</span>.</li>
 <li><strong>Support:</strong> only through the community on Discord, with no response time.</li>
@@ -325,6 +344,27 @@ export default {
 </ul>
 <p class="note">Please also read the <a href="{page:terms}">terms</a>, <a href="{page:privacy}">privacy</a> and <a href="{page:refunds}">refunds</a> pages (drafts under review).</p>
 </section>`,
+    },
+
+    recover: {
+      file: 'recover.html',
+      nav: 'Recover your key',
+      title: 'Recover your Kairos VIP key',
+      description: 'Get a new Kairos VIP key with your purchase e-mail.',
+      body: `<h1>Recover your key</h1>
+<p class="lead">Type the e-mail you bought with. If it bought Kairos VIP, you get a link that makes a new key.</p>
+<div id="recover" class="checkout">
+<div data-state="ask"><form id="recover-form" class="form"><label for="recover-email">Purchase e-mail</label><input id="recover-email" name="email" type="email" autocomplete="email" required maxlength="254"><button class="btn" type="submit">{icon:undo}Send link</button></form><p class="note" id="recover-status" role="status"></p></div>
+<div data-state="confirm" hidden><div class="callout">{icon:key}<p><strong>Almost there.</strong> Click to make your new key. The old key stops activating new PCs; the PC where VIP is already active keeps working.</p></div><p><button class="btn btn-lg" id="recover-confirm" type="button">{icon:key}Make a new key</button></p><p class="note" id="confirm-status" role="status"></p></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Done.</strong> This is your new key:</p></div>
+<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copy key</button></p><p class="note" id="copy-status" role="status"></p>
+<p>In Kairos, open <strong>Settings → Account</strong>, paste the key and click <strong>Activate</strong>. It is shown only once: keep it.</p></div>
+<noscript><p class="callout">{icon:lock}This page needs JavaScript.</p></noscript>
+</div>
+<details id="receipt"><summary>No e-mail? Use Paddle's receipt</summary>
+<p>Until e-mail sending is on, use the purchase e-mail and the transaction code (txn_…) from the receipt Paddle sent you.</p>
+<form id="receipt-form" class="form"><label for="receipt-email">Purchase e-mail</label><input id="receipt-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="receipt-txn">Transaction code</label><input id="receipt-txn" name="transactionId" type="text" required maxlength="80" placeholder="txn_…" spellcheck="false"><button class="btn" type="submit">Make a new key</button></form><p class="note" id="receipt-status" role="status"></p>
+</details>`,
     },
 
     changelog: {
@@ -395,7 +435,7 @@ export default {
 <h2>3. Games</h2><p>Kairos does not click, type or play for you: it only reads what the game shows. Every game has its own rules, including about several accounts; following them is your responsibility. Kairos depends on what each game shows on screen, and a change in a game can put features out of action until they are fixed.</p>
 <h2>4. Kairos VIP</h2>
 <ul><li>VIP unlocks the Battle Center analysis described in the <a href="index.html#compare">Free and VIP table</a>, for 12 months from the payment's confirmation.</li><li>It is a single payment. There is no automatic renewal: renewing is a new purchase, at the price published that day. Renewing early adds 12 months to the time left.</li><li>Founding offer: {price:founding} for the first 12 months, only for the first {slots:foundingSlots} paid purchases. It is not for life and does not guarantee a discounted renewal.</li><li>We don't promise future features. VIP gives access to what is described at the time of purchase.</li></ul>
-<h2>5. Licence</h2><ul><li>The licence key is personal and works on 1 PC at a time, with up to 3 moves every 30 days.</li><li>Reselling, sharing or publishing the key, or getting around the licensing, is not allowed. A licence used that way may be deactivated <span class="ph">[procedure to be defined]</span>.</li></ul>
+<h2>5. Licence</h2><ul><li>The licence key is personal and works on 1 PC at a time, with 1 move every 30 days.</li><li>Reselling, sharing or publishing the key, or getting around the licensing, is not allowed. A licence used that way may be deactivated <span class="ph">[procedure to be defined]</span>.</li></ul>
 <h2>6. Expiry and refunds</h2><p>When VIP expires, the analysis locks and nothing is deleted: battles captured while VIP was active stay fully viewable, with CSV. A refund or chargeback deactivates the licence; the data on your PC is not touched. See the <a href="{page:refunds}">refund policy</a>.</p>
 <h2>7. Payment</h2><p>Kairos VIP is sold by Paddle (Paddle.com), acting as reseller (merchant of record) and handling billing, receipts and sales taxes. Paddle's buyer terms also apply to the purchase <span class="ph">[link to be confirmed]</span>.</p>
 <h2>8. Support</h2><p>Support is only through the community on Discord. There is no one-to-one support, response time, private installation help or custom development.</p>
@@ -415,10 +455,10 @@ export default {
 <h2>What the Kairos server keeps if you buy VIP</h2>
 <table><tr><th>Data</th><th>Why</th></tr>
 <tr><td>A cryptographic digest of the licence key (never the key itself)</td><td>To recognise your licence</td></tr>
-<tr><td>A cryptographic digest of the purchase e-mail, read from Paddle</td><td>To recover the key together with the transaction code</td></tr>
+<tr><td>A cryptographic digest of the purchase e-mail, read from Paddle (deleted 12 months after the licence ends or is refunded)</td><td>To send the key recovery link</td></tr>
 <tr><td>Paddle transaction and customer codes, amount, currency, dates and status (paid, refunded, charged back)</td><td>To grant, renew or deactivate VIP</td></tr>
-<tr><td>A PC code (a cryptographic digest; it doesn't identify the computer's hardware), activation dates and PC moves</td><td>The 1-PC-at-a-time and 3-moves-in-30-days limits</td></tr>
-<tr><td>Purchases started from the app (only a digest of the secret kept by the app)</td><td>To deliver the key to the app that paid</td></tr></table>
+<tr><td>A PC code (a cryptographic digest; it doesn't identify the computer's hardware), activation dates and PC moves, and the PC's name if you let Kairos send it</td><td>The 1-PC-at-a-time and 1-move-in-30-days limits; the free trial once per PC</td></tr>
+<tr><td>Purchases started on this site (only a digest of a secret kept in your browser) and, for 7 days, the encrypted key for the purchase page</td><td>To show the key only to whoever paid</td></tr></table>
 <p>No card data ever passes through Kairos. Paddle is the reseller and handles payment data under its own privacy policy.</p>
 <h2>Other things that reach the server</h2>
 <ul><li><strong>Feedback</strong> you send, with diagnostics and a screenshot only if you tick them. Everything is shown before sending and passed on to a private Discord channel.</li><li><strong>Game requests and votes</strong> on this site (a vote keeps a digest of the network address).</li></ul>
