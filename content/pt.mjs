@@ -30,7 +30,7 @@ export default {
     journey: [
       '<strong>Pague</strong> neste site',
       '<strong>Copie</strong> sua chave',
-      '<strong>Cole</strong> no Kairos → Configurações (Settings) → Conta (Account)',
+      '<strong>Cole</strong> no Kairos: <strong>Ativar código</strong>, no pé da barra lateral',
     ],
     js: {
       latest: 'Versão {version} · Windows 10 e 11',
@@ -56,11 +56,11 @@ export default {
       until: 'até {date}',
       copy: 'Copiar chave',
       copied: 'Copiada!',
-      copyDone: 'Chave copiada. Agora cole no Kairos → Configurações (Settings) → Conta (Account).',
+      copyDone: 'Chave copiada. Agora, no Kairos, clique em Ativar código no pé da barra lateral e cole.',
       copyFailed: 'Não deu para copiar automaticamente. Selecione a chave e aperte Ctrl+C.',
       saved: 'Chave salva como kairos-vip-key.txt na sua pasta de downloads.',
       txtTitle: 'Chave de licença Kairos VIP',
-      txtHow: 'Para ativar: abra o Kairos → Configurações (Settings) → Conta (Account), cole a chave em "Chave de licença" e clique em Ativar. Funciona em 1 PC por vez (1 troca a cada 30 dias).',
+      txtHow: 'Para ativar: no Kairos, clique em "Ativar código" no pé da barra lateral (abre Configurações → Conta), cole a chave e clique em Ativar. Funciona em 1 PC por vez (1 troca a cada 30 dias).',
       txtLost: 'Perdeu? Receba uma chave nova em {url} com o e-mail da compra e o código da transação do recibo da Paddle.',
       txtPrivate: 'Guarde este arquivo só para você: quem tiver a chave pode usar o seu VIP.',
       recoverSending: 'Enviando…',
@@ -129,7 +129,7 @@ export default {
 <div class="callout warn" data-mail="off">{icon:lock}<p><strong>Aparece só uma vez e não vai por e-mail.</strong> Copie ou baixe agora: se fechar esta página, você perde a chave.</p></div>
 <div class="callout" data-mail="on" hidden>{icon:check}<p>Também mandamos a chave para o seu e-mail. Guarde mesmo assim: esta página mostra a chave só uma vez.</p></div>`,
   openKairos: `<section class="open-kairos" aria-labelledby="open-kairos"><h2 id="open-kairos">Agora abra o Kairos</h2>
-<ol><li>No Kairos, clique em <strong>Configurações (Settings)</strong>, a engrenagem, e abra <strong>Conta (Account)</strong>.</li><li>Cole a chave em <strong>Chave de licença</strong> e clique em <strong>Ativar</strong>.</li></ol>
+<ol><li>No Kairos, clique em <strong>Ativar código</strong>, no pé da barra lateral. Ele abre Configurações → Conta no campo da chave.</li><li>Cole a chave e clique em <strong>Ativar</strong>.</li></ol>
 <p class="note">Ainda não tem o Kairos? <a href="{page:download}">Baixe aqui</a>, grátis para Windows 10 e 11, e depois cole a chave.</p></section>`,
 
   pages: {
@@ -292,7 +292,7 @@ export default {
 <div class="wrap">
 <header class="section-head"><p class="kicker">Licença</p><h2>Como a licença funciona</h2><p>Sem conta, sem senha: uma chave de licença, guardada no seu PC.</p></header>
 <div class="cards">
-<div class="card"><h3>{icon:key}Chave de licença</h3><p>Depois do pagamento, a chave aparece na página da compra. Cole-a em Configurações (Settings) → Conta (Account) no Kairos. Guarde a chave e o recibo da Paddle.</p></div>
+<div class="card"><h3>{icon:key}Chave de licença</h3><p>Depois do pagamento, a chave aparece na página da compra. Cole-a no Kairos com <strong>Ativar código</strong>, no pé da barra lateral. Guarde a chave e o recibo da Paddle.</p></div>
 <div class="card"><h3>{icon:pc}1 PC por vez</h3><p>Trocou de PC? Clique em <strong>Desativar neste PC</strong>, ou só ative a chave no novo: o antigo é desativado automaticamente. 1 troca a cada 30 dias.</p></div>
 <div class="card"><h3>{icon:offline}Sem internet</h3><p>O Kairos confere a licença ao abrir e uma vez por dia. Sem conexão, o VIP continua por até 14 dias; a partir do 7º dia, o Kairos pede para você conectar.</p></div>
 <div class="card wide"><h3>{icon:calendar}Quando o VIP vence</h3><p>A Central de Batalhas fica bloqueada, mas <strong>nada é apagado</strong>. A captura continua guardando suas lutas, e todo o histórico volta a abrir se você renovar. O navegador continua grátis. O Kairos avisa 30, 7 e 1 dia antes.</p></div>

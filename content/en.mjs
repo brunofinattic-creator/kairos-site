@@ -28,7 +28,7 @@ export default {
     journey: [
       '<strong>Pay</strong> on this site',
       '<strong>Copy</strong> your key',
-      '<strong>Paste</strong> it in Kairos → Settings → Account',
+      '<strong>Paste</strong> it in Kairos: <strong>Activate code</strong>, bottom of the sidebar',
     ],
     js: {
       latest: 'Version {version} · Windows 10 and 11',
@@ -54,11 +54,11 @@ export default {
       until: 'until {date}',
       copy: 'Copy key',
       copied: 'Copied!',
-      copyDone: 'Key copied. Now paste it in Kairos → Settings → Account.',
+      copyDone: 'Key copied. Now, in Kairos, click Activate code at the bottom of the sidebar and paste it.',
       copyFailed: "Couldn't copy automatically. Select the key and press Ctrl+C.",
       saved: 'Saved as kairos-vip-key.txt in your downloads folder.',
       txtTitle: 'Kairos VIP licence key',
-      txtHow: 'To activate: open Kairos → Settings → Account, paste the key in "Licence key" and click Activate. It works on 1 PC at a time (1 move every 30 days).',
+      txtHow: 'To activate: in Kairos, click "Activate code" at the bottom of the sidebar (it opens Settings → Account), paste the key and click Activate. It works on 1 PC at a time (1 move every 30 days).',
       txtLost: 'Lost it? Get a new key at {url} with the e-mail you paid with and the transaction code from Paddle\'s receipt.',
       txtPrivate: 'Keep this file private: anyone with the key can use your VIP.',
       recoverSending: 'Sending…',
@@ -126,7 +126,7 @@ export default {
 <div class="callout warn" data-mail="off">{icon:lock}<p><strong>Shown only once, and not e-mailed.</strong> Copy it or download it now: closing this page loses it.</p></div>
 <div class="callout" data-mail="on" hidden>{icon:check}<p>We also e-mailed the key to you. Keep it anyway: this page shows it only once.</p></div>`,
   openKairos: `<section class="open-kairos" aria-labelledby="open-kairos"><h2 id="open-kairos">Now open Kairos</h2>
-<ol><li>In Kairos, click <strong>Settings</strong> (the gear) and open <strong>Account</strong>.</li><li>Paste the key in <strong>Licence key</strong> and click <strong>Activate</strong>.</li></ol>
+<ol><li>In Kairos, click <strong>Activate code</strong> at the bottom of the sidebar. It opens Settings → Account on the key field.</li><li>Paste the key and click <strong>Activate</strong>.</li></ol>
 <p class="note">No Kairos yet? <a href="{page:download}">Download it</a>, free for Windows 10 and 11, then paste the key.</p></section>`,
 
   pages: {
@@ -289,7 +289,7 @@ export default {
 <div class="wrap">
 <header class="section-head"><p class="kicker">Licence</p><h2>How the licence works</h2><p>No account, no password: one licence key, kept on your PC.</p></header>
 <div class="cards">
-<div class="card"><h3>{icon:key}Licence key</h3><p>After payment, the key shows on the purchase page. Paste it in Settings → Account in Kairos. Keep the key and Paddle's receipt.</p></div>
+<div class="card"><h3>{icon:key}Licence key</h3><p>After payment, the key shows on the purchase page. Paste it in Kairos with <strong>Activate code</strong>, at the bottom of the sidebar. Keep the key and Paddle's receipt.</p></div>
 <div class="card"><h3>{icon:pc}1 PC at a time</h3><p>New PC? Click <strong>Deactivate this PC</strong>, or just activate the key on the new one: the old one is deactivated automatically. 1 move every 30 days.</p></div>
 <div class="card"><h3>{icon:offline}Offline</h3><p>Kairos checks the licence when it starts and once a day. Without a connection, VIP keeps working for up to 14 days; from day 7, Kairos asks you to connect.</p></div>
 <div class="card wide"><h3>{icon:calendar}When VIP expires</h3><p>The Battle Center locks, but <strong>nothing is deleted</strong>. Capture keeps saving your battles, and your whole history opens again if you renew. The browser stays free. Kairos reminds you 30, 7 and 1 day before.</p></div>
