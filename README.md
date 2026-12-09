@@ -2,8 +2,8 @@
 
 Static, no dependencies: `node build.mjs` writes `dist/` (Portuguese at the root, English under
 `en/`) and fails on a missing translation, a broken link or anchor, an unknown `{token}`, a bad
-Paddle setting or a forbidden word. A push to `main` publishes it with GitHub Pages (also deployed
-to Cloudflare Pages, project `kairos-browser`: `npx wrangler pages deploy dist --project-name kairos-browser --branch main --force`).
+Paddle setting or a forbidden word. Hosted only on Cloudflare Pages (project `kairos-browser`, domain https://kairosbrowser.com;
+there is no GitHub Pages workflow): `npx wrangler pages deploy dist --project-name kairos-browser --branch main`.
 **Not launched yet: don't push or deploy without Bruno's go-ahead.**
 
 Pages: `content/pt.mjs` and `content/en.mjs` (same keys, same section ids; each page has its own
@@ -13,13 +13,14 @@ game requests). Fonts (Inter, Space Grotesk, OFL) are self-hosted in `static/fon
 
 `site.config.json`:
 
+- `origin`: the site's absolute address, used for canonical, hreflang and og:url.
 - `api`: the Kairos server. Empty: the game request form is closed.
 - `discord`: the invite link. Empty: the site says it is coming.
 - `noindex`: keeps search engines away (robots meta on every page and a `Disallow: /` robots.txt)
   until launch.
 - `releases`: the repository the download buttons read.
 - `contactEmail`: the official / data-protection contact, shown only on the legal pages through
-  `{email}` (support is Discord only). Change it here when the domain's e-mail exists.
+  `{email}` (support is Discord only). 
 - `vip`: the price in BRL (`standard`, R$49,90 for 12 months; there is no founding offer).
 - `paddle`: `environment` (`sandbox` or `production`) and the client-side `token`. **Keep the token
   empty in git**; pass it when building for a deploy: `PADDLE_CLIENT_TOKEN=test_… node build.mjs`
@@ -54,6 +55,5 @@ answers CORS for that origin by default). Don't commit a build made this way.
 
 Before launch: legal review of `termos`, `privacidade` and `reembolso` (marked PENDING REVIEW), fill
 the controller, contact e-mail and governing law (the `[…]` placeholders in both languages), confirm
-prices and the refund text, add the screenshots and videos, set `noindex` to false. A custom domain:
-add a `CNAME` file to `static/` and set it in the repository's Pages settings (and in the app's
-`SITE_ORIGINS`, `src/shared/payment.ts`, and the server's `SITE_ORIGIN`).
+prices and the refund text, add the screenshots and videos, set `noindex` to false. The domain is
+set in Cloudflare Pages (and in the app's `SITE_ORIGINS`, `src/shared/payment.ts`, and the server's `SITE_ORIGIN`).
