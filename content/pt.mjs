@@ -50,6 +50,8 @@ export default {
       recoverNotFound: 'Não encontramos uma compra com esse e-mail e esse código.',
       recoverByEmail: 'A recuperação agora é pelo link por e-mail, no formulário acima.',
       recoverError: 'Não deu para falar com o servidor. Tente de novo em instantes.',
+      inviteGone: 'Este convite já foi aberto ou terminou. Peça um novo a quem enviou.',
+      inviteError: 'Não deu para falar com o servidor. Tente de novo em instantes.',
     },
   },
   nav: [
@@ -369,6 +371,22 @@ export default {
 <p>Enquanto o envio de e-mails não estiver ligado, use o e-mail da compra e o código da transação (txn_…) do recibo que a Paddle mandou.</p>
 <form id="receipt-form" class="form"><label for="receipt-email">E-mail da compra</label><input id="receipt-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="receipt-txn">Código da transação</label><input id="receipt-txn" name="transactionId" type="text" required maxlength="80" placeholder="txn_…" spellcheck="false"><button class="btn" type="submit">Gerar chave nova</button></form><p class="note" id="receipt-status" role="status"></p>
 </details>`,
+    },
+
+    invite: {
+      file: 'convite.html',
+      nav: 'Convite VIP',
+      title: 'Seu convite Kairos VIP',
+      description: 'Um amigo te deu alguns dias de Kairos VIP.',
+      body: `<h1>Convite Kairos VIP</h1>
+<div id="invite" class="checkout">
+<div data-state="open" hidden><div class="callout">{icon:key}<p><strong>Alguém te deu alguns dias de Kairos VIP.</strong> Clique para ver sua chave. Este link funciona uma vez: depois disso, só você tem a chave.</p></div><p><button class="btn btn-lg" id="invite-open" type="button">{icon:key}Mostrar minha chave</button></p><p class="note" id="invite-status" role="status"></p></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Esta é a sua chave</strong> (VIP <span id="invite-until"></span>):</p></div>
+<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copiar chave</button></p><p class="note" id="copy-status" role="status"></p>
+<p>No Kairos, abra <strong>Configurações → Conta</strong>, cole a chave e clique em <strong>Ativar</strong>. Ela funciona em um PC e aparece só uma vez: guarde-a. Ainda não tem o Kairos? <a href="{page:download}">Baixe aqui</a>.</p></div>
+<div data-state="gone" hidden><div class="callout">{icon:lock}<p id="invite-gone"></p></div></div>
+<noscript><p class="callout">{icon:lock}Esta página precisa de JavaScript.</p></noscript>
+</div>`,
     },
 
     changelog: {

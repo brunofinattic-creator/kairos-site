@@ -47,6 +47,8 @@ export default {
       recoverNotFound: "We couldn't find a purchase with this e-mail and this code.",
       recoverByEmail: 'Recovery now works with the e-mail link, in the form above.',
       recoverError: "Couldn't reach the server. Try again in a moment.",
+      inviteGone: 'This invite was already opened or has ended. Ask the person who sent it for a new one.',
+      inviteError: "Couldn't reach the server. Try again in a moment.",
     },
   },
   nav: [
@@ -365,6 +367,22 @@ export default {
 <p>Until e-mail sending is on, use the purchase e-mail and the transaction code (txn_…) from the receipt Paddle sent you.</p>
 <form id="receipt-form" class="form"><label for="receipt-email">Purchase e-mail</label><input id="receipt-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="receipt-txn">Transaction code</label><input id="receipt-txn" name="transactionId" type="text" required maxlength="80" placeholder="txn_…" spellcheck="false"><button class="btn" type="submit">Make a new key</button></form><p class="note" id="receipt-status" role="status"></p>
 </details>`,
+    },
+
+    invite: {
+      file: 'invite.html',
+      nav: 'VIP invite',
+      title: 'Your Kairos VIP invite',
+      description: 'A friend gave you a few days of Kairos VIP.',
+      body: `<h1>Kairos VIP invite</h1>
+<div id="invite" class="checkout">
+<div data-state="open" hidden><div class="callout">{icon:key}<p><strong>Someone gave you a few days of Kairos VIP.</strong> Click to see your key. This link works once: after that, only you have the key.</p></div><p><button class="btn btn-lg" id="invite-open" type="button">{icon:key}Show my key</button></p><p class="note" id="invite-status" role="status"></p></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Here is your key</strong> (VIP <span id="invite-until"></span>):</p></div>
+<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copy key</button></p><p class="note" id="copy-status" role="status"></p>
+<p>In Kairos, open <strong>Settings → Account</strong>, paste the key and click <strong>Activate</strong>. It works on one PC and is shown only once: keep it. No Kairos yet? <a href="{page:download}">Download it</a>.</p></div>
+<div data-state="gone" hidden><div class="callout">{icon:lock}<p id="invite-gone"></p></div></div>
+<noscript><p class="callout">{icon:lock}This page needs JavaScript.</p></noscript>
+</div>`,
     },
 
     changelog: {

@@ -1,4 +1,4 @@
-// Language choice, the latest download, video slots, the VIP purchase and key recovery, and the
+// Language choice, the latest download, video slots, the VIP purchase, key recovery, friend invites, and the
 // game requests.
 // No cookies, no tracking.
 ;(() => {
@@ -101,6 +101,7 @@
 
   checkout()
   recover()
+  invite()
   requests()
 
   // The buy page (licensing §3.2): the page starts the purchase with the hash of a secret it keeps
@@ -269,6 +270,43 @@
     show('start')
     // Coming back to the page: a paid order shows its key again (for 7 days).
     if (purchase) claim(false)
+  }
+
+  // The invite page: a friend key's one-time link from the owner (#t=…). The key is asked for only
+  // on a click (link previews never use it up) and shown once; the server forgets it then.
+  function invite() {
+    const box = document.getElementById('invite')
+    if (!box || !site.api) return
+    const show = (state) => toggle(box, state)
+    const token = /^#t=([A-Za-z0-9_-]{43})$/.exec(location.hash)?.[1] ?? null
+    // The token stays out of the address bar and the history once read.
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+    const gone = (message) => {
+      document.getElementById('invite-gone').textContent = message
+      show('gone')
+    }
+    if (!token) return gone(text.inviteGone)
+    const open = document.getElementById('invite-open')
+    const status = document.getElementById('invite-status')
+    open.addEventListener('click', () => {
+      open.disabled = true
+      api('/v1/vip/invite', { token })
+        .then(({ body }) => {
+          if (typeof body.key !== 'string') {
+            if (body.error === 'rateLimited') return (status.textContent = text.checkoutBusy)
+            return gone(text.inviteGone)
+          }
+          showKey(body.key)
+          document.getElementById('invite-until').textContent = text.until.replace(
+            '{date}',
+            dateText(body.vipUntil),
+          )
+          show('key')
+        })
+        .catch(() => (status.textContent = text.inviteError))
+        .finally(() => (open.disabled = false))
+    })
+    show('open')
   }
 
   // The recover page: ask for a link by e-mail; the link (#t=…) makes a new key once.
