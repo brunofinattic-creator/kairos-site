@@ -484,62 +484,82 @@ export default {
     terms: {
       file: 'termos.html',
       nav: 'Termos de uso',
-      title: 'Termos de uso (rascunho)',
-      description: 'Rascunho dos termos de uso do Kairos e do Kairos VIP, em revisão jurídica.',
-      draft: true,
-      body: `<h1>Termos de uso</h1>
-<p class="note">Rascunho de dezembro de 2026. Os trechos <span class="ph">[entre colchetes]</span> ainda serão preenchidos.</p>
-<h2>1. Quem oferece o Kairos</h2><p>O Kairos é um projeto pessoal e independente de <span class="ph">[nome do responsável a preencher]</span>. Contato: <a href="{page:contact}">Contato</a>. O Kairos não é afiliado a nenhum jogo.</p>
-<h2>2. O navegador</h2><p>O navegador Kairos é grátis. Ele é oferecido como está e pode ter falhas; mantenha cópias do que for importante.</p>
-<h2>3. Jogos</h2><p>O Kairos não clica, não digita e não joga por você: ele só lê o que o jogo mostra. Cada jogo tem as próprias regras, inclusive sobre várias contas; cumpri-las é responsabilidade sua. O Kairos depende do que cada jogo mostra na tela, e uma mudança no jogo pode deixar recursos fora do ar até serem corrigidos.</p>
-<h2>4. Kairos VIP</h2>
-<ul><li>O VIP libera as análises da Central de Batalhas descritas na <a href="index.html#compare">tabela Grátis e VIP</a>, por 12 meses a partir da confirmação do pagamento.</li><li>É um pagamento único. Não há renovação automática: renovar é uma nova compra, pelo preço publicado no dia. Renovar antes do fim soma 12 meses ao tempo que falta.</li><li>Oferta de fundador: {price:founding} pelos primeiros 12 meses, só para as {slots:foundingSlots} primeiras compras pagas. Não é vitalícia e não garante desconto na renovação.</li><li>Não prometemos recursos futuros. O VIP dá acesso ao que está descrito no momento da compra.</li><li>O teste grátis (2 dias, uma vez por PC e por jogador) e as chaves de amigo (3 a 7 dias, dadas pelo Kairos) não podem ser renovados, estendidos nem trocados de PC, e terminam sozinhos.</li></ul>
-<h2>5. Licença</h2><ul><li>A chave de licença é pessoal e funciona em 1 PC por vez, com 1 troca a cada 30 dias.</li><li>É proibido revender, compartilhar ou publicar a chave, ou contornar o licenciamento. Uma licença usada assim pode ser desativada <span class="ph">[procedimento a definir]</span>.</li></ul>
-<h2>6. Vencimento e reembolso</h2><p>Quando o VIP vence, as análises ficam bloqueadas e nada é apagado: as lutas capturadas enquanto o VIP estava ativo continuam abertas por completo, com CSV. Um reembolso integral ou um estorno desativa a licença (um reembolso parcial mantém o VIP); os dados no seu PC não são tocados. Veja a <a href="{page:refunds}">política de reembolso</a>.</p>
-<h2>7. Pagamento</h2><p>O processo de compra é conduzido pela nossa revendedora on-line Paddle.com. A Paddle.com Market Limited é a Merchant of Record (vendedora oficial) de todos os pedidos e cuida da cobrança, dos recibos, dos impostos e dos reembolsos. Os <a href="https://www.paddle.com/legal/checkout-buyer-terms" rel="noopener">termos da Paddle para compradores</a> também se aplicam à compra.</p>
-<h2>8. Suporte</h2><p>O suporte é só pela comunidade no Discord. Não há suporte individual, prazo de resposta, ajuda privada de instalação nem desenvolvimento sob encomenda.</p>
-<h2>9. Responsabilidade</h2><p>Nos limites da lei, não respondemos por perdas indiretas, como perda de progresso em jogos. Seus direitos de consumidor continuam valendo.</p>
-<h2>10. Mudanças e lei aplicável</h2><p>Mudanças importantes serão avisadas aqui e no Kairos. Uma mudança de preço não afeta o período já pago. Lei aplicável e foro: <span class="ph">[a definir com assessoria jurídica]</span>, sem prejuízo das regras de proteção do consumidor do seu país.</p>`,
+      title: 'Termos de Uso e Licença VIP',
+      description: 'Termos de uso do Kairos e da licença Kairos VIP.',
+      body: `<h1>Termos de Uso e Licença VIP</h1>
+<p class="note">Última atualização: 9 de dezembro de 2026</p>
+<p><strong>1. Quem somos.</strong> O Kairos é um navegador para jogos idle, desenvolvido e vendido por Bruno Cesar Finatti, pessoa física, na Irlanda. Contato: {email}.</p>
+<p><strong>2. Aceitação.</strong> Ao baixar, instalar ou usar o Kairos, você concorda com estes termos. Se não concordar, não use o programa.</p>
+<p><strong>3. Versão gratuita e VIP.</strong> O Kairos é gratuito. Os recursos VIP exigem uma licença paga. A licença VIP custa R$ 49,90 e vale por 12 meses a partir da compra. Ela não renova automaticamente. Para continuar com o VIP depois de 12 meses, basta comprar uma nova licença.</p>
+<p><strong>4. Quem processa o pagamento.</strong> As compras são feitas pelo Paddle.com, que é o revendedor autorizado e o “Merchant of Record” das vendas. O Paddle cobra, emite a nota e cuida dos impostos. A compra também segue os <a href="https://www.paddle.com/legal/checkout-buyer-terms" rel="noopener">Termos do Comprador do Paddle</a>.</p>
+<p><strong>5. Teste grátis.</strong> Cada pessoa pode fazer um teste VIP de 2 dias. O teste é limitado a um por computador e um por nome de jogador do Sigma. Para liberar o teste, a conta do jogo precisa ter pelo menos uma batalha ranqueada registrada no Kairos.</p>
+<p><strong>6. Chaves de convite.</strong> Podemos enviar chaves VIP temporárias, de 3 a 7 dias, para testadores convidados. Elas são pessoais, valem uma única vez e não podem ser vendidas.</p>
+<p><strong>7. Uso da licença.</strong></p>
+<ul><li>Cada licença funciona em 1 computador por vez.</li><li>Você pode transferir a licença para outro computador uma vez a cada 30 dias.</li><li>A chave é pessoal. É proibido compartilhar, revender ou publicar a chave.</li></ul>
+<p><strong>8. Verificação online.</strong> O Kairos confirma a licença com nosso servidor a cada 24 horas. Sem internet, o VIP continua funcionando por até 14 dias. A partir do 7º dia, o programa pede para você conectar. Depois de 14 dias sem verificação, o VIP fica bloqueado até a próxima conexão.</p>
+<p><strong>9. Cancelamento da licença.</strong> Podemos desativar uma licença se houver:</p>
+<ul><li>reembolso total ou estorno (chargeback) da compra;</li><li>compartilhamento ou revenda da chave;</li><li>fraude, inclusive uso de dados falsos para obter testes grátis.</li></ul>
+<p>Um reembolso parcial não cancela a licença.</p>
+<p><strong>10. Recuperação da chave.</strong> Se perder a chave, você pode recuperá-la pelo e-mail usado na compra, ou pelo e-mail junto com o código da transação (começa com “txn_”).</p>
+<p><strong>11. Sem afiliação.</strong> O Kairos é um projeto independente. Ele não é afiliado, patrocinado nem aprovado pelo Sigma ou por qualquer outro jogo que abra. Os nomes de jogos pertencem aos seus donos. Você é responsável por seguir as regras de cada jogo que usar.</p>
+<p><strong>12. Seus dados de jogo.</strong> Os registros de batalha ficam salvos no seu computador. Veja a <a href="{page:privacy}">Política de Privacidade</a>.</p>
+<p><strong>13. Sem garantia.</strong> O Kairos é fornecido “como está”. Jogos mudam sem aviso, e alguns recursos podem parar de funcionar até sairmos com uma atualização. Seus direitos de consumidor previstos em lei continuam valendo.</p>
+<p><strong>14. Limite de responsabilidade.</strong> Na medida permitida pela lei, nossa responsabilidade total fica limitada ao valor que você pagou nos últimos 12 meses.</p>
+<p><strong>15. Mudanças.</strong> Podemos atualizar estes termos. Mudanças importantes serão avisadas no site ou no programa antes de valerem.</p>
+<p><strong>16. Lei aplicável.</strong> Estes termos seguem a lei da Irlanda, sem tirar os direitos que a lei do seu país dá a você como consumidor.</p>`,
     },
 
     privacy: {
       file: 'privacidade.html',
       nav: 'Privacidade',
-      title: 'Política de privacidade (rascunho)',
-      description: 'Rascunho: o que o Kairos guarda, onde e por quê (LGPD e GDPR).',
-      draft: true,
-      body: `<h1>Privacidade</h1>
-<p class="lead">Os dados do seu jogo ficam no seu computador. O Kairos não tem telemetria.</p>
-<h2>O que fica só no seu computador</h2><p>Abas, histórico, senhas, cookies, perfis, jogos salvos, cronômetros, leituras de tela, caçadas e lutas. A leitura de tela (incluindo o OCR) roda no seu PC.</p>
-<h2>O que o servidor do Kairos guarda, se você usar o VIP (compra, teste ou chave de amigo)</h2>
-<table><tr><th>Dado</th><th>Para quê</th></tr>
-<tr><td>Um resumo criptográfico da chave de licença (nunca a chave em si)</td><td>Reconhecer sua licença</td></tr>
-<tr><td>Um resumo criptográfico do e-mail da compra, lido da Paddle (apagado 12 meses depois que a licença termina ou é reembolsada)</td><td>Enviar o link de recuperação da chave</td></tr>
-<tr><td>Códigos da transação e do cliente na Paddle, valor, moeda, datas e situação (paga, reembolsada, estornada)</td><td>Liberar, renovar ou desativar o VIP</td></tr>
-<tr><td>Um código do PC: um resumo criptográfico com chave do identificador da instalação do Windows e, para o teste grátis, dos números de série da BIOS, da placa-mãe e do disco (nunca os números em si); datas de ativação e trocas de PC; o nome do PC se você deixar o Kairos enviá-lo</td><td>Limite de 1 PC por vez e de 1 troca em 30 dias; o teste grátis uma vez por PC</td></tr>
-<tr><td>Se você começar o teste grátis: um resumo criptográfico com chave dos nomes de jogador do Sigma das suas lutas ranqueadas (nunca os nomes em si) e um resumo do seu endereço de rede</td><td>O teste grátis uma vez por jogador; detectar abuso por scripts</td></tr>
-<tr><td>Pedidos de compra feitos neste site (só o resumo de um segredo que fica no seu navegador) e, por 7 dias, a chave criptografada para a página da compra</td><td>Mostrar a chave só para quem pagou</td></tr></table>
-<p>Nenhum dado de cartão passa pelo Kairos. A Paddle é a revendedora e trata os dados de pagamento conforme a política de privacidade dela.</p>
-<h2>Outras coisas que chegam ao servidor</h2>
-<ul><li><strong>Comentários</strong> que você enviar, com diagnóstico e captura só se você marcar. Tudo é mostrado antes de enviar e repassado a um canal privado no Discord.</li><li><strong>Pedidos de jogos e votos</strong> neste site (o voto guarda um resumo do endereço de rede).</li></ul>
-<h2>Outros serviços</h2><p>O servidor roda na Cloudflare; as atualizações e o botão de download vêm do GitHub; a página de compra carrega o Paddle.js da Paddle. Este site não usa cookies de rastreamento; ele guarda só sua escolha de idioma no navegador.</p>
-<h2>Seus direitos (LGPD e GDPR)</h2><p>Você pode pedir acesso, correção, cópia ou exclusão dos seus dados pelo <a href="{page:contact}">contato</a>. Base legal: execução do contrato (licença VIP) e seu consentimento (comentários). Prazo de guarda: <span class="ph">[a definir, incluindo o que a lei fiscal exige]</span>.</p>
-<p>Responsável: <span class="ph">[nome ou empresa a preencher]</span>. Contato: <span class="ph">[e-mail a definir]</span>.</p>`,
+      title: 'Política de Privacidade',
+      description: 'O que o Kairos guarda, onde e por quê (GDPR e LGPD).',
+      body: `<h1>Política de Privacidade</h1>
+<p class="note">Última atualização: 9 de dezembro de 2026</p>
+<p>O responsável pelos dados é Bruno Cesar Finatti, pessoa física, na Irlanda. Contato: {email}.</p>
+<h2>O que fica só no seu computador</h2>
+<p>Os registros de batalha, os times e as configurações do Kairos ficam salvos no seu PC. Esses dados não são enviados para nós.</p>
+<h2>O que coletamos e por quê</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Dados coletados">
+<table>
+<thead><tr><th scope="col">Dado</th><th scope="col">Para que serve</th><th scope="col">Base legal (GDPR)</th><th scope="col">Por quanto tempo</th></tr></thead>
+<tbody>
+<tr><td>E-mail da compra</td><td>Entregar e recuperar a chave VIP, dar suporte</td><td>Execução do contrato</td><td>Enquanto a licença existir, mais 6 anos</td></tr>
+<tr><td>Código da transação e status do pagamento (vindos do Paddle)</td><td>Ativar, reembolsar ou cancelar a licença</td><td>Execução do contrato</td><td>Igual ao e-mail</td></tr>
+<tr><td>Identificador do computador, guardado como hash (não dá para reverter)</td><td>Limitar a licença a 1 PC e impedir testes grátis repetidos</td><td>Interesse legítimo (prevenção de fraude)</td><td>Enquanto a licença ou o registro do teste existir</td></tr>
+<tr><td>Nome do jogador no Sigma</td><td>Limitar o teste grátis a um por jogador</td><td>Interesse legítimo (prevenção de fraude)</td><td>Enquanto existir o registro do teste</td></tr>
+<tr><td>Endereço IP, guardado só como hash ou por pouco tempo</td><td>Bloquear abuso automatizado (limite de pedidos)</td><td>Interesse legítimo (segurança)</td><td>Até 24 horas</td></tr>
+<tr><td>E-mail de quem recebe chave de convite</td><td>Enviar o link do convite</td><td>Consentimento / interesse legítimo</td><td>Até a chave expirar, mais 30 dias</td></tr>
+</tbody>
+</table>
+</div>
+<p>Não vendemos dados. Não usamos anúncios nem rastreadores de publicidade.</p>
+<h2>Pagamentos</h2>
+<p>Os dados do cartão são tratados só pelo Paddle, que é o vendedor oficial da compra. Nós nunca vemos o número do cartão. O Paddle tem a própria <a href="https://www.paddle.com/legal/privacy" rel="noopener">política de privacidade</a>.</p>
+<h2>Quem mais trata os dados</h2>
+<p>A Cloudflare hospeda nosso site e o servidor de licenças. O Google (Gmail) recebe as mensagens enviadas para o e-mail de contato.</p>
+<h2>Seus direitos</h2>
+<p>Você pode pedir acesso, correção, exclusão ou cópia dos seus dados, e também se opor ao uso deles. Basta escrever para {email}. Respondemos em até 30 dias. Excluir os dados pode desativar a licença.</p>
+<h2>Reclamações</h2>
+<p>Na Irlanda, a autoridade é a Data Protection Commission (<a href="https://www.dataprotection.ie" rel="noopener">dataprotection.ie</a>). No Brasil, a ANPD.</p>
+<h2>Idade</h2>
+<p>O Kairos não é feito para menores de 16 anos sem autorização dos responsáveis.</p>`,
     },
 
     refunds: {
       file: 'reembolso.html',
       nav: 'Reembolso',
-      title: 'Política de reembolso (rascunho)',
-      description: 'Rascunho: 7 dias de direito de arrependimento para o Kairos VIP.',
-      draft: true,
-      body: `<h1>Reembolso</h1>
-<p class="lead">7 dias de direito de arrependimento <span class="pending">PENDING REVIEW</span></p>
-<p>Se não ficar satisfeito, peça o reembolso integral em até 7 dias da compra ou da renovação. Não precisa justificar.</p>
-<h2>Como pedir</h2><p>Pelo link do recibo que a Paddle mandou por e-mail, ou pelo <a href="{page:contact}">contato</a> com o código da transação (txn_…). O valor volta pelo mesmo meio de pagamento, no prazo do seu banco ou operadora.</p>
-<h2>O que acontece depois</h2><ul><li>A licença é desativada quando a Paddle confirma um reembolso integral. Um reembolso parcial mantém o VIP.</li><li>Nada é apagado do seu PC: suas lutas e o navegador continuam lá.</li><li>Um estorno pelo cartão (chargeback) tem o mesmo efeito.</li></ul>
-<h2>Depois de 7 dias</h2><p><span class="ph">[a definir com assessoria jurídica e com as regras da Paddle]</span></p>
-<p class="note">Esta política não reduz nenhum direito que a lei de consumo do seu país garante.</p>`,
+      title: 'Política de Reembolso',
+      description: 'Garantia de 30 dias para o Kairos VIP, pedida pelo Paddle.',
+      body: `<h1>Política de Reembolso</h1>
+<p class="note">Última atualização: 9 de dezembro de 2026</p>
+<p><strong>Garantia de 30 dias.</strong> Se o VIP não servir para você, peça o reembolso em até 30 dias depois da compra e devolvemos o valor total. Não precisa explicar o motivo.</p>
+<p><strong>Como pedir.</strong> Peça direto ao Paddle, que processa todos os pagamentos e reembolsos do Kairos, em <a href="https://paddle.net" rel="noopener">paddle.net</a>.</p>
+<p><strong>O que acontece depois.</strong></p>
+<ul><li>O reembolso volta pela mesma forma de pagamento. O prazo depende do Paddle e do seu banco.</li><li>Um reembolso total desativa a chave VIP.</li><li>Um reembolso parcial, como uma compensação, mantém o VIP ativo.</li></ul>
+<p><strong>Depois de 30 dias.</strong> Os pedidos são analisados caso a caso. Sempre devolvemos o valor em caso de cobrança duplicada ou de produto com defeito que não conseguirmos corrigir.</p>
+<p><strong>Seus direitos de consumidor continuam valendo.</strong> Esta política não tira nenhum direito que a lei do seu país dá a você.</p>
+<p>Esta política funciona junto com a <a href="https://www.paddle.com/legal/refund-policy" rel="noopener">Política de Reembolso do Paddle</a> e os <a href="https://www.paddle.com/legal/checkout-buyer-terms" rel="noopener">Termos do Comprador do Paddle</a>.</p>`,
     },
   },
 }
