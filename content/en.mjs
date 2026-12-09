@@ -38,6 +38,7 @@ export default {
       vote: 'Vote',
       voted: 'Voted',
       votes: 'votes',
+      vote1: 'vote',
       checkoutOpening: 'Opening the secure checkout…',
       offline: 'No internet connection. Check your connection and try again.',
       refused: 'The server refused this request. Reload the page and try again; if it keeps happening, ask in the Kairos Discord.',
@@ -214,7 +215,7 @@ export default {
 </div>
 
 <div class="extras">
-<div class="mini"><h3>{icon:flask}Test a change</h3><p>Swapped a move? Fight in test mode and compare with the battles before.</p></div>
+<div class="mini"><h3>{icon:flask}Test a change</h3><p>Swapped a move? Fight in test mode and compare with earlier battles.</p></div>
 <div class="mini"><h3>{icon:card}Your cards</h3><p>Note what the in-game card shows to fill in the max HP the log doesn't give.</p></div>
 <div class="mini"><h3>{icon:file}CSV export</h3><p>Take your numbers to any spreadsheet.</p></div>
 </div>
@@ -297,7 +298,7 @@ export default {
 <header class="section-head"><p class="kicker">Licence</p><h2>How the licence works</h2><p>No account, no password: one licence key, kept on your PC.</p></header>
 <div class="cards">
 <div class="card"><h3>{icon:key}Licence key</h3><p>After payment, the key shows on the purchase page. Paste it in Settings → Account in Kairos. Keep the key and Paddle's receipt.</p></div>
-<div class="card"><h3>{icon:pc}1 PC at a time</h3><p>New PC? Click <strong>Deactivate this PC</strong>, or just activate the key on the new one: the old one is deactivated by itself. 1 move every 30 days.</p></div>
+<div class="card"><h3>{icon:pc}1 PC at a time</h3><p>New PC? Click <strong>Deactivate this PC</strong>, or just activate the key on the new one: the old one is deactivated automatically. 1 move every 30 days.</p></div>
 <div class="card"><h3>{icon:offline}Offline</h3><p>Kairos checks the licence when it starts and once a day. Without a connection, VIP keeps working for up to 7 days.</p></div>
 <div class="card wide"><h3>{icon:calendar}When VIP expires</h3><p>The VIP analysis locks, but <strong>nothing is deleted</strong>. Battles captured while VIP was active stay fully viewable, with CSV, forever. New battles keep being saved and show in full if you renew. The browser stays free. Kairos reminds you 30, 7 and 1 day before.</p></div>
 <div class="card"><h3>{icon:refresh}Manual renewal</h3><p>We never charge you on our own. You renew if you want to, at the price published that day.</p></div>
@@ -330,7 +331,7 @@ export default {
 <details><summary>Does VIP renew by itself?</summary><p>No. It is one payment for 12 months. At the end you choose whether to renew, at the price published that day. The founding offer only covers the first year.</p></details>
 <details><summary>What happens when VIP expires?</summary><p>The analysis locks until you renew, but nothing is deleted. Battles captured while VIP was active stay fully viewable, with CSV. The browser and battle capture keep working.</p></details>
 <details><summary>Can I use it on two PCs?</summary><p>One PC at a time. To switch, deactivate it on the old PC or just activate the key on the new one (1 move every 30 days).</p></details>
-<details><summary>I lost my key. What now?</summary><p>On <a href="{page:recover}">Recover your key</a> (or “Lost your key?” in Settings → Account), type the purchase e-mail: a link arrives that makes a new key. The old one stops activating new PCs; the PC already activated keeps working.</p></details>
+<details><summary>I lost my key. What now?</summary><p>On <a href="{page:recover}">Recover your key</a> (or “Lost your key?” in Settings → Account), type the purchase e-mail: you get a link to create a new key. The old one stops activating new PCs; the PC already activated keeps working.</p></details>
 <details><summary>Can I get a refund?</summary><p>Yes: a 7-day right of withdrawal from the purchase <span class="pending">PENDING REVIEW</span>. A refund deactivates the licence and leaves your battles alone. See <a href="{page:refunds}">refunds</a>.</p></details>
 <details><summary>How do I pay?</summary><p>Through Paddle's checkout; Paddle is the reseller that sells and bills Kairos VIP. The available payment methods are shown in the checkout. Kairos never sees your card details.</p></details>
 <details><summary>Google sign-in doesn't work in Kairos</summary><p>Google refuses sign-in in some browsers that aren't Chrome. Kairos never pretends to be Chrome or copies cookies from another browser, so it doesn't always work. When the game has an e-mail and password login, use that; Kairos explains this in its toolbar when it happens.</p></details>
@@ -433,10 +434,10 @@ export default {
       description: 'What changed in each version of Kairos.',
       body: `<h1>What's new</h1>
 <p class="lead">Each version's full notes appear in Kairos after it updates.</p>
-<h2>0.4.7</h2><ul><li>Reports: “← Battles” goes back to the list with the filters you had.</li><li>The same creature on both teams (same species and level) is now told apart by team in every table, in Scout and in the totals.</li><li>New “Cancelled buffs” section: how long each buff lasted, who cancelled it and the damage with and without it.</li><li>Browser: a payment page a game opens after your click opens in your system browser. Kairos only opens the link; it never clicks or fills anything in.</li></ul>
+<h2>0.4.7</h2><ul><li>Reports: “← Battles” goes back to the list with the filters you had.</li><li>The same creature on both teams (same species and level) is now told apart by team in every table, in Scout and in the totals.</li><li>New “Cancelled buffs” section: how long each buff lasted, who cancelled it and the damage with and without it.</li><li>Browser: a payment page that a game opens when you click now opens in your default browser. Kairos only opens the link; it never clicks or fills anything in.</li></ul>
 <h2>0.4.6</h2><ul><li>Type boosts (such as Sunny Day) appear under “Passives”, not as buffs.</li><li>Misses without a target in the log no longer show “on ?”.</li></ul>
 <h2>0.4.5</h2><ul><li>Scout's suggested front three says what it is based on (types, weaknesses and level).</li><li>A taught box reads nothing while its element isn't on screen.</li></ul>
-<h2>0.4.4</h2><ul><li>The Registro now completes the right battle, and pairs already split are joined.</li><li>A summary-only report says what is missing, step by step.</li></ul>
+<h2>0.4.4</h2><ul><li>The Registro now completes the right battle, and battles that had been split in two are joined again.</li><li>A summary-only report says what is missing, step by step.</li></ul>
 <h2>0.4.3</h2><ul><li>Scout with your front three's weaknesses, best moves and a suggested front three.</li><li>Report with “Moves” and “Who hit whom”.</li><li>Passwords on game login pages.</li></ul>
 <h2>0.4.2</h2><ul><li>Automatic updates, with stable and beta channels.</li></ul>
 <h2>0.4.1</h2><ul><li>Full reports and the Scout card before a battle.</li></ul>
@@ -454,7 +455,7 @@ export default {
 <h2>Your game isn't here? Ask for it</h2>
 <form id="request"><label>Game name<input name="name" required maxlength="80"></label><label>Address<input name="url" type="url" required maxlength="300" placeholder="https://"></label><label>What would you like Kairos to do?<textarea name="wants" rows="4" required maxlength="1000"></textarea></label><button class="btn" type="submit">Send request</button><p class="note" id="form-status" role="status"></p></form>
 <ul class="requests" id="requests"></ul>
-<p class="note">Asking doesn't guarantee the game will be done; the most voted come first.</p>`,
+<p class="note">Asking doesn't guarantee the game will be done; the most-voted ones come first.</p>`,
     },
 
     creators: {
@@ -466,7 +467,7 @@ export default {
 <h2>Logo</h2><p><img src="{assets}logo.svg" alt="Kairos logo" width="128" height="128"></p><div class="actions"><a class="btn ghost" href="{assets}logo.svg" download>Download the logo (SVG)</a><a class="btn ghost" href="{assets}icon.svg" download>Icon (SVG)</a></div>
 <h2>Colours</h2><p><span class="swatch" style="background:#f5b544;color:#1d1505">#f5b544</span><span class="swatch" style="background:#1e1f22">#1e1f22</span></p>
 <h2>Short description</h2><p>“Kairos is a browser for people who play in the browser: games that don't sleep, several accounts, alerts read from the screen and battle reports.”</p>
-<h2>Simple rules</h2><ul><li>Feel free to record and show Kairos.</li><li>Don't present Kairos as a bot: it doesn't play for anyone.</li><li>Don't claim an official partnership with a game.</li><li>Hide other players' names in your captures when you can.</li></ul>`,
+<h2>Simple rules</h2><ul><li>Feel free to record and show Kairos.</li><li>Don't present Kairos as a bot: it doesn't play for anyone.</li><li>Don't claim an official partnership with a game.</li><li>Hide other players' names in your screenshots and videos when you can.</li></ul>`,
     },
 
     contact: {

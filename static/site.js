@@ -560,7 +560,7 @@
             ...requests.map((request) => {
               const item = document.createElement('li')
               const name = document.createElement('span')
-              name.textContent = `${request.name} · ${request.votes} ${text.votes}`
+              name.textContent = `${request.name} · ${request.votes} ${request.votes === 1 ? text.vote1 : text.votes}`
               const button = document.createElement('button')
               button.className = 'btn ghost btn-sm'
               button.textContent = text.vote
