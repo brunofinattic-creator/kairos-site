@@ -177,20 +177,24 @@ const mediaHosts = [
       .map((v) => new URL(v).origin),
   ),
 ]
-const csp = [
-  "default-src 'self'",
-  "script-src 'self' https://cdn.paddle.com",
-  // Paddle's overlay styles itself; nothing of ours is inline but one creators' snippet.
-  "style-src 'self' 'unsafe-inline' https://*.paddle.com",
-  "img-src 'self' data: https://*.paddle.com",
-  "font-src 'self' https://*.paddle.com",
-  `connect-src 'self'${api ? ` ${api}` : ''} https://api.github.com https://*.paddle.com`,
-  'frame-src https://*.paddle.com https://www.youtube-nocookie.com',
-  `media-src ${["'self'", ...mediaHosts].join(' ')}`,
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-].join('; ')
+/** The page's policy. Only the buy page may load Paddle: the recover and invite pages show a key. */
+function cspFor(withPaddle) {
+  const paddle = withPaddle ? ' https://*.paddle.com' : ''
+  return [
+    "default-src 'self'",
+    `script-src 'self'${withPaddle ? ' https://cdn.paddle.com' : ''}`,
+    // Paddle's overlay styles itself; nothing of ours is inline but one creators' snippet.
+    `style-src 'self' 'unsafe-inline'${paddle}`,
+    `img-src 'self' data:${paddle}`,
+    `font-src 'self'${paddle}`,
+    `connect-src 'self'${api ? ` ${api}` : ''} https://api.github.com${paddle}`,
+    `frame-src${paddle} https://www.youtube-nocookie.com`,
+    `media-src ${["'self'", ...mediaHosts].join(' ')}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; ')
+}
 
 /** Replaces the {tokens} in a page body. */
 function fill(text, content, slug, assets) {
@@ -273,7 +277,7 @@ ${body}
 <meta name="description" content="${escape(p.description)}">
 ${config.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta name="theme-color" content="#121315">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="${escape(csp)}">
+<meta http-equiv="Content-Security-Policy" content="${escape(cspFor(slug === 'buy'))}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="${assets}icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="${other.lang}" href="${switchTo}">
@@ -317,7 +321,6 @@ cpSync(join(root, 'static'), out, { recursive: true })
 writeFileSync(
   join(out, '_headers'),
   `/*
-  Content-Security-Policy: ${csp}; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -326,6 +329,8 @@ writeFileSync(
   Cross-Origin-Opener-Policy: same-origin-allow-popups
 `,
 )
+// The CSP goes per page (see cspFor), with and without the .html, for hosts with clean URLs.
+const pageHeaders = []
 // Search engines stay away until launch (the robots meta tag says the same on every page).
 writeFileSync(
   join(out, 'robots.txt'),
@@ -348,8 +353,14 @@ for (const [content, other, dir] of [
       problems.push(`${slug}: draft in one language only`)
     }
     writeFileSync(join(out, dir, p.file), page(content, other, slug))
+    const path = `/${dir ? `${dir}/` : ''}${p.file}`
+    const paths = [path, path.replace(/\.html$/, ''), ...(p.file === 'index.html' ? [path.slice(0, -'index.html'.length)] : [])]
+    for (const at of paths) {
+      pageHeaders.push(`${at}\n  Content-Security-Policy: ${cspFor(slug === 'buy')}; frame-ancestors 'none'; upgrade-insecure-requests\n`)
+    }
   }
 }
+writeFileSync(join(out, '_headers'), readFileSync(join(out, '_headers'), 'utf8') + pageHeaders.join(''))
 
 const written = [...readdirSync(out), ...readdirSync(join(out, 'en')).map((f) => `en/${f}`)]
 for (const sub of ['shots', 'fonts']) {
