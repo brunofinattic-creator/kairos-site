@@ -524,12 +524,13 @@ export default {
 <table>
 <thead><tr><th scope="col">Dado</th><th scope="col">Para que serve</th><th scope="col">Base legal (GDPR)</th><th scope="col">Por quanto tempo</th></tr></thead>
 <tbody>
-<tr><td>E-mail da compra</td><td>Entregar e recuperar a chave VIP, dar suporte</td><td>Execução do contrato</td><td>Enquanto a licença existir, mais 6 anos</td></tr>
-<tr><td>Código da transação e status do pagamento (vindos do Paddle)</td><td>Ativar, reembolsar ou cancelar a licença</td><td>Execução do contrato</td><td>Igual ao e-mail</td></tr>
-<tr><td>Identificador do computador, guardado como hash (não dá para reverter)</td><td>Limitar a licença a 1 PC e impedir testes grátis repetidos</td><td>Interesse legítimo (prevenção de fraude)</td><td>Enquanto a licença ou o registro do teste existir</td></tr>
-<tr><td>Nome do jogador no Sigma</td><td>Limitar o teste grátis a um por jogador</td><td>Interesse legítimo (prevenção de fraude)</td><td>Enquanto existir o registro do teste</td></tr>
-<tr><td>Endereço IP, guardado só como hash ou por pouco tempo</td><td>Bloquear abuso automatizado (limite de pedidos)</td><td>Interesse legítimo (segurança)</td><td>Até 24 horas</td></tr>
-<tr><td>E-mail de quem recebe chave de convite</td><td>Enviar o link do convite</td><td>Consentimento / interesse legítimo</td><td>Até a chave expirar, mais 30 dias</td></tr>
+<tr><td>E-mail da compra</td><td>Entregar e recuperar a chave VIP, dar suporte</td><td>Execução do contrato</td><td>Até 12 meses depois que a licença acaba ou é reembolsada</td></tr>
+<tr><td>Código da transação e status do pagamento (vindos do Paddle)</td><td>Ativar, reembolsar ou cancelar a licença</td><td>Execução do contrato</td><td>Enquanto a licença existir, mais 6 anos (impostos e contestações)</td></tr>
+<tr><td>Identificador do computador, guardado como hash (não dá para reverter), e o nome do PC que você escolher (opcional), guardado junto da ativação</td><td>Limitar a licença a 1 PC e impedir testes grátis repetidos</td><td>Interesse legítimo (prevenção de fraude)</td><td>Enquanto a ativação existir; os hashes do teste grátis, até 12 meses depois que o teste acaba</td></tr>
+<tr><td>Nome do jogador no Sigma</td><td>Limitar o teste grátis a um por jogador</td><td>Interesse legítimo (prevenção de fraude)</td><td>Até 12 meses depois que o teste acaba</td></tr>
+<tr><td>Endereço IP, guardado só como hash ou por pouco tempo</td><td>Bloquear abuso automatizado (limite de pedidos)</td><td>Interesse legítimo (segurança)</td><td>Em limites de pedidos: até 24 horas. Junto de um teste grátis: 30 dias. No registro de segurança do painel de administração: 2 anos.</td></tr>
+<tr><td>E-mail de quem recebe chave de convite</td><td>Enviar o link do convite</td><td>Consentimento / interesse legítimo</td><td>Até 30 dias depois que a chave acaba</td></tr>
+<tr><td>Comentário enviado pelo app: texto, versão do Kairos e, se você escolher, captura da janela e diagnóstico</td><td>Responder e corrigir problemas</td><td>Consentimento (você aperta Enviar depois de ver tudo)</td><td>12 meses no nosso servidor; a cópia no nosso canal privado do Discord é apagada quando você pedir</td></tr>
 </tbody>
 </table>
 </div>
@@ -537,7 +538,13 @@ export default {
 <h2>Pagamentos</h2>
 <p>Os dados do cartão são tratados só pelo Paddle, que é o vendedor oficial da compra. Nós nunca vemos o número do cartão. O Paddle tem a própria <a href="https://www.paddle.com/legal/privacy" rel="noopener">política de privacidade</a>.</p>
 <h2>Quem mais trata os dados</h2>
-<p>A Cloudflare hospeda nosso site e o servidor de licenças. O Google (Gmail) recebe as mensagens enviadas para o e-mail de contato.</p>
+<ul>
+<li>Cloudflare: site, servidor de licenças e encaminhamento do e-mail de contato.</li>
+<li>Discord: cópias dos comentários enviados pelo app e a comunidade de suporte.</li>
+<li>GitHub: downloads e atualizações do app.</li>
+<li>Google: a caixa de entrada que recebe o e-mail de contato.</li>
+<li>Paddle: pagamentos, quando as vendas abrirem.</li>
+</ul>
 <h2>Seus direitos</h2>
 <p>Você pode pedir acesso, correção, exclusão ou cópia dos seus dados, e também se opor ao uso deles. Basta escrever para {email}. Respondemos em até 30 dias. Excluir os dados pode desativar a licença.</p>
 <h2>Reclamações</h2>

@@ -521,12 +521,13 @@ export default {
 <table>
 <thead><tr><th scope="col">Data</th><th scope="col">What it is for</th><th scope="col">Legal basis (GDPR)</th><th scope="col">How long</th></tr></thead>
 <tbody>
-<tr><td>Purchase e-mail</td><td>Delivering and recovering the VIP key, support</td><td>Performance of a contract</td><td>While the licence exists, plus 6 years</td></tr>
-<tr><td>Transaction code and payment status (from Paddle)</td><td>Activating, refunding or cancelling the licence</td><td>Performance of a contract</td><td>Same as the e-mail</td></tr>
-<tr><td>Computer identifier, stored as a hash (it can't be reversed)</td><td>Limiting the licence to 1 PC and preventing repeated free trials</td><td>Legitimate interest (fraud prevention)</td><td>While the licence or the trial record exists</td></tr>
-<tr><td>Sigma player name</td><td>Limiting the free trial to one per player</td><td>Legitimate interest (fraud prevention)</td><td>While the trial record exists</td></tr>
-<tr><td>IP address, stored only as a hash or briefly</td><td>Blocking automated abuse (request limits)</td><td>Legitimate interest (security)</td><td>Up to 24 hours</td></tr>
-<tr><td>E-mail of an invite key's recipient</td><td>Sending the invite link</td><td>Consent / legitimate interest</td><td>Until the key expires, plus 30 days</td></tr>
+<tr><td>Purchase e-mail</td><td>Delivering and recovering the VIP key, support</td><td>Performance of a contract</td><td>Until 12 months after the licence ends or is refunded</td></tr>
+<tr><td>Transaction code and payment status (from Paddle)</td><td>Activating, refunding or cancelling the licence</td><td>Performance of a contract</td><td>While the licence exists, plus 6 years (taxes and disputes)</td></tr>
+<tr><td>Computer identifier, stored as a hash (it can't be reversed), and the PC name you choose (optional), stored with the activation</td><td>Limiting the licence to 1 PC and preventing repeated free trials</td><td>Legitimate interest (fraud prevention)</td><td>While the activation exists; the free-trial hashes, until 12 months after the trial ends</td></tr>
+<tr><td>Sigma player name</td><td>Limiting the free trial to one per player</td><td>Legitimate interest (fraud prevention)</td><td>Until 12 months after the trial ends</td></tr>
+<tr><td>IP address, stored only as a hash or briefly</td><td>Blocking automated abuse (request limits)</td><td>Legitimate interest (security)</td><td>In request limits: up to 24 hours. With a free trial: 30 days. In the admin panel's security log: 2 years.</td></tr>
+<tr><td>E-mail of an invite key's recipient</td><td>Sending the invite link</td><td>Consent / legitimate interest</td><td>Until 30 days after the key ends</td></tr>
+<tr><td>Feedback sent from the app: text, Kairos version and, if you choose, a window screenshot and diagnostics</td><td>Answering and fixing problems</td><td>Consent (you press Send after seeing everything)</td><td>12 months on our server; the copy in our private Discord channel is deleted when you ask</td></tr>
 </tbody>
 </table>
 </div>
@@ -534,7 +535,13 @@ export default {
 <h2>Payments</h2>
 <p>Card details are handled only by Paddle, the official seller of the purchase. We never see the card number. Paddle has its own <a href="https://www.paddle.com/legal/privacy" rel="noopener">privacy policy</a>.</p>
 <h2>Who else handles the data</h2>
-<p>Cloudflare hosts our site and the licence server. Google (Gmail) receives the messages sent to the contact e-mail.</p>
+<ul>
+<li>Cloudflare: the site, the licence server and forwarding of the contact e-mail.</li>
+<li>Discord: copies of feedback sent from the app, and the support community.</li>
+<li>GitHub: downloads and updates of the app.</li>
+<li>Google: the mailbox behind the contact address.</li>
+<li>Paddle: payments, once sales open.</li>
+</ul>
 <h2>Your rights</h2>
 <p>You can ask for access, correction, deletion or a copy of your data, and object to its use. Just write to {email}. We answer within 30 days. Deleting the data may deactivate the licence.</p>
 <h2>Complaints</h2>
