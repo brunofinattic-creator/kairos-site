@@ -33,18 +33,26 @@
     /bot|crawl|spider|slurp/i.test(navigator.userAgent)
       ? 'pt-BR'
       : 'en')
-  if (other && !english && wanted === 'en' && !document.referrer.includes('/en/')) {
+  // A personal link (a friend's invite, #t=…) was made in the language its sender chose: keep it.
+  const personal = location.hash.startsWith('#t=')
+  if (other && !english && !personal && wanted === 'en' && !document.referrer.includes('/en/')) {
     // Keep the query: a checkout link carries its transaction there.
     location.replace(other.getAttribute('href') + location.search + location.hash)
     return
   }
 
-  // Download buttons point at the newest installer once GitHub answers.
+  // Download buttons point at the newest installer once GitHub answers. During the closed beta
+  // (site.config.json "prereleases": true) that includes pre-releases; at public launch, the
+  // newest stable release ("latest", which skips pre-releases).
   const downloads = document.querySelectorAll('[data-download]')
   if (downloads.length > 0) {
-    fetch(`https://api.github.com/repos/${site.releases}/releases/latest`)
+    const list = `https://api.github.com/repos/${site.releases}/releases`
+    fetch(site.prereleases ? `${list}?per_page=10` : `${list}/latest`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((release) => {
+      .then((answer) => {
+        const release = Array.isArray(answer)
+          ? answer.find((r) => !r.draft && r.assets?.some((a) => a.name.endsWith('.exe')))
+          : answer
         const installer = release?.assets?.find((a) => a.name.endsWith('.exe'))
         const url = String(installer?.browser_download_url ?? '')
         if (!url.startsWith('https://github.com/')) return
