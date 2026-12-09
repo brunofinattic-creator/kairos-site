@@ -1,142 +1,368 @@
+// Portuguese (the default language). Every page here has an English twin in en.mjs with the
+// same key, the same section ids and the same {tokens}; build.mjs checks it.
+// Prices, founding slots, Paddle and videos come from site.config.json.
+
+
+const yes = '<td class="yes">{icon:check}<span class="sr">incluído</span></td>'
+const no = '<td class="no">{icon:dash}<span class="sr">não incluído</span></td>'
+
 export default {
   lang: 'pt-BR',
   strings: {
     other: 'English',
-    footer: 'Kairos é um navegador independente. Não é afiliado a nenhum jogo.',
-    draft: 'Rascunho, revisar antes do lançamento.',
+    otherShort: 'EN',
+    skip: 'Pular para o conteúdo',
+    navLabel: 'Principal',
+    footLabel: 'Páginas do site',
+    downloadShort: 'Baixar',
+    footer: 'Um navegador feito por um jogador, para a comunidade. Não é afiliado a nenhum jogo.',
+    fine: 'Kairos VIP é vendido pela Paddle (Paddle.com), revendedora responsável pela cobrança. Kairos é um projeto pessoal e independente.',
+    draft: 'RASCUNHO — revisão jurídica pendente. Este texto ainda não foi revisado, não tem validade legal e pode mudar antes do lançamento.',
+    draftTag: 'rascunho',
+    shotSoon: 'Captura em breve',
+    videoSoon: 'Em breve',
+    videoPlay: 'Assistir',
     discordSoon: 'O convite do Discord será publicado aqui em breve.',
     discordJoin: 'Entrar no Discord',
-    formSoon: 'O formulário abre em breve. Enquanto isso, peça no Discord.',
-    formSent: 'Pedido recebido. Obrigado!',
-    formError: 'Não deu para enviar agora. Tente de novo mais tarde.',
-    vote: 'Votar',
-    voted: 'Votado',
-    votes: 'votos',
-    latest: 'Baixar o Kairos {version} para Windows',
+    sandbox: 'Ambiente de teste (sandbox da Paddle): nenhum valor real é cobrado.',
+    js: {
+      latest: 'Versão {version} · Windows 10 e 11',
+      formSoon: 'O formulário abre em breve. Enquanto isso, peça no Discord.',
+      formSent: 'Pedido recebido. Obrigado!',
+      formError: 'Não deu para enviar agora. Tente de novo mais tarde.',
+      vote: 'Votar',
+      voted: 'Votado',
+      votes: 'votos',
+      checkoutOpening: 'Abrindo o pagamento…',
+      checkoutError:
+        'Não deu para abrir o pagamento. Confira sua conexão e tente de novo, ou volte ao Kairos e clique em Comprar VIP outra vez.',
+    },
   },
-  nav: ['battle-center', 'features', 'pricing', 'download', 'help'],
-  footerNav: ['sigma', 'games', 'changelog', 'creators', 'privacy', 'terms', 'refunds', 'contact'],
+  nav: [
+    ['Recursos', '{page:index}#features'],
+    ['Kairos VIP', '{page:index}#vip'],
+    ['Preços', '{page:index}#pricing'],
+    ['Perguntas', '{page:index}#faq'],
+  ],
+  footerNav: ['download', 'changelog', 'games', 'creators', 'contact', 'terms', 'privacy', 'refunds'],
+
+  // The checkout page's middle part: one version without a Paddle token, one with.
+  checkoutClosed: `<div class="callout">{icon:lock}<p><strong>As compras ainda não estão abertas.</strong> Primeiro vem um beta com poucos jogadores; quando as vendas abrirem, o aviso sai no Discord e o botão <strong>Comprar VIP</strong> aparece no Kairos. Nada é cobrado hoje.</p></div>
+<h2>Como vai funcionar</h2>
+<ol><li>No Kairos, abra <strong>Configurações → Conta → Kairos VIP</strong> e clique em <strong>Comprar VIP</strong>.</li><li>O pagamento abre no seu navegador, nesta página, pelo checkout da Paddle.</li><li>Quando a Paddle confirmar, a chave de licença aparece sozinha no Kairos e o VIP liga neste PC.</li></ol>`,
+  checkoutOpen: `{sandbox}<div id="checkout" class="checkout">
+<div data-state="start"><div class="callout">{icon:arrow}<p><strong>A compra começa no Kairos.</strong> Abra <strong>Configurações → Conta → Kairos VIP</strong> e clique em <strong>Comprar VIP</strong>. O Kairos abre esta página com o seu pedido, e a chave volta direto para ele depois do pagamento.</p></div></div>
+<div data-state="ready" hidden><div class="callout">{icon:shield}<p>Seu pedido está pronto. Confira o resumo abaixo e abra o pagamento seguro da Paddle. O valor final aparece no checkout antes de você confirmar.</p></div><p><button class="btn btn-lg" id="pay" type="button">{icon:lock}Continuar para o pagamento</button></p><p class="note" id="pay-status" role="status"></p></div>
+<div data-state="done" hidden><div class="callout ok">{icon:check}<p><strong>Pagamento enviado. Obrigado!</strong> Volte ao Kairos: a chave aparece em <strong>Configurações → Conta → Kairos VIP</strong> assim que a Paddle confirmar, normalmente em menos de um minuto. Guarde o recibo que a Paddle mandou por e-mail: o código da transação (txn_…) serve para recuperar a chave.</p></div></div>
+<noscript><p class="callout">{icon:lock}O pagamento precisa de JavaScript ligado nesta página.</p></noscript>
+</div>`,
+
   pages: {
     index: {
+      file: 'index.html',
+      layout: 'home',
       nav: 'Início',
-      title: 'Kairos: o navegador para jogos de navegador e idle',
+      title: 'Kairos: o navegador para quem joga idle e jogos de navegador',
       description:
-        'Abas verticais, jogos que não dormem, avisos na hora certa e relatórios das suas batalhas. Para Windows.',
-      body: `<h1>Seu jogo continua rodando. Você é avisado quando importa.</h1>
-<p class="lead">Kairos é um navegador para Windows feito para quem joga idle e jogos de navegador: abas verticais, várias contas lado a lado, jogos que nunca dormem em segundo plano e avisos lidos direto da tela do jogo.</p>
-<div class="actions"><a class="btn" href="download.html">Baixar para Windows</a><a class="btn ghost" href="battle-center.html">Conhecer a Central de Batalhas</a></div>
-<div class="shot">Captura 1: o Kairos com dois jogos em mosaico</div>
-<div class="grid">
-<div class="card"><h3>Modo idle</h3><p>Abas marcadas como jogo rodam em velocidade total em segundo plano, minimizadas ou na bandeja. O resto pode dormir e economizar memória.</p></div>
-<div class="card"><h3>Várias contas</h3><p>Cada perfil tem sua própria sessão. Duas contas do mesmo jogo, lado a lado.</p></div>
-<div class="card"><h3>Conselheiro</h3><p>Você mostra um cronômetro ou número na tela; o Kairos lê e avisa. Ele só lê: nunca clica no jogo.</p></div>
-<div class="card"><h3>Modo jogo</h3><p>Jogando outra coisa em tela cheia? Os avisos esperam e chegam em um resumo depois.</p></div>
+        'Navegador grátis para Windows: abas verticais, várias contas lado a lado, jogos que não dormem e avisos lidos da tela. Kairos VIP: relatórios de batalha do Sigma Project.',
+      body: `<section class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">{icon:windows}Navegador grátis para Windows</p>
+<h1>Seu jogo continua rodando. <span class="hl">Você olha quando importa.</span></h1>
+<p class="lead">O Kairos é um navegador feito por um jogador de Sigma Project para quem joga idle e jogos de navegador: abas verticais, várias contas lado a lado e abas de jogo que nunca dormem em segundo plano.</p>
+<div class="actions"><a class="btn btn-lg" href="{releases}" data-download>{icon:download}Baixar grátis</a><a class="btn btn-lg ghost" href="#vip">Conhecer o Kairos VIP</a></div>
+<p class="meta"><span data-version>Windows 10 e 11</span> · grátis para sempre · sem conta</p>
+<p class="trust">{icon:shield}<span><strong>Não é bot:</strong> o Kairos só lê o que o jogo mostra. Ele nunca clica, digita ou joga por você.</span></p>
 </div>
-<p class="note">Fase beta fechada: tudo está liberado enquanto testamos.</p>`,
-    },
-    'battle-center': {
-      nav: 'Central de Batalhas',
-      title: 'Central de Batalhas: relatórios das suas lutas',
-      description:
-        'Cada batalha salva no seu computador, com relatório, adversários, seu time e testes de mudanças.',
-      body: `<h1>Entenda por que ganhou ou perdeu</h1>
-<p class="lead">A Central de Batalhas salva cada luta a partir da própria tela do jogo, sem clicar em nada, e transforma o registro em frases simples e números.</p>
-<div class="shot">Captura 2: o resumo de uma batalha</div>
-<div class="grid">
-<div class="card"><h3>Relatório</h3><p>Destaques dos dois times, dano por golpe, controle, buffs, cura e linha do tempo.</p></div>
-<div class="card"><h3>Scout antes da luta</h3><p>Na tela da arena, um cartão mostra seu histórico com aquele adversário, ou como você se saiu contra cada criatura do time dele.</p></div>
-<div class="card"><h3>Meu time</h3><p>Sua pontuação ao longo do tempo, quem mais bate, quem sobrevive, melhores e piores confrontos.</p></div>
-<div class="card"><h3>Testar uma mudança</h3><p>Trocou um golpe? Jogue em modo teste e compare com as lutas de antes.</p></div>
+<div class="hero-art">
+<div class="window">
+<div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="body">
+<div class="rail" aria-hidden="true"><b>JOGOS</b><span class="game on">Sigma · conta 1</span><span class="game">Sigma · conta 2</span><span>Batalhas</span><b>ABAS</b><span>Discord</span><span>Wiki</span><span>Notícias</span></div>
+<div class="page">{shot:home|Início da Central de Batalhas: resultado da última luta, pontuação da semana e oponentes mais perigosos|eager}</div>
 </div>
-<div class="shot">Captura 3: o cartão de scout ao lado do jogo</div>
-<p>Hoje a Central de Batalhas funciona com o <a href="sigma.html">Sigma Project</a>. Os dados ficam no seu computador.</p>`,
-    },
-    sigma: {
-      nav: 'Sigma Project',
-      title: 'Kairos para Sigma Project',
-      description:
-        'Idle sem travar, várias contas, avisos de boost e relatórios de batalha para quem joga Sigma Project.',
-      body: `<h1>Feito para quem joga Sigma Project</h1>
-<p class="lead">Deixe a caçada rodando, acompanhe duas contas e veja o relatório de cada luta.</p>
-<ul><li>A caçada continua em velocidade total em segundo plano.</li><li>Duas contas ao mesmo tempo, cada uma no seu perfil.</li><li>Avisos quando um boost ou cronômetro que você marcou termina.</li><li>Histórico das caçadas, com XP e lucro por hora como o jogo mostra.</li><li>Relatório de batalha, scout do adversário e testes de time.</li></ul>
-<div class="shot">Captura 4: o cartão do jogo com cronômetros</div>
-<div class="actions"><a class="btn" href="download.html">Baixar</a></div>
-<p class="note">Kairos não é afiliado ao Sigma Project e nunca joga por você: ele só lê o que está na tela.</p>`,
-    },
-    features: {
-      nav: 'Recursos',
-      title: 'Recursos do Kairos',
-      description: 'Tudo o que o Kairos faz.',
-      body: `<h1>Recursos</h1>
-<h2>Navegador</h2><ul><li>Abas verticais, várias janelas, mosaico 1×2 e 2×2.</li><li>Paleta de comandos (Ctrl+K), downloads, histórico, zoom por site.</li><li>Gerenciador de senhas criptografado pelo Windows, com importação do Chrome.</li><li>Painéis laterais para WhatsApp, Discord ou qualquer site, com resposta rápida.</li></ul>
-<h2>Jogos</h2><ul><li>Cartões com miniatura ao vivo e estado de cada cliente.</li><li>Perfis com sessões separadas e proxy opcional por perfil.</li><li>Avisos de travamento, queda e tela de login.</li><li>Cronômetros que contam mesmo com o Kairos fechado.</li><li>Regras: quando algo acontece na tela, avisar, tocar um som ou mostrar a aba.</li><li>Gerenciador de tarefas com memória e CPU por aba.</li></ul>
-<h2>O que o Kairos não faz</h2><p>Nunca clica nem digita em um jogo. Não é um bot.</p>`,
-    },
-    pricing: {
-      nav: 'Preços',
-      title: 'Preços: Grátis e Pro',
-      description: 'O navegador é grátis para sempre. O Pro aprofunda a Central de Batalhas.',
-      body: `<h1>O navegador é grátis. Para sempre.</h1>
-<p class="lead">O Kairos Pro aprofunda a Central de Batalhas. Durante o beta, tudo está liberado.</p>
-<div class="grid">
-<div class="card"><h3>Grátis</h3><div class="price">R$ 0</div><ul><li>Navegador e todos os recursos manuais</li><li>Captura de batalhas</li><li>Resumo da última luta e as 20 últimas batalhas</li><li>Imagem para compartilhar (com marca d’água)</li></ul></div>
-<div class="card featured"><h3>Pro mensal</h3><div class="price">R$ 9,90<small>/mês</small></div><ul><li>Relatório detalhado</li><li>Adversários e scout</li><li>Testar uma mudança e tendências do time</li><li>Histórico sem limite e exportação CSV</li><li>Recursos futuros de IA e nuvem</li></ul></div>
-<div class="card"><h3>Pro anual</h3><div class="price">R$ 74,90<small>/ano</small></div><p>Tudo do Pro, economizando cerca de 37% sobre o mensal.</p></div>
-<div class="card"><h3>Fundadores</h3><div class="price">R$ 59,90<small>/ano</small></div><p>Para as primeiras 200 assinaturas anuais, enquanto a assinatura continuar ativa.</p></div>
 </div>
-<p><strong>Teste de 14 dias, sem cartão.</strong> Começa na primeira batalha capturada. Indique um amigo: 7 dias a mais para os dois (até 4 por mês).</p>
-<p class="note">O pagamento ainda não está aberto. Nada é cobrado hoje.</p>
-<h2>Pix e pagamento</h2>
-<details><summary>Vou poder pagar com Pix?</summary><p>A intenção é oferecer Pix e Pix Automático, além de cartão e PayPal, pelo nosso parceiro de pagamentos (Paddle). O que estiver disponível no dia do lançamento aparece na tela de pagamento.</p></details>
-<details><summary>Pix Automático renova sozinho?</summary><p>Sim: com o Pix Automático você autoriza a cobrança uma vez no seu banco e pode cancelar por lá ou pela sua conta quando quiser.</p></details>
-<details><summary>E se eu deixar de assinar?</summary><p>Você volta para o Grátis. Suas batalhas continuam salvas no seu computador.</p></details>`,
+<p class="window-note">Central de Batalhas com dados de teste.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="features">
+<div class="wrap">
+<header class="section-head"><p class="kicker">Grátis, para sempre</p><h2>Um navegador que entende jogo de navegador</h2><p>Tudo nesta parte é grátis e continua grátis: sem teste, sem limite de tempo, sem anúncio.</p></header>
+<div class="features">
+<article class="feature">{shot:tabs|Abas verticais com os jogos em cartões no topo}<div class="ft"><h3>{icon:tabs}Abas verticais</h3><p>As abas ficam numa coluna à esquerda. Seus jogos viram cartões no topo, com miniatura ao vivo e um sinal verde, amarelo ou vermelho para cada cliente.</p></div></article>
+<article class="feature">{shot:profiles|Duas contas do mesmo jogo em perfis separados}<div class="ft"><h3>{icon:users}Várias contas, isoladas</h3><p>Cada perfil tem a própria sessão, com cookies e logins separados. Duas contas do mesmo jogo ficam abertas lado a lado, sem uma derrubar a outra.</p></div></article>
+<article class="feature">{shot:idle|Jogo rodando com o Kairos minimizado}<div class="ft"><h3>{icon:moon}Modo idle</h3><p>Abas de jogo rodam em velocidade total em segundo plano, minimizadas ou na bandeja. As outras podem dormir para economizar memória.</p></div></article>
+<article class="feature">{shot:mosaic|Quatro abas de jogo em mosaico 2×2}<div class="ft"><h3>{icon:grid}Mosaico</h3><p>Duas ou quatro abas na mesma janela (1×2 ou 2×2), cada uma com o próprio foco e som. Ideal para acompanhar várias contas.</p></div></article>
+<article class="feature">{shot:fields|Uma caixa desenhada sobre um cronômetro do jogo}<div class="ft"><h3>{icon:timer}Campos ensinados e avisos</h3><p>Desenhe uma caixa sobre um cronômetro ou número do jogo. O Kairos lê (do texto da página ou com OCR no seu PC) e avisa quando acaba, sobe ou para de mudar.</p></div></article>
+<article class="feature">{shot:panels|Discord aberto no painel lateral ao lado do jogo}<div class="ft"><h3>{icon:panel}Painéis laterais</h3><p>WhatsApp, Discord ou qualquer site num painel à direita do jogo, com contador de mensagens e resposta rápida pelas bolhas.</p></div></article>
+</div>
+<div class="also">
+<h3>Também grátis</h3>
+<p>{icon:key}<span><strong>Senhas</strong> criptografadas pelo Windows; preenche só quando você pede, nunca em jogos.</span></p>
+<p>{icon:bell}<span><strong>Modo jogo:</strong> jogando outra coisa em tela cheia, os avisos esperam e chegam num resumo.</span></p>
+<p>{icon:chart}<span><strong>Caçadas:</strong> histórico com XP e lucro por hora, do jeito que o jogo mostra.</span></p>
+<p>{icon:target}<span><strong>Regras:</strong> quando algo aparece na tela, avisar, tocar um som ou mostrar a aba.</span></p>
+<p>{icon:swords}<span><strong>Captura de lutas</strong> e resumo das 20 lutas mais recentes.</span></p>
+<p>{icon:pc}<span><strong>Gerenciador de tarefas</strong> com memória e CPU de cada aba.</span></p>
+</div>
+</div>
+</section>
+
+<section class="section vip" id="vip">
+<div class="wrap">
+<header class="section-head"><p class="kicker">{icon:spark}Kairos VIP · Sigma Project</p><h2>O que você aprende de cada luta</h2><p>A Central de Batalhas guarda cada luta de arena a partir da tela de resultado e do Registro do jogo, sem clicar em nada. Com o VIP, cada luta vira um relatório que explica por que você ganhou ou perdeu, e o que testar na próxima.</p></header>
+
+<div class="show">
+<div class="shot-frame">{shot:report|Relatório de uma vitória: resumo com destaques dos dois times, Veredito e momentos importantes}</div>
+<div><p class="tag-line">Relatório completo</p><h3>Por que você ganhou (ou perdeu)</h3><p>O resumo diz quem foi o MVP, quem foi a maior ameaça e quanto de vida sobrou. O <strong>Veredito</strong> fecha a luta em três linhas.</p>
+<ul class="ticks"><li>{icon:check}<span><strong>Medidas justas:</strong> HP inimigo tirado por segundo e dano recebido em relação ao próprio HP, que dá para comparar entre oponentes diferentes.</span></li><li>{icon:check}<span><strong>Força do oponente:</strong> HP máximo pelo log e quanto cada golpe dele tirou de você, comparado ao seu time.</span></li><li>{icon:check}<span>Dano, controle, buffs cancelados, cura, linha do tempo e o registro inteiro, para quem quer cavar.</span></li></ul></div>
+</div>
+
+<div class="show flip">
+<div class="shot-frame tall">{shot:scout|Cartão de Scout de um oponente: histórico, força de cada criatura dele e seus melhores contra ele}</div>
+<div><p class="tag-line">Scout</p><h3>Saiba contra quem vai lutar, antes de lutar</h3><p>Na tela da Arena, um cartão abre ao lado do jogo: seu histórico com aquele jogador, quão forte é cada criatura do time dele e quais das suas renderam mais contra ele.</p><p>O Kairos só sugere. Quem monta o time é você.</p></div>
+</div>
+
+<div class="show">
+<div class="shot-frame">{shot:team|Meu time: pontuação ao longo do tempo e médias por batalha de cada membro do time}</div>
+<div><p class="tag-line">Meu time</p><h3>Quem carrega, quem sofre, quem sobra</h3><p>Médias por batalha de cada membro: dano causado e recebido, cura, controle, sobrevivência, contra quem rende e contra quem sofre.</p><ul class="ticks"><li>{icon:check}<span>Também por posição (frente e trás), por formação e por golpe.</span></li><li>{icon:check}<span>Sua pontuação ao longo do tempo.</span></li></ul></div>
+</div>
+
+<div class="show flip">
+<div class="shot-frame">{shot:compare|Comparação de duas lutas, membro a membro}</div>
+<div><p class="tag-line">Comparar duas lutas</p><h3>O que mudou de uma luta para a outra</h3><p>Escolha duas lutas e veja a diferença, membro a membro. Contra o mesmo oponente a comparação é completa; contra oponentes diferentes, valem as medidas justas.</p></div>
+</div>
+
+<div class="show">
+<div class="shot-frame">{shot:history|Histórico com todos os oponentes: vitórias, medidas justas e lutas recentes}</div>
+<div><p class="tag-line">Histórico</p><h3>Como você tem ido, de verdade</h3><p>Todos os oponentes juntos: vitórias, medidas justas e tendências, filtrados por período, resultado e força do oponente, para comparar igual com igual.</p></div>
+</div>
+
+<div class="show flip">
+<div class="shot-frame">{shot:opponent|Página de um oponente: time de sempre, quem é perigoso e o que funcionou}</div>
+<div><p class="tag-line">Adversários</p><h3>Uma ficha para cada oponente</h3><p>O time de sempre, quem é perigoso, o que costumam fazer e o que funcionou para você.</p></div>
+</div>
+
+<div class="extras">
+<div class="mini"><h3>{icon:flask}Testar uma mudança</h3><p>Trocou um golpe? Lute em modo teste e compare com as lutas de antes.</p></div>
+<div class="mini"><h3>{icon:card}Suas cartas</h3><p>Anote o que a carta mostra no jogo para completar o HP máximo que o log não dá.</p></div>
+<div class="mini"><h3>{icon:file}Exportar CSV</h3><p>Leve seus números para a planilha que quiser.</p></div>
+</div>
+<p class="fineprint">Capturas com dados de teste e nomes fictícios. A Central de Batalhas funciona hoje com o Sigma Project. Para o relatório completo, abra o Registro da luta no jogo; sem ele fica o resumo da tela de resultado.</p>
+</div>
+</section>
+
+<section class="section" id="compare">
+<div class="wrap">
+<header class="section-head"><p class="kicker">Grátis e VIP</p><h2>O que muda com o VIP</h2><p>O navegador inteiro é grátis. O VIP abre as análises da Central de Batalhas.</p></header>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela Grátis e VIP">
+<table class="compare">
+<thead><tr><th scope="col">Recurso</th><th scope="col">Grátis</th><th scope="col">VIP</th></tr></thead>
+<tbody>
+<tr class="group"><th scope="rowgroup" colspan="3">Navegador</th></tr>
+<tr><th scope="row">Abas verticais, perfis isolados, modo idle, mosaico</th>${yes}${yes}</tr>
+<tr><th scope="row">Painéis laterais, senhas, modo jogo, gerenciador de tarefas</th>${yes}${yes}</tr>
+<tr><th scope="row">Campos ensinados, cronômetros, avisos, regras e caçadas</th>${yes}${yes}</tr>
+<tr class="group"><th scope="rowgroup" colspan="3">Central de Batalhas (Sigma Project)</th></tr>
+<tr><th scope="row">Captura de lutas<small>sempre, de graça</small></th>${yes}${yes}</tr>
+<tr><th scope="row">Resumo da tela de resultado</th><td><span class="txt">20 lutas mais recentes</span></td><td><span class="txt">todas</span></td></tr>
+<tr><th scope="row">Relatório completo, Veredito e medidas justas</th>${no}${yes}</tr>
+<tr><th scope="row">Força do oponente</th>${no}${yes}</tr>
+<tr><th scope="row">Scout antes da luta</th>${no}${yes}</tr>
+<tr><th scope="row">Adversários e histórico de cada oponente</th>${no}${yes}</tr>
+<tr><th scope="row">Meu time: por membro, posição, formação e golpe</th>${no}${yes}</tr>
+<tr><th scope="row">Comparar duas lutas</th>${no}${yes}</tr>
+<tr><th scope="row">Histórico com todos os oponentes</th>${no}${yes}</tr>
+<tr><th scope="row">Testar uma mudança e suas cartas</th>${no}${yes}</tr>
+<tr><th scope="row">Exportar CSV</th>${no}${yes}</tr>
+<tr class="group"><th scope="rowgroup" colspan="3">Suporte</th></tr>
+<tr><th scope="row">Comunidade no Discord<small>sem suporte individual</small></th>${yes}${yes}</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="pricing">
+<div class="wrap">
+<header class="section-head"><p class="kicker">Preço</p><h2>Um preço, um ano, sem pegadinha</h2><p>Pagamento único por 12 meses. Nada renova sozinho: no fim, você decide se quer mais um ano.</p></header>
+<div class="prices">
+<div class="plan featured">
+<span class="ribbon">Oferta de fundador</span>
+<h3>Kairos VIP · primeiro ano</h3>
+<p class="amount">{price:founding}</p>
+<p class="per">pelos primeiros 12 meses</p>
+<p class="slots">{icon:spark}Restam {slots:foundingLeft} de {slots:foundingSlots} vagas</p>
+<ul>
+<li>{icon:check}<span>Só para as {slots:foundingSlots} primeiras compras pagas</span></li>
+<li>{icon:check}<span>Desconto do primeiro ano; não é vitalício</span></li>
+<li>{icon:check}<span>Depois de 12 meses, renova pelo preço normal da época</span></li>
+</ul>
+</div>
+<div class="plan">
+<h3>Kairos VIP</h3>
+<p class="amount">{price:standard}</p>
+<p class="per">por 12 meses</p>
+<ul>
+<li>{icon:check}<span>Pagamento único, sem renovação automática</span></li>
+<li>{icon:check}<span>Renove quando quiser, pelo preço publicado no dia</span></li>
+<li>{icon:check}<span>Renovar antes do fim soma 12 meses ao que falta</span></li>
+</ul>
+</div>
+</div>
+<div class="both">
+<p>{icon:pc}<span>1 PC por vez, com troca pelo próprio app</span></p>
+<p>{icon:chat}<span>Suporte pela comunidade no Discord</span></p>
+<p>{icon:lock}<span>Pagamento pela Paddle; o Kairos nunca vê seu cartão</span></p>
+</div>
+<div class="howbuy">
+<div class="callout">{icon:lock}<p><strong>As vendas ainda não abriram.</strong> Primeiro vem um beta com poucos jogadores. Quando abrir, a compra começa no Kairos (<strong>Configurações → Conta → Kairos VIP</strong>), o pagamento abre no seu navegador e a chave chega sozinha no app. O aviso sai no Discord. <a href="{page:buy}">Como funciona a compra</a></p></div>
+<p class="note">O contador de vagas é atualizado à mão. Preços em reais (BRL); o valor final aparece no checkout antes de você pagar. <a href="{page:refunds}">Reembolso</a> · <a href="{page:terms}">Termos</a></p>
+</div>
+</div>
+</section>
+
+<section class="section" id="licence">
+<div class="wrap">
+<header class="section-head"><p class="kicker">Licença</p><h2>Como a licença funciona</h2><p>Sem conta, sem senha: uma chave de licença, guardada no seu PC.</p></header>
+<div class="cards">
+<div class="card"><h3>{icon:key}Chave de licença</h3><p>Depois do pagamento, a chave aparece no Kairos e fica salva, criptografada, neste PC. Guarde o recibo da Paddle.</p></div>
+<div class="card"><h3>{icon:pc}1 PC por vez</h3><p>Trocou de PC? Clique em <strong>Desativar este PC</strong>, ou só ative a chave no novo: o antigo é desativado sozinho. Até 3 trocas a cada 30 dias.</p></div>
+<div class="card"><h3>{icon:offline}Sem internet</h3><p>O Kairos confere a licença ao abrir e uma vez por dia. Sem conexão, o VIP continua por até 7 dias.</p></div>
+<div class="card wide"><h3>{icon:calendar}Quando o VIP vence</h3><p>As análises do VIP travam, mas <strong>nada é apagado</strong>. As lutas capturadas enquanto o VIP estava ativo continuam abertas por completo, com CSV, para sempre. Lutas novas continuam sendo guardadas e aparecem completas se você renovar. O navegador continua grátis. O Kairos avisa 30, 7 e 1 dia antes.</p></div>
+<div class="card"><h3>{icon:refresh}Renovação manual</h3><p>Nunca cobramos sozinhos. Você renova se quiser, pelo preço publicado no dia.</p></div>
+<div class="card"><h3>{icon:undo}Perdeu a chave?</h3><p>No Kairos, use o e-mail da compra e o código da transação do recibo (txn_…). Você recebe uma chave nova; a antiga deixa de valer.</p></div>
+<div class="card"><h3>{icon:shield}Reembolso em 7 dias <span class="pending">PENDING REVIEW</span></h3><p>Direito de arrependimento de 7 dias. O reembolso desativa a licença; suas lutas continuam no PC. <a href="{page:refunds}">Detalhes</a></p></div>
+<div class="card"><h3>{icon:chat}Suporte na comunidade</h3><p>Dúvidas e problemas no Discord. É um projeto pessoal: não há suporte individual nem prazo de resposta.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="videos">
+<div class="wrap">
+<header class="section-head"><p class="kicker">Vídeos</p><h2>Veja funcionando</h2><p>Vídeos curtos, gravados com dados de teste.</p></header>
+<div class="videos">
+{video:install|Como instalar|install}
+{video:center|Central de Batalhas em 2 minutos|report}
+{video:scout|Scout antes da luta|scout}
+</div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="wrap">
+<header class="section-head"><p class="kicker">Perguntas</p><h2>Perguntas frequentes</h2></header>
+<div class="faq">
+<details><summary>O Kairos é um bot? Posso ser banido?</summary><p>Não é bot. O Kairos nunca clica, digita ou joga por você: ele só lê o que já está na tela, como você leria. Mesmo assim, cada jogo tem as próprias regras (inclusive sobre várias contas) e quem decide é o jogo. Confira as regras do seu; ninguém pode garantir o que um jogo vai decidir.</p></details>
+<details><summary>Meus dados saem do meu PC?</summary><p>Suas lutas, histórico, senhas, abas e leituras de tela ficam no seu computador, e o Kairos não tem telemetria. Ele só fala com a internet para abrir os sites que você visita, procurar atualizações, conferir a licença VIP (a chave e um código do PC, nunca suas lutas) e enviar um comentário quando você clica em enviar. Veja a <a href="{page:privacy}">privacidade</a>.</p></details>
+<details><summary>Funciona sem internet?</summary><p>A leitura de tela e o OCR rodam no seu PC, sem nuvem nem serviço pago. O VIP confere a licença ao abrir e uma vez por dia, e funciona até 7 dias sem conexão. Os jogos, claro, precisam de internet.</p></details>
+<details><summary>Preciso pagar para usar o navegador?</summary><p>Não. Navegador, perfis, modo idle, mosaico, campos ensinados, avisos e captura de lutas são grátis para sempre. O VIP é só para as análises da Central de Batalhas.</p></details>
+<details><summary>O VIP renova sozinho?</summary><p>Não. É um pagamento único por 12 meses. No fim você escolhe se renova, pelo preço publicado no dia. A oferta de fundador vale só para o primeiro ano.</p></details>
+<details><summary>O que acontece quando o VIP vence?</summary><p>As análises travam até você renovar, mas nada é apagado. As lutas capturadas enquanto o VIP estava ativo continuam abertas por completo, com CSV. O navegador e a captura continuam funcionando.</p></details>
+<details><summary>Posso usar em dois PCs?</summary><p>Um PC por vez. Para trocar, desative no PC antigo ou só ative a chave no novo (até 3 trocas a cada 30 dias).</p></details>
+<details><summary>Perdi minha chave. E agora?</summary><p>Em Configurações → Conta → Kairos VIP, use “Perdeu sua chave?” com o e-mail da compra e o código da transação (txn_…) do recibo da Paddle. Uma chave nova é criada e a antiga para de funcionar.</p></details>
+<details><summary>Posso pedir reembolso?</summary><p>Sim: 7 dias de direito de arrependimento a partir da compra <span class="pending">PENDING REVIEW</span>. O reembolso desativa a licença e não mexe nas suas lutas. Veja <a href="{page:refunds}">reembolso</a>.</p></details>
+<details><summary>Como é o pagamento?</summary><p>Pelo checkout da Paddle, a revendedora que vende e cobra o Kairos VIP. Os meios de pagamento disponíveis aparecem no checkout. O Kairos nunca vê os dados do seu cartão.</p></details>
+<details><summary>O login com Google não funciona no Kairos</summary><p>O Google recusa login em alguns navegadores que não são o Chrome. O Kairos nunca finge ser o Chrome nem copia cookies de outro navegador, então nem sempre dá. Quando o jogo tiver login por e-mail e senha, use esse; o Kairos explica isso na barra quando acontece.</p></details>
+<details><summary>Como funciona o suporte?</summary><p>Só pela comunidade no Discord: dúvidas, bugs e ideias. É um projeto pessoal, então não há suporte individual nem prazo de resposta garantido, inclusive para quem é VIP.</p></details>
+</div>
+</div>
+</section>
+
+<section class="section alt" id="download">
+<div class="wrap band">
+<div class="get">
+<h2>Baixe o Kairos</h2>
+<p>Grátis, para Windows 10 e 11. Depois de instalado, ele se atualiza sozinho e só reinicia quando você pedir.</p>
+<div class="actions"><a class="btn btn-lg" href="{releases}" data-download>{icon:download}Baixar para Windows</a></div>
+<p class="note"><span data-version>Windows 10 e 11</span> · O Windows avisa na primeira instalação: <a href="{page:download}">veja como passar pelo SmartScreen</a>.</p>
+</div>
+<div id="community">
+<h2>Comunidade</h2>
+<p>Suporte, bugs, ideias e novidades ficam no Discord. Você também pode mandar um comentário pelo próprio Kairos.</p>
+<div class="actions">{discord}</div>
+<ul class="links"><li><a href="{page:changelog}">Novidades</a></li><li><a href="{page:games}">Pedir um jogo</a></li><li><a href="{page:creators}">Kit para criadores</a></li></ul>
+</div>
+</div>
+</section>`,
     },
+
     download: {
+      file: 'baixar.html',
       nav: 'Baixar',
       title: 'Baixar o Kairos para Windows',
-      description: 'Instalador para Windows 10 e 11.',
+      description: 'Instalador grátis para Windows 10 e 11.',
       body: `<h1>Baixar o Kairos</h1>
-<p class="lead">Windows 10 e 11.</p>
-<div class="actions"><a class="btn" id="download" href="{releases}">Ver a versão mais recente</a></div>
+<p class="lead">Grátis, para Windows 10 e 11.</p>
+<div class="actions"><a class="btn btn-lg" href="{releases}" data-download>{icon:download}Baixar para Windows</a><a class="btn btn-lg ghost" href="{releases}">Todas as versões</a></div>
+<p class="note" data-version>Windows 10 e 11</p>
 <h2>O aviso do SmartScreen</h2>
 <p>O instalador ainda não tem assinatura digital (um certificado pago), então o Windows avisa na primeira instalação. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</p>
-<figure><img src="{assets}smartscreen-pt.svg" alt="Ilustração do aviso do SmartScreen: Mais informações e depois Executar assim mesmo" width="720" height="340"></figure>
-<p>Baixe somente por esta página ou pelo repositório oficial de versões. Depois de instalado, o Kairos se atualiza sozinho e só reinicia quando você pedir.</p>`,
+<figure><img src="{assets}smartscreen-pt.svg" alt="Ilustração do aviso do SmartScreen: Mais informações e depois Executar assim mesmo" width="720" height="340" loading="lazy"></figure>
+<p>Baixe somente por esta página ou pelo repositório oficial de versões. Depois de instalado, o Kairos se atualiza sozinho e só reinicia quando você pedir.</p>
+<h2>Primeiros passos</h2>
+<ol><li>Abra seu jogo e clique no <strong>+</strong> em JOGOS (ou Ctrl+D) para salvá-lo.</li><li>Para outra conta, crie um perfil em Configurações → Perfis e jogos.</li><li>No cartão do jogo, use “Ensinar um cronômetro ou número” para receber avisos.</li><li>Abra a Central de Batalhas pelo item Batalhas na barra lateral.</li></ol>`,
     },
-    games: {
-      nav: 'Jogos',
-      title: 'Jogos no Kairos',
-      description: 'O que funciona em cada jogo e como pedir o seu.',
-      body: `<h1>Jogos</h1>
-<div class="grid"><div class="card featured"><h3>Sigma Project</h3><p>Suporte completo: idle, avisos, caçadas e Central de Batalhas.</p></div>
-<div class="card"><h3>Outros jogos de navegador</h3><p>Ferramentas genéricas: modo idle, perfis, cronômetros, leitura de tela e regras.</p></div></div>
-<h2>Seu jogo não está aqui? Peça</h2>
-<form id="request"><label>Nome do jogo<input name="name" required maxlength="80"></label><label>Endereço<input name="url" type="url" required maxlength="300" placeholder="https://"></label><label>O que você quer que o Kairos faça?<textarea name="wants" rows="4" required maxlength="1000"></textarea></label><button class="btn" type="submit">Enviar pedido</button><p class="note" id="form-status" role="status"></p></form>
-<ul class="requests" id="requests"></ul>`,
+
+    buy: {
+      file: 'comprar.html',
+      nav: 'Comprar',
+      title: 'Comprar o Kairos VIP',
+      description: 'Pagamento do Kairos VIP pela Paddle: 12 meses, pagamento único, sem renovação automática.',
+      body: `<h1>Comprar o Kairos VIP</h1>
+<p class="lead">12 meses de VIP, pagamento único, pelo checkout da Paddle.</p>
+{checkout}
+<section class="summary-box" id="before">
+<h2>Antes de pagar</h2>
+<ul>
+<li><strong>Preço:</strong> {price:standard} por 12 meses. Oferta de fundador: {price:founding} pelos primeiros 12 meses, só para as {slots:foundingSlots} primeiras compras pagas (não é vitalícia). O checkout mostra o preço da sua compra antes de você confirmar.</li>
+<li><strong>Sem renovação automática.</strong> Pagamento único; renovar é uma nova compra, pelo preço publicado no dia.</li>
+<li><strong>1 PC por vez</strong>, com até 3 trocas a cada 30 dias.</li>
+<li><strong>Quando vence:</strong> as análises travam, nada é apagado; as lutas capturadas com o VIP ativo continuam abertas, com CSV.</li>
+<li><strong>Reembolso:</strong> 7 dias de direito de arrependimento <span class="pending">PENDING REVIEW</span>.</li>
+<li><strong>Suporte:</strong> só pela comunidade no Discord, sem prazo de resposta.</li>
+<li><strong>Quem vende:</strong> a Paddle (Paddle.com), revendedora responsável pela cobrança.</li>
+</ul>
+<p class="note">Leia também os <a href="{page:terms}">termos</a>, a <a href="{page:privacy}">privacidade</a> e o <a href="{page:refunds}">reembolso</a> (rascunhos em revisão).</p>
+</section>`,
     },
+
     changelog: {
+      file: 'novidades.html',
       nav: 'Novidades',
       title: 'Novidades por versão',
       description: 'O que mudou em cada versão do Kairos.',
       body: `<h1>Novidades</h1>
-<h2>0.4.2</h2><ul><li>Atualização automática, com canais estável e beta.</li><li>Conta Kairos, teste do Pro e envio de comentários.</li></ul>
-<h2>0.4.1</h2><ul><li>Relatórios completos abertos por padrão.</li><li>Cartão de scout antes da luta.</li><li>Correções: lados trocados em um resumo; janela de chave de acesso do Windows abrindo sozinha.</li></ul>
-<h2>0.4.0</h2><ul><li>Central de Batalhas: resultado salvo sem clicar, adversários, meu time, testar uma mudança.</li></ul>
-<h2>0.3</h2><ul><li>Relatórios de batalha a partir do registro do jogo.</li></ul>`,
+<p class="lead">As notas completas de cada versão aparecem no Kairos depois de atualizar.</p>
+<h2>0.4.7</h2><ul><li>Relatórios: “← Batalhas” volta para a lista com os filtros que você tinha.</li><li>Mesma criatura nos dois times (mesma espécie e nível) agora fica separada por time em todas as tabelas, no Scout e nos totais.</li><li>Nova seção “Buffs cancelados”: quanto tempo cada buff durou, quem cancelou e o dano com e sem ele.</li><li>Navegador: uma página de pagamento que um jogo abre depois do seu clique abre no seu navegador do sistema. O Kairos só abre o link; nunca clica nem preenche nada.</li></ul>
+<h2>0.4.6</h2><ul><li>Bônus de tipo (como Sunny Day) aparecem em “Passivos”, não como buffs.</li><li>Erros sem alvo no log não mostram mais “em ?”.</li></ul>
+<h2>0.4.5</h2><ul><li>O trio de frente sugerido pelo Scout diz em que se baseia (tipos, fraquezas e nível).</li><li>Uma caixa ensinada não lê nada quando o elemento não está na tela.</li></ul>
+<h2>0.4.4</h2><ul><li>O Registro agora completa a luta certa, e pares já separados são juntados.</li><li>Um relatório só com resumo diz o que falta, passo a passo.</li></ul>
+<h2>0.4.3</h2><ul><li>Scout com fraquezas do seu trio de frente, melhores golpes e trio sugerido.</li><li>Relatório com “Golpes” e “Quem bateu em quem”.</li><li>Senhas em páginas de login de jogos.</li></ul>
+<h2>0.4.2</h2><ul><li>Atualização automática, com canais estável e beta.</li></ul>
+<h2>0.4.1</h2><ul><li>Relatórios completos e cartão de Scout antes da luta.</li></ul>
+<h2>0.4.0</h2><ul><li>Central de Batalhas: resultado salvo sem clicar, adversários, meu time, testar uma mudança.</li></ul>`,
     },
-    help: {
-      nav: 'Ajuda',
-      title: 'Ajuda do Kairos',
-      description: 'Primeiros passos e perguntas frequentes.',
-      body: `<h1>Ajuda</h1>
-<h2>Primeiros passos</h2><ol><li>Abra seu jogo e clique no <strong>+</strong> em JOGOS (ou Ctrl+D) para salvá-lo.</li><li>Para outra conta, crie um perfil em Configurações → Perfis e jogos.</li><li>No cartão do jogo, use “Ensinar um cronômetro ou número” para receber avisos.</li><li>Abra a Central de Batalhas pelo item Batalhas na barra lateral.</li></ol>
-<h2>Perguntas</h2>
-<details><summary>Posso ser banido?</summary><p>O Kairos não envia cliques nem teclas para jogos: ele só lê a tela. Mesmo assim, as regras são de cada jogo; confira as do seu.</p></details>
-<details><summary>Minhas batalhas vão para algum servidor?</summary><p>Não. Elas ficam no seu computador. Veja a <a href="privacy.html">privacidade</a>.</p></details>
-<details><summary>A batalha apareceu só como resumo</summary><p>Abra o Registro no jogo: a mesma batalha vira um relatório completo.</p></details>
-<details><summary>O Google recusa o login</summary><p>O Google bloqueia alguns navegadores. O Kairos nunca finge ser o Chrome; use o login por e-mail do jogo quando houver.</p></details>`,
+
+    games: {
+      file: 'jogos.html',
+      nav: 'Jogos',
+      title: 'Jogos no Kairos',
+      description: 'O que funciona em cada jogo e como pedir o seu.',
+      body: `<h1>Jogos</h1>
+<div class="grid2"><div class="card"><h3>{icon:swords}Sigma Project</h3><p>Suporte completo: idle, avisos, caçadas e Central de Batalhas.</p></div>
+<div class="card"><h3>{icon:tabs}Outros jogos de navegador</h3><p>Ferramentas genéricas: modo idle, perfis, cronômetros, leitura de tela e regras.</p></div></div>
+<h2>Seu jogo não está aqui? Peça</h2>
+<form id="request"><label>Nome do jogo<input name="name" required maxlength="80"></label><label>Endereço<input name="url" type="url" required maxlength="300" placeholder="https://"></label><label>O que você quer que o Kairos faça?<textarea name="wants" rows="4" required maxlength="1000"></textarea></label><button class="btn" type="submit">Enviar pedido</button><p class="note" id="form-status" role="status"></p></form>
+<ul class="requests" id="requests"></ul>
+<p class="note">Pedir não garante que o jogo será feito; os mais votados vêm primeiro.</p>`,
     },
+
     creators: {
+      file: 'criadores.html',
       nav: 'Criadores',
       title: 'Kit para criadores de conteúdo',
       description: 'Logo, cores e texto para quem vai mostrar o Kairos.',
@@ -146,60 +372,77 @@ export default {
 <h2>Descrição curta</h2><p>“Kairos é um navegador para quem joga no navegador: jogos que não dormem, várias contas, avisos lidos da tela e relatórios de batalha.”</p>
 <h2>Regras simples</h2><ul><li>Pode gravar e mostrar o Kairos à vontade.</li><li>Não apresente o Kairos como bot: ele não joga por ninguém.</li><li>Não diga que há parceria oficial com um jogo.</li><li>Esconda nomes de outros jogadores nas suas capturas, quando der.</li></ul>`,
     },
-    privacy: {
-      nav: 'Privacidade',
-      title: 'Política de privacidade',
-      description: 'O que o Kairos guarda, onde e por quê (LGPD e GDPR).',
-      draft: true,
-      body: `<h1>Privacidade</h1>
-<p class="lead">Os dados do seu jogo ficam no seu computador.</p>
-<h2>O que fica só no seu computador</h2><p>Abas, histórico, senhas, cookies, perfis, jogos salvos, cronômetros, leituras de tela, caçadas e batalhas.</p>
-<h2>O que o servidor guarda, se você criar uma conta</h2>
-<table><tr><th>Dado</th><th>Para quê</th></tr>
-<tr><td>E-mail e, se usar Google, o identificador da conta Google</td><td>Entrar na conta</td></tr>
-<tr><td>Um código do aparelho (um resumo criptográfico; não identifica as peças do computador) e o nome que o Windows dá a ele</td><td>Limite de 2 aparelhos e um teste por aparelho</td></tr>
-<tr><td>Plano, datas do teste e do acesso, códigos beta usados, código de indicação e quem indicou quem</td><td>Liberar o Pro</td></tr>
-<tr><td>Sessões de acesso (somente o resumo da chave) e links de e-mail enviados</td><td>Segurança</td></tr>
-<tr><td>Um resumo criptográfico do e-mail e do aparelho que já usaram o teste (fica mesmo se a conta for excluída)</td><td>Um teste por pessoa e aparelho</td></tr>
-<tr><td>Comentários que você enviar, com o diagnóstico só se você marcar (a captura de tela é apenas repassada à equipe)</td><td>Corrigir problemas</td></tr>
-<tr><td>Pedidos de jogos e votos (o voto guarda um resumo do endereço de rede)</td><td>Escolher o que fazer</td></tr></table>
-<p>Quando o pagamento abrir, a Paddle será a vendedora e tratará os dados de pagamento; o Kairos guardará o identificador e a situação da assinatura.</p>
-<h2>Comentários</h2><p>Nada é enviado sem você clicar. O diagnóstico é mostrado antes e nunca inclui o conteúdo de páginas, nomes ou senhas.</p>
-<h2>Outros serviços</h2><p>O servidor roda na Cloudflare; os e-mails de acesso são enviados por um provedor de e-mail; os comentários são repassados a um canal privado no Discord; as atualizações vêm do GitHub. Este site é hospedado no GitHub Pages, sem cookies de rastreamento.</p>
-<h2>Seus direitos (LGPD e GDPR)</h2><p>Você pode pedir acesso, correção, cópia ou exclusão da sua conta pelo contato abaixo. Base legal: execução do contrato (conta e assinatura) e seu consentimento (comentários). Guardamos os dados enquanto a conta existir; comentários por até 12 meses.</p>
-<p>Responsável: [nome ou empresa a preencher]. Contato: veja <a href="contact.html">Contato</a>.</p>`,
-    },
-    terms: {
-      nav: 'Termos',
-      title: 'Termos de uso',
-      description: 'Regras de uso do Kairos.',
-      draft: true,
-      body: `<h1>Termos de uso</h1>
-<h2>O programa</h2><p>O Kairos é fornecido como está, em fase beta. Pode ter falhas; mantenha cópias do que for importante.</p>
-<h2>Jogos</h2><p>O Kairos não clica nem digita em jogos. Cada jogo tem as próprias regras, inclusive sobre várias contas; cumpri-las é responsabilidade sua.</p>
-<h2>Conta e Pro</h2><p>Uma conta é pessoal e vale em até 2 aparelhos. O Pro dá acesso aos recursos descritos em <a href="pricing.html">Preços</a> enquanto o teste ou a assinatura estiver ativo. Podemos suspender contas usadas para burlar o licenciamento.</p>
-<h2>Proibido</h2><p>Revender o acesso, contornar o licenciamento ou usar o Kairos para atacar serviços.</p>
-<h2>Responsabilidade</h2><p>Nos limites da lei, não respondemos por perdas indiretas, como perda de progresso em jogos. Seus direitos de consumidor continuam valendo.</p>
-<h2>Mudanças e lei aplicável</h2><p>Avisaremos mudanças importantes aqui e no programa. Aplica-se a lei brasileira, sem prejuízo das regras de proteção do consumidor do seu país.</p>`,
-    },
-    refunds: {
-      nav: 'Reembolso',
-      title: 'Política de reembolso',
-      description: 'Reembolso em até 14 dias.',
-      draft: true,
-      body: `<h1>Reembolso em 14 dias</h1>
-<p>Se não ficar satisfeito, peça reembolso integral em até 14 dias da compra (ou da renovação anual). Não precisa justificar.</p>
-<p>Peça pelo <a href="contact.html">contato</a> ou pelo recibo que a Paddle enviar. O valor volta pelo mesmo meio de pagamento, no prazo do seu banco ou operadora. Depois do reembolso a conta volta para o Grátis; suas batalhas continuam no seu computador.</p>
-<p>Isso não reduz o direito de arrependimento do Código de Defesa do Consumidor.</p>`,
-    },
+
     contact: {
+      file: 'contato.html',
       nav: 'Contato',
       title: 'Contato',
-      description: 'Como falar com a gente.',
+      description: 'Como falar com o Kairos.',
       body: `<h1>Contato</h1>
-<p>O jeito mais rápido é o Discord, com canais para suporte, bugs, sugestões e pedidos de jogos.</p>
+<p>O suporte é pela comunidade no Discord, com canais para dúvidas, bugs, sugestões e pedidos de jogos. É um projeto pessoal: não há suporte individual nem prazo de resposta garantido.</p>
 <div class="actions">{discord}</div>
-<p>Para assuntos privados (conta, reembolso, privacidade): <strong>[e-mail de contato a definir]</strong>.</p>`,
+<p>No Kairos, você também pode mandar um comentário (com captura e diagnóstico, se quiser) pelo botão de comentários.</p>
+<p>Para assuntos privados (pagamento, reembolso, privacidade): <span class="ph">[e-mail de contato a definir]</span>. Pagamentos e recibos também podem ser tratados direto com a Paddle, pelo link do recibo.</p>`,
+    },
+
+    terms: {
+      file: 'termos.html',
+      nav: 'Termos de uso',
+      title: 'Termos de uso (rascunho)',
+      description: 'Rascunho dos termos de uso do Kairos e do Kairos VIP, em revisão jurídica.',
+      draft: true,
+      body: `<h1>Termos de uso</h1>
+<p class="note">Rascunho de dezembro de 2026. Os trechos <span class="ph">[entre colchetes]</span> ainda serão preenchidos.</p>
+<h2>1. Quem oferece o Kairos</h2><p>O Kairos é um projeto pessoal e independente de <span class="ph">[nome do responsável a preencher]</span>. Contato: <a href="{page:contact}">Contato</a>. O Kairos não é afiliado a nenhum jogo.</p>
+<h2>2. O navegador</h2><p>O navegador Kairos é grátis. Ele é oferecido como está e pode ter falhas; mantenha cópias do que for importante.</p>
+<h2>3. Jogos</h2><p>O Kairos não clica, não digita e não joga por você: ele só lê o que o jogo mostra. Cada jogo tem as próprias regras, inclusive sobre várias contas; cumpri-las é responsabilidade sua. O Kairos depende do que cada jogo mostra na tela, e uma mudança no jogo pode deixar recursos fora do ar até serem corrigidos.</p>
+<h2>4. Kairos VIP</h2>
+<ul><li>O VIP libera as análises da Central de Batalhas descritas na <a href="index.html#compare">tabela Grátis e VIP</a>, por 12 meses a partir da confirmação do pagamento.</li><li>É um pagamento único. Não há renovação automática: renovar é uma nova compra, pelo preço publicado no dia. Renovar antes do fim soma 12 meses ao tempo que falta.</li><li>Oferta de fundador: {price:founding} pelos primeiros 12 meses, só para as {slots:foundingSlots} primeiras compras pagas. Não é vitalícia e não garante desconto na renovação.</li><li>Não prometemos recursos futuros. O VIP dá acesso ao que está descrito no momento da compra.</li></ul>
+<h2>5. Licença</h2><ul><li>A chave de licença é pessoal e funciona em 1 PC por vez, com até 3 trocas a cada 30 dias.</li><li>É proibido revender, compartilhar ou publicar a chave, ou contornar o licenciamento. Uma licença usada assim pode ser desativada <span class="ph">[procedimento a definir]</span>.</li></ul>
+<h2>6. Vencimento e reembolso</h2><p>Quando o VIP vence, as análises travam e nada é apagado: as lutas capturadas enquanto o VIP estava ativo continuam abertas por completo, com CSV. Um reembolso ou estorno desativa a licença; os dados no seu PC não são tocados. Veja a <a href="{page:refunds}">política de reembolso</a>.</p>
+<h2>7. Pagamento</h2><p>O Kairos VIP é vendido pela Paddle (Paddle.com), que atua como revendedora (merchant of record) e cuida da cobrança, dos recibos e dos impostos da venda. Os termos da Paddle para compradores também se aplicam à compra <span class="ph">[link a confirmar]</span>.</p>
+<h2>8. Suporte</h2><p>O suporte é só pela comunidade no Discord. Não há suporte individual, prazo de resposta, ajuda privada de instalação nem desenvolvimento sob encomenda.</p>
+<h2>9. Responsabilidade</h2><p>Nos limites da lei, não respondemos por perdas indiretas, como perda de progresso em jogos. Seus direitos de consumidor continuam valendo.</p>
+<h2>10. Mudanças e lei aplicável</h2><p>Mudanças importantes serão avisadas aqui e no Kairos. Uma mudança de preço não afeta o período já pago. Lei aplicável e foro: <span class="ph">[a definir com assessoria jurídica]</span>, sem prejuízo das regras de proteção do consumidor do seu país.</p>`,
+    },
+
+    privacy: {
+      file: 'privacidade.html',
+      nav: 'Privacidade',
+      title: 'Política de privacidade (rascunho)',
+      description: 'Rascunho: o que o Kairos guarda, onde e por quê (LGPD e GDPR).',
+      draft: true,
+      body: `<h1>Privacidade</h1>
+<p class="lead">Os dados do seu jogo ficam no seu computador. O Kairos não tem telemetria.</p>
+<h2>O que fica só no seu computador</h2><p>Abas, histórico, senhas, cookies, perfis, jogos salvos, cronômetros, leituras de tela, caçadas e lutas. A leitura de tela (incluindo o OCR) roda no seu PC.</p>
+<h2>O que o servidor do Kairos guarda, se você comprar o VIP</h2>
+<table><tr><th>Dado</th><th>Para quê</th></tr>
+<tr><td>Um resumo criptográfico da chave de licença (nunca a chave em si)</td><td>Reconhecer sua licença</td></tr>
+<tr><td>Um resumo criptográfico do e-mail da compra, lido da Paddle</td><td>Recuperar a chave junto com o código da transação</td></tr>
+<tr><td>Códigos da transação e do cliente na Paddle, valor, moeda, datas e situação (paga, reembolsada, estornada)</td><td>Liberar, renovar ou desativar o VIP</td></tr>
+<tr><td>Um código do PC (um resumo criptográfico; não identifica as peças do computador), datas de ativação e trocas de PC</td><td>Limite de 1 PC por vez e de 3 trocas em 30 dias</td></tr>
+<tr><td>Pedidos de compra feitos pelo app (só o resumo do segredo que fica no app)</td><td>Entregar a chave ao app que pagou</td></tr></table>
+<p>Nenhum dado de cartão passa pelo Kairos. A Paddle é a revendedora e trata os dados de pagamento conforme a política de privacidade dela.</p>
+<h2>Outras coisas que chegam ao servidor</h2>
+<ul><li><strong>Comentários</strong> que você enviar, com diagnóstico e captura só se você marcar. Tudo é mostrado antes de enviar e repassado a um canal privado no Discord.</li><li><strong>Pedidos de jogos e votos</strong> neste site (o voto guarda um resumo do endereço de rede).</li></ul>
+<h2>Outros serviços</h2><p>O servidor roda na Cloudflare; as atualizações e o botão de download vêm do GitHub; a página de compra carrega o Paddle.js da Paddle. Este site não usa cookies de rastreamento; ele guarda só sua escolha de idioma no navegador.</p>
+<h2>Seus direitos (LGPD e GDPR)</h2><p>Você pode pedir acesso, correção, cópia ou exclusão dos seus dados pelo <a href="{page:contact}">contato</a>. Base legal: execução do contrato (licença VIP) e seu consentimento (comentários). Prazo de guarda: <span class="ph">[a definir, incluindo o que a lei fiscal exige]</span>.</p>
+<p>Responsável: <span class="ph">[nome ou empresa a preencher]</span>. Contato: <span class="ph">[e-mail a definir]</span>.</p>`,
+    },
+
+    refunds: {
+      file: 'reembolso.html',
+      nav: 'Reembolso',
+      title: 'Política de reembolso (rascunho)',
+      description: 'Rascunho: 7 dias de direito de arrependimento para o Kairos VIP.',
+      draft: true,
+      body: `<h1>Reembolso</h1>
+<p class="lead">7 dias de direito de arrependimento <span class="pending">PENDING REVIEW</span></p>
+<p>Se não ficar satisfeito, peça o reembolso integral em até 7 dias da compra ou da renovação. Não precisa justificar.</p>
+<h2>Como pedir</h2><p>Pelo link do recibo que a Paddle mandou por e-mail, ou pelo <a href="{page:contact}">contato</a> com o código da transação (txn_…). O valor volta pelo mesmo meio de pagamento, no prazo do seu banco ou operadora.</p>
+<h2>O que acontece depois</h2><ul><li>A licença é desativada quando a Paddle confirma o reembolso.</li><li>Nada é apagado do seu PC: suas lutas e o navegador continuam lá.</li><li>Um estorno pelo cartão (chargeback) tem o mesmo efeito.</li></ul>
+<h2>Depois de 7 dias</h2><p><span class="ph">[a definir com assessoria jurídica e com as regras da Paddle]</span></p>
+<p class="note">Esta política não reduz nenhum direito que a lei de consumo do seu país garante.</p>`,
     },
   },
 }
