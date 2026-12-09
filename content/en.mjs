@@ -104,19 +104,19 @@ export default {
   salesOpen: `<div class="actions"><a class="btn btn-lg" href="{page:buy}">{icon:lock}Buy Kairos VIP</a></div><p class="note">You pay on this site with Paddle's checkout, and the key shows on screen right after payment.</p>`,
   // Shared by the buy, recover and invite pages ({facts}, {slip}, {open-kairos}).
   facts: `<dl class="facts">
-<div><dt>{icon:card}Price</dt><dd><strong>{price:standard}</strong> for 12 months, in Brazilian reais. Founding offer: <strong>{price:founding}</strong> for the first year, first {slots:foundingSlots} purchases only. The checkout shows the final amount before you pay.</dd></div>
+<div><dt>{icon:card}Price</dt><dd><strong>{price:standard}</strong> for 12 months, in Brazilian reais. The checkout shows the final amount before you pay.</dd></div>
 <div><dt>{icon:refresh}Renewal</dt><dd>Never automatic. One payment; when it ends, you choose.</dd></div>
 <div><dt>{icon:spark}Free trial</dt><dd>2 days of VIP, once per PC and per Sigma player, started in Kairos → Settings → Account. It needs one ranked battle captured first, to know your player name. No card, no e-mail.</dd></div>
 <div><dt>{icon:pc}PCs</dt><dd>1 PC at a time. Moving to another PC: once every 30 days.</dd></div>
-<div><dt>{icon:undo}Refund</dt><dd>7 days to change your mind <span class="pending">PENDING REVIEW</span>. A full refund turns the key off.</dd></div>
-<div><dt>{icon:calendar}When it ends</dt><dd>Nothing is deleted. The analysis locks; battles captured with VIP stay fully open, with CSV.</dd></div>
-<div><dt>{icon:shield}Seller</dt><dd>Paddle (Paddle.com) handles billing. Kairos never sees your card.</dd></div>
+<div><dt>{icon:undo}Refund</dt><dd>30-day guarantee, requested from Paddle at <a href="https://paddle.net" rel="noopener">paddle.net</a>. A full refund turns the key off; a partial refund keeps VIP.</dd></div>
+<div><dt>{icon:calendar}When it ends</dt><dd>Nothing is deleted. The Battle Center locks; capture keeps saving your battles, and everything opens again when you renew.</dd></div>
+<div><dt>{icon:shield}Seller</dt><dd>Made by Bruno Cesar Finatti, sole trader, Ireland. Paddle.com is the authorised reseller and handles billing. Kairos never sees your card.</dd></div>
 </dl>
 <div class="split">
-<div><h2>Free, forever</h2><ul class="ticks"><li>{icon:check}<span>The whole browser: vertical tabs, profiles, idle mode, mosaic</span></li><li>{icon:check}<span>Taught fields, alerts, rules and hunts</span></li><li>{icon:check}<span>Battle capture and the summary of your last 20 battles</span></li></ul></div>
-<div class="vip-side"><h2>VIP adds</h2><ul class="ticks"><li>{icon:spark}<span>Full reports with the Verdict and fair measures</span></li><li>{icon:spark}<span>Scout, opponents, My team and comparing battles</span></li><li>{icon:spark}<span>Every battle, not just the last 20, and CSV export</span></li></ul></div>
+<div><h2>Free, forever</h2><ul class="ticks"><li>{icon:check}<span>The whole browser: vertical tabs, profiles, idle mode, mosaic</span></li><li>{icon:check}<span>Taught fields, alerts, rules and hunts</span></li><li>{icon:check}<span>Battle capture in the background: everything is saved for when you get VIP</span></li></ul></div>
+<div class="vip-side"><h2>VIP opens</h2><ul class="ticks"><li>{icon:spark}<span>The whole Battle Center: the battle list and full reports with the Verdict</span></li><li>{icon:spark}<span>Scout, opponents, My team, Test a build and comparing battles</span></li><li>{icon:spark}<span>Your whole captured history, from before you bought too, and CSV export</span></li></ul></div>
 </div>
-<p class="note">Read the <a href="{page:terms}">terms</a>, <a href="{page:privacy}">privacy</a> and <a href="{page:refunds}">refunds</a> (drafts under review). Support is in the Discord community.</p>`,
+<p class="note">Read the <a href="{page:terms}">terms</a>, <a href="{page:privacy}">privacy</a> and <a href="{page:refunds}">refunds</a> Support is in the Discord community.</p>`,
   slip: `<div class="slip">
 <p class="slip-label" id="key-label">{icon:key}Your licence key</p>
 <output id="vip-key" class="key" aria-labelledby="key-label"></output>
@@ -177,7 +177,7 @@ export default {
 <p>{icon:bell}<span><strong>Game mode:</strong> while you play something else full screen, alerts wait and arrive as one summary.</span></p>
 <p>{icon:chart}<span><strong>Hunts:</strong> history with XP and profit per hour, the way the game shows them.</span></p>
 <p>{icon:target}<span><strong>Rules:</strong> when something shows up on screen, notify, play a sound or show the tab.</span></p>
-<p>{icon:swords}<span><strong>Battle capture</strong> and summaries of your 20 most recent battles.</span></p>
+<p>{icon:swords}<span><strong>Battle capture</strong> in the background: everything is saved, ready for VIP.</span></p>
 <p>{icon:pc}<span><strong>Task manager</strong> with memory and CPU per tab.</span></p>
 </div>
 </div>
@@ -229,7 +229,7 @@ export default {
 
 <section class="section" id="compare">
 <div class="wrap">
-<header class="section-head"><p class="kicker">Free and VIP</p><h2>What VIP adds</h2><p>The whole browser is free. VIP unlocks the Battle Center analysis.</p></header>
+<header class="section-head"><p class="kicker">Free and VIP</p><h2>What VIP adds</h2><p>The whole browser is free. VIP opens the whole Battle Center.</p></header>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Free and VIP table">
 <table class="compare">
 <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">VIP</th></tr></thead>
@@ -239,8 +239,8 @@ export default {
 <tr><th scope="row">Side panels, passwords, game mode, task manager</th>${yes}${yes}</tr>
 <tr><th scope="row">Taught fields, timers, alerts, rules and hunts</th>${yes}${yes}</tr>
 <tr class="group"><th scope="rowgroup" colspan="3">Battle Center (Sigma Project)</th></tr>
-<tr><th scope="row">Battle capture<small>always, for free</small></th>${yes}${yes}</tr>
-<tr><th scope="row">Result-screen summary</th><td><span class="txt">20 most recent battles</span></td><td><span class="txt">all</span></td></tr>
+<tr><th scope="row">Battle capture<small>always, for free; everything is saved</small></th>${yes}${yes}</tr>
+<tr><th scope="row">Battle list and result-screen summary</th>${no}${yes}</tr>
 <tr><th scope="row">Full report, Verdict and fair measures</th>${no}${yes}</tr>
 <tr><th scope="row">Opponent strength</th>${no}${yes}</tr>
 <tr><th scope="row">Scout before the battle</th>${no}${yes}</tr>
@@ -261,20 +261,8 @@ export default {
 <section class="section alt" id="pricing">
 <div class="wrap">
 <header class="section-head"><p class="kicker">Price</p><h2>One price, one year, no catch</h2><p>A single payment for 12 months. Nothing renews by itself: at the end, you decide whether you want another year.</p></header>
-<div class="prices">
+<div class="prices single">
 <div class="plan featured">
-<span class="ribbon">Founding offer</span>
-<h3>Kairos VIP · first year</h3>
-<p class="amount">{price:founding}</p>
-<p class="per">for the first 12 months</p>
-<p class="slots">{icon:spark}{slots:foundingLeft} of {slots:foundingSlots} places left</p>
-<ul>
-<li>{icon:check}<span>Only for the first {slots:foundingSlots} paid purchases</span></li>
-<li>{icon:check}<span>A first-year discount; not for life</span></li>
-<li>{icon:check}<span>After 12 months, renewal is at the normal price of the day</span></li>
-</ul>
-</div>
-<div class="plan">
 <h3>Kairos VIP</h3>
 <p class="amount">{price:standard}</p>
 <p class="per">for 12 months</p>
@@ -292,7 +280,7 @@ export default {
 </div>
 <div class="howbuy">
 {sales}
-<p class="note">The places-left count is updated by hand. Prices in Brazilian reais (BRL); the final amount is shown in the checkout before you pay. <a href="{page:refunds}">Refunds</a> · <a href="{page:terms}">Terms</a></p>
+<p class="note">Price in Brazilian reais (BRL); the final amount is shown in the checkout before you pay. <a href="{page:refunds}">Refunds</a> · <a href="{page:terms}">Terms</a></p>
 </div>
 </div>
 </section>
@@ -303,11 +291,11 @@ export default {
 <div class="cards">
 <div class="card"><h3>{icon:key}Licence key</h3><p>After payment, the key shows on the purchase page. Paste it in Settings → Account in Kairos. Keep the key and Paddle's receipt.</p></div>
 <div class="card"><h3>{icon:pc}1 PC at a time</h3><p>New PC? Click <strong>Deactivate this PC</strong>, or just activate the key on the new one: the old one is deactivated automatically. 1 move every 30 days.</p></div>
-<div class="card"><h3>{icon:offline}Offline</h3><p>Kairos checks the licence when it starts and once a day. Without a connection, VIP keeps working for up to 7 days.</p></div>
-<div class="card wide"><h3>{icon:calendar}When VIP expires</h3><p>The VIP analysis locks, but <strong>nothing is deleted</strong>. Battles captured while VIP was active stay fully viewable, with CSV, forever. New battles keep being saved and show in full if you renew. The browser stays free. Kairos reminds you 30, 7 and 1 day before.</p></div>
+<div class="card"><h3>{icon:offline}Offline</h3><p>Kairos checks the licence when it starts and once a day. Without a connection, VIP keeps working for up to 14 days; from day 7, Kairos asks you to connect.</p></div>
+<div class="card wide"><h3>{icon:calendar}When VIP expires</h3><p>The Battle Center locks, but <strong>nothing is deleted</strong>. Capture keeps saving your battles, and your whole history opens again if you renew. The browser stays free. Kairos reminds you 30, 7 and 1 day before.</p></div>
 <div class="card"><h3>{icon:refresh}Manual renewal</h3><p>We never charge you on our own. You renew if you want to, at the price published that day.</p></div>
 <div class="card"><h3>{icon:undo}Lost your key?</h3><p>On <a href="{page:recover}">Recover your key</a>, enter the e-mail you paid with and the transaction code (txn_…) from Paddle's receipt to get a new key. The old one stops activating new PCs.</p></div>
-<div class="card"><h3>{icon:shield}7-day refund <span class="pending">PENDING REVIEW</span></h3><p>A 7-day right of withdrawal. A full refund deactivates the licence; your battles stay on your PC. <a href="{page:refunds}">Details</a></p></div>
+<div class="card"><h3>{icon:shield}30-day guarantee</h3><p>Ask Paddle for a refund at <a href="https://paddle.net" rel="noopener">paddle.net</a> within 30 days. A full refund deactivates the licence; your battles stay on your PC. <a href="{page:refunds}">Details</a></p></div>
 <div class="card"><h3>{icon:chat}Community support</h3><p>Questions and problems go to Discord. This is a personal project: there is no one-to-one support or response time.</p></div>
 </div>
 </div>
@@ -330,14 +318,14 @@ export default {
 <div class="faq">
 <details><summary>Is Kairos a bot? Can I get banned?</summary><p>It is not a bot. Kairos never clicks, types or plays for you: it only reads what is already on screen, the way you would. Still, every game has its own rules (including about several accounts) and the game decides. Check your game's rules; nobody can promise what a game will decide.</p></details>
 <details><summary>Does my data leave my PC?</summary><p>Your battles, history, passwords, tabs and screen readings stay on your computer, and Kairos has no telemetry. It only goes online to open the sites you visit, look for updates, check the VIP licence (the key and a PC code; for the free trial also digests of hardware serials and of your player name; never your battles) and send feedback when you click send. See <a href="{page:privacy}">privacy</a>.</p></details>
-<details><summary>Does it work offline?</summary><p>Screen reading and OCR run on your PC, with no cloud or paid service. VIP checks the licence when Kairos starts and once a day, and works for up to 7 days without a connection. Games, of course, need the internet.</p></details>
-<details><summary>Do I have to pay to use the browser?</summary><p>No. The browser, profiles, idle mode, mosaic, taught fields, alerts and battle capture are free forever. VIP is only for the Battle Center analysis.</p></details>
+<details><summary>Does it work offline?</summary><p>Screen reading and OCR run on your PC, with no cloud or paid service. VIP checks the licence when Kairos starts and once a day, and works for up to 14 days without a connection; from day 7 it asks you to connect. Games, of course, need the internet.</p></details>
+<details><summary>Do I have to pay to use the browser?</summary><p>No. The browser, profiles, idle mode, mosaic, taught fields, alerts and battle capture are free forever. VIP opens the Battle Center; battle capture stays free.</p></details>
 <details><summary>Can I try VIP first?</summary><p>Yes: a 2-day free trial, once per PC and per Sigma player. Capture one ranked battle, then open Settings → Account in Kairos and start the trial. No card or e-mail needed.</p></details>
-<details><summary>Does VIP renew by itself?</summary><p>No. It is one payment for 12 months. At the end you choose whether to renew, at the price published that day. The founding offer only covers the first year.</p></details>
-<details><summary>What happens when VIP expires?</summary><p>The analysis locks until you renew, but nothing is deleted. Battles captured while VIP was active stay fully viewable, with CSV. The browser and battle capture keep working.</p></details>
+<details><summary>Does VIP renew by itself?</summary><p>No. It is one payment for 12 months. At the end you choose whether to renew, at the price published that day.</p></details>
+<details><summary>What happens when VIP expires?</summary><p>The Battle Center locks until you renew, but nothing is deleted. The browser and battle capture keep working, and your whole history opens again when you renew.</p></details>
 <details><summary>Can I use it on two PCs?</summary><p>One PC at a time. To switch, deactivate it on the old PC or just activate the key on the new one (1 move every 30 days).</p></details>
 <details><summary>I lost my key. What now?</summary><p>On <a href="{page:recover}">Recover your key</a> (or “Lost your key?” in Settings → Account), enter the e-mail you paid with and the transaction code (txn_…) from Paddle's receipt: you get a new key on the spot. The old one stops activating new PCs; the PC already activated keeps working.</p></details>
-<details><summary>Can I get a refund?</summary><p>Yes: a 7-day right of withdrawal from the purchase <span class="pending">PENDING REVIEW</span>. A full refund deactivates the licence and leaves your battles alone. See <a href="{page:refunds}">refunds</a>.</p></details>
+<details><summary>Can I get a refund?</summary><p>Yes: a 30-day guarantee from the purchase, requested from Paddle at <a href="https://paddle.net" rel="noopener">paddle.net</a>. A full refund deactivates the licence (a partial one keeps VIP) and leaves your battles alone. See <a href="{page:refunds}">refunds</a>.</p></details>
 <details><summary>How do I pay?</summary><p>Through Paddle's checkout; Paddle is the reseller that sells and bills Kairos VIP. The available payment methods are shown in the checkout. Kairos never sees your card details.</p></details>
 <details><summary>Google sign-in doesn't work in Kairos</summary><p>Google refuses sign-in in some browsers that aren't Chrome. Kairos never pretends to be Chrome or copies cookies from another browser, so it doesn't always work. When the game has an e-mail and password login, use that; Kairos explains this in its toolbar when it happens.</p></details>
 <details><summary>How does support work?</summary><p>Only through the community on Discord: questions, bugs and ideas. This is a personal project, so there is no one-to-one support or guaranteed response time, VIP included.</p></details>
@@ -387,7 +375,7 @@ export default {
       title: 'Buy Kairos VIP',
       description: 'Kairos VIP payment through Paddle: 12 months, one payment, no automatic renewal.',
       body: `<h1>Buy Kairos VIP</h1>
-<p class="lead">12 months of Battle Center analysis, one payment, no automatic renewal.</p>
+<p class="lead">12 months of the Battle Center, one payment, no automatic renewal.</p>
 <div data-mode="buy">{journey:1}</div>
 {checkout}`,
     },
@@ -487,7 +475,7 @@ export default {
 <p>Support happens in the community on Discord, with channels for questions, bugs, ideas and game requests. This is a personal project: there is no one-to-one support or guaranteed response time.</p>
 <div class="actions">{discord}</div>
 <p>In Kairos you can also send feedback (with a screenshot and diagnostics if you like) from the feedback button.</p>
-<p>For private matters (payment, refunds, privacy): <span class="ph">[contact e-mail to be set]</span>. Payments and receipts can also be handled directly with Paddle, from the link in the receipt.</p>`,
+<p>Payments, receipts and refunds are handled directly by Paddle, at <a href="https://paddle.net" rel="noopener">paddle.net</a> or from the link in your receipt. Requests about your data: see the <a href="{page:privacy}">Privacy Policy</a>.</p>`,
     },
 
     terms: {

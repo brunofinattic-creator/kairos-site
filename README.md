@@ -18,8 +18,9 @@ game requests). Fonts (Inter, Space Grotesk, OFL) are self-hosted in `static/fon
 - `noindex`: keeps search engines away (robots meta on every page and a `Disallow: /` robots.txt)
   until launch.
 - `releases`: the repository the download buttons read.
-- `vip`: prices in BRL (`standard`, `founding`), `foundingSlots` and `foundingLeft` (the
-  "restam X" count, a static text updated by hand; it is not live).
+- `contactEmail`: the official / data-protection contact, shown only on the legal pages through
+  `{email}` (support is Discord only). Change it here when the domain's e-mail exists.
+- `vip`: the price in BRL (`standard`, R$49,90 for 12 months; there is no founding offer).
 - `paddle`: `environment` (`sandbox` or `production`) and the client-side `token`. **Keep the token
   empty in git**; pass it when building for a deploy: `PADDLE_CLIENT_TOKEN=test_… node build.mjs`
   (and `PADDLE_ENV=production` with a `live_…` token). Without a token, `/comprar` says purchases

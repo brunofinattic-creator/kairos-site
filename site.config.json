@@ -4,11 +4,9 @@
   "discord": "https://discord.gg/z8Nmn9Ffv8",
   "noindex": true,
   "releases": "brunofinattic-creator/kairos-releases",
+  "contactEmail": "kairosbrowser@gmail.com",
   "vip": {
-    "standard": 49.9,
-    "founding": 39.9,
-    "foundingSlots": 100,
-    "foundingLeft": 100
+    "standard": 49.9
   },
   "paddle": {
     "environment": "sandbox",

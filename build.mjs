@@ -224,8 +224,10 @@ function fill(text, content, slug, assets) {
         return video(a, b, c, s, assets)
       case 'price':
         return price(a, content.lang)
-      case 'slots':
-        return escape(String(config.vip?.[a] ?? '?'))
+      case 'email':
+        // The official contact (legal pages only): one value in site.config.json.
+        if (!config.contactEmail) problems.push(`${slug}: {email} without contactEmail`)
+        return `<a href="mailto:${escape(config.contactEmail ?? '')}">${escape(config.contactEmail ?? '')}</a>`
       case 'icon':
         return icon(a)
       case 'checkout':

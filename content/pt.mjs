@@ -1,6 +1,6 @@
 // Portuguese (the default language). Every page here has an English twin in en.mjs with the
 // same key, the same section ids and the same {tokens}; build.mjs checks it.
-// Prices, founding slots, Paddle and videos come from site.config.json.
+// The price, contact e-mail, Paddle and videos come from site.config.json.
 
 
 const yes = '<td class="yes">{icon:check}<span class="sr">incluído</span></td>'
@@ -107,19 +107,19 @@ export default {
   salesOpen: `<div class="actions"><a class="btn btn-lg" href="{page:buy}">{icon:lock}Comprar o Kairos VIP</a></div><p class="note">Você paga aqui no site, pelo checkout da Paddle, e a chave aparece na tela logo depois do pagamento.</p>`,
   // Shared by the buy, recover and invite pages ({facts}, {slip}, {open-kairos}).
   facts: `<dl class="facts">
-<div><dt>{icon:card}Preço</dt><dd><strong>{price:standard}</strong> por 12 meses, em reais. Oferta de fundador: <strong>{price:founding}</strong> no primeiro ano, só para as {slots:foundingSlots} primeiras compras. O checkout mostra o valor final antes de você pagar.</dd></div>
+<div><dt>{icon:card}Preço</dt><dd><strong>{price:standard}</strong> por 12 meses, em reais. O checkout mostra o valor final antes de você pagar.</dd></div>
 <div><dt>{icon:refresh}Renovação</dt><dd>Nunca automática. Pagamento único; quando terminar, você decide.</dd></div>
 <div><dt>{icon:spark}Teste grátis</dt><dd>2 dias de VIP, uma vez por PC e por jogador do Sigma, iniciado no Kairos → Configurações (Settings) → Conta (Account). Precisa de uma luta ranqueada capturada antes, para saber o seu nome de jogador. Sem cartão, sem e-mail.</dd></div>
 <div><dt>{icon:pc}PCs</dt><dd>1 PC por vez. Trocar de PC: uma vez a cada 30 dias.</dd></div>
-<div><dt>{icon:undo}Reembolso</dt><dd>Direito de arrependimento de 7 dias <span class="pending">PENDING REVIEW</span>. O reembolso integral desativa a chave.</dd></div>
-<div><dt>{icon:calendar}Quando terminar</dt><dd>Nada é apagado. As análises ficam bloqueadas; as lutas capturadas com o VIP continuam abertas, com CSV.</dd></div>
-<div><dt>{icon:shield}Quem vende</dt><dd>A Paddle (Paddle.com) cuida da cobrança. O Kairos nunca vê o seu cartão.</dd></div>
+<div><dt>{icon:undo}Reembolso</dt><dd>Garantia de 30 dias, pedida direto ao Paddle em <a href="https://paddle.net" rel="noopener">paddle.net</a>. O reembolso total desativa a chave; um reembolso parcial mantém o VIP.</dd></div>
+<div><dt>{icon:calendar}Quando terminar</dt><dd>Nada é apagado. A Central de Batalhas fica bloqueada; a captura continua guardando suas lutas, e tudo volta a abrir quando você renova.</dd></div>
+<div><dt>{icon:shield}Quem vende</dt><dd>Feito por Bruno Cesar Finatti, pessoa física, na Irlanda. A Paddle.com é a revendedora oficial e cuida da cobrança. O Kairos nunca vê o seu cartão.</dd></div>
 </dl>
 <div class="split">
-<div><h2>Grátis, para sempre</h2><ul class="ticks"><li>{icon:check}<span>O navegador inteiro: abas verticais, perfis, modo idle, mosaico</span></li><li>{icon:check}<span>Campos ensinados, avisos, regras e caçadas</span></li><li>{icon:check}<span>Captura de lutas e o resumo das últimas 20</span></li></ul></div>
-<div class="vip-side"><h2>O VIP adiciona</h2><ul class="ticks"><li>{icon:spark}<span>Relatórios completos com Veredito e medidas justas</span></li><li>{icon:spark}<span>Scout, adversários, Meu time e comparar lutas</span></li><li>{icon:spark}<span>Todas as lutas, não só as últimas 20, e exportar CSV</span></li></ul></div>
+<div><h2>Grátis, para sempre</h2><ul class="ticks"><li>{icon:check}<span>O navegador inteiro: abas verticais, perfis, modo idle, mosaico</span></li><li>{icon:check}<span>Campos ensinados, avisos, regras e caçadas</span></li><li>{icon:check}<span>Captura de lutas em segundo plano: tudo fica salvo para quando você tiver o VIP</span></li></ul></div>
+<div class="vip-side"><h2>O VIP abre</h2><ul class="ticks"><li>{icon:spark}<span>A Central de Batalhas inteira: lista de lutas e relatórios completos com Veredito</span></li><li>{icon:spark}<span>Scout, adversários, Meu time, Testar mudança e comparar lutas</span></li><li>{icon:spark}<span>Todo o histórico já capturado, inclusive de antes da compra, e exportar CSV</span></li></ul></div>
 </div>
-<p class="note">Leia os <a href="{page:terms}">termos</a>, a <a href="{page:privacy}">privacidade</a> e o <a href="{page:refunds}">reembolso</a> (rascunhos em revisão). O suporte é na comunidade do Discord.</p>`,
+<p class="note">Leia os <a href="{page:terms}">termos</a>, a <a href="{page:privacy}">privacidade</a> e o <a href="{page:refunds}">reembolso</a> O suporte é na comunidade do Discord.</p>`,
   slip: `<div class="slip">
 <p class="slip-label" id="key-label">{icon:key}Sua chave de licença</p>
 <output id="vip-key" class="key" aria-labelledby="key-label"></output>
@@ -180,7 +180,7 @@ export default {
 <p>{icon:bell}<span><strong>Modo jogo:</strong> enquanto você joga outra coisa em tela cheia, os avisos esperam e chegam num resumo.</span></p>
 <p>{icon:chart}<span><strong>Caçadas:</strong> histórico com XP e lucro por hora, do jeito que o jogo mostra.</span></p>
 <p>{icon:target}<span><strong>Regras:</strong> quando algo aparece na tela, avisar, tocar um som ou mostrar a aba.</span></p>
-<p>{icon:swords}<span><strong>Captura de lutas</strong> e resumo das 20 lutas mais recentes.</span></p>
+<p>{icon:swords}<span><strong>Captura de lutas</strong> em segundo plano: tudo fica salvo, pronto para o VIP.</span></p>
 <p>{icon:pc}<span><strong>Gerenciador de tarefas</strong> com memória e CPU de cada aba.</span></p>
 </div>
 </div>
@@ -232,7 +232,7 @@ export default {
 
 <section class="section" id="compare">
 <div class="wrap">
-<header class="section-head"><p class="kicker">Grátis e VIP</p><h2>O que muda com o VIP</h2><p>O navegador inteiro é grátis. O VIP abre as análises da Central de Batalhas.</p></header>
+<header class="section-head"><p class="kicker">Grátis e VIP</p><h2>O que muda com o VIP</h2><p>O navegador inteiro é grátis. O VIP abre a Central de Batalhas inteira.</p></header>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela Grátis e VIP">
 <table class="compare">
 <thead><tr><th scope="col">Recurso</th><th scope="col">Grátis</th><th scope="col">VIP</th></tr></thead>
@@ -242,8 +242,8 @@ export default {
 <tr><th scope="row">Painéis laterais, senhas, modo jogo, gerenciador de tarefas</th>${yes}${yes}</tr>
 <tr><th scope="row">Campos ensinados, cronômetros, avisos, regras e caçadas</th>${yes}${yes}</tr>
 <tr class="group"><th scope="rowgroup" colspan="3">Central de Batalhas (Sigma Project)</th></tr>
-<tr><th scope="row">Captura de lutas<small>sempre, de graça</small></th>${yes}${yes}</tr>
-<tr><th scope="row">Resumo da tela de resultado</th><td><span class="txt">20 lutas mais recentes</span></td><td><span class="txt">todas</span></td></tr>
+<tr><th scope="row">Captura de lutas<small>sempre, de graça; tudo fica salvo</small></th>${yes}${yes}</tr>
+<tr><th scope="row">Lista de lutas e resumo da tela de resultado</th>${no}${yes}</tr>
 <tr><th scope="row">Relatório completo, Veredito e medidas justas</th>${no}${yes}</tr>
 <tr><th scope="row">Força do oponente</th>${no}${yes}</tr>
 <tr><th scope="row">Scout antes da luta</th>${no}${yes}</tr>
@@ -264,20 +264,8 @@ export default {
 <section class="section alt" id="pricing">
 <div class="wrap">
 <header class="section-head"><p class="kicker">Preço</p><h2>Um preço, um ano, sem pegadinha</h2><p>Pagamento único por 12 meses. Nada renova sozinho: no fim, você decide se quer mais um ano.</p></header>
-<div class="prices">
+<div class="prices single">
 <div class="plan featured">
-<span class="ribbon">Oferta de fundador</span>
-<h3>Kairos VIP · primeiro ano</h3>
-<p class="amount">{price:founding}</p>
-<p class="per">pelos primeiros 12 meses</p>
-<p class="slots">{icon:spark}Restam {slots:foundingLeft} de {slots:foundingSlots} vagas</p>
-<ul>
-<li>{icon:check}<span>Só para as {slots:foundingSlots} primeiras compras pagas</span></li>
-<li>{icon:check}<span>Desconto do primeiro ano; não é vitalício</span></li>
-<li>{icon:check}<span>Depois de 12 meses, a renovação sai pelo preço normal do dia</span></li>
-</ul>
-</div>
-<div class="plan">
 <h3>Kairos VIP</h3>
 <p class="amount">{price:standard}</p>
 <p class="per">por 12 meses</p>
@@ -295,7 +283,7 @@ export default {
 </div>
 <div class="howbuy">
 {sales}
-<p class="note">O contador de vagas é atualizado à mão. Preços em reais (BRL); o valor final aparece no checkout antes de você pagar. <a href="{page:refunds}">Reembolso</a> · <a href="{page:terms}">Termos</a></p>
+<p class="note">Preço em reais (BRL); o valor final aparece no checkout antes de você pagar. <a href="{page:refunds}">Reembolso</a> · <a href="{page:terms}">Termos</a></p>
 </div>
 </div>
 </section>
@@ -306,11 +294,11 @@ export default {
 <div class="cards">
 <div class="card"><h3>{icon:key}Chave de licença</h3><p>Depois do pagamento, a chave aparece na página da compra. Cole-a em Configurações (Settings) → Conta (Account) no Kairos. Guarde a chave e o recibo da Paddle.</p></div>
 <div class="card"><h3>{icon:pc}1 PC por vez</h3><p>Trocou de PC? Clique em <strong>Desativar neste PC</strong>, ou só ative a chave no novo: o antigo é desativado automaticamente. 1 troca a cada 30 dias.</p></div>
-<div class="card"><h3>{icon:offline}Sem internet</h3><p>O Kairos confere a licença ao abrir e uma vez por dia. Sem conexão, o VIP continua por até 7 dias.</p></div>
-<div class="card wide"><h3>{icon:calendar}Quando o VIP vence</h3><p>As análises do VIP ficam bloqueadas, mas <strong>nada é apagado</strong>. As lutas capturadas enquanto o VIP estava ativo continuam abertas por completo, com CSV, para sempre. Lutas novas continuam sendo guardadas e aparecem completas se você renovar. O navegador continua grátis. O Kairos avisa 30, 7 e 1 dia antes.</p></div>
+<div class="card"><h3>{icon:offline}Sem internet</h3><p>O Kairos confere a licença ao abrir e uma vez por dia. Sem conexão, o VIP continua por até 14 dias; a partir do 7º dia, o Kairos pede para você conectar.</p></div>
+<div class="card wide"><h3>{icon:calendar}Quando o VIP vence</h3><p>A Central de Batalhas fica bloqueada, mas <strong>nada é apagado</strong>. A captura continua guardando suas lutas, e todo o histórico volta a abrir se você renovar. O navegador continua grátis. O Kairos avisa 30, 7 e 1 dia antes.</p></div>
 <div class="card"><h3>{icon:refresh}Renovação manual</h3><p>Nada é cobrado automaticamente. Você renova se quiser, pelo preço publicado no dia.</p></div>
 <div class="card"><h3>{icon:undo}Perdeu a chave?</h3><p>Em <a href="{page:recover}">Recuperar a chave</a>, digite o e-mail da compra e receba um link para uma chave nova. A antiga deixa de ativar novos PCs.</p></div>
-<div class="card"><h3>{icon:shield}Reembolso em 7 dias <span class="pending">PENDING REVIEW</span></h3><p>Direito de arrependimento de 7 dias. O reembolso integral desativa a licença; suas lutas continuam no PC. <a href="{page:refunds}">Detalhes</a></p></div>
+<div class="card"><h3>{icon:shield}Garantia de 30 dias</h3><p>Peça o reembolso ao Paddle em <a href="https://paddle.net" rel="noopener">paddle.net</a>, em até 30 dias. O reembolso total desativa a licença; suas lutas continuam no PC. <a href="{page:refunds}">Detalhes</a></p></div>
 <div class="card"><h3>{icon:chat}Suporte na comunidade</h3><p>Dúvidas e problemas no Discord. É um projeto pessoal: não há suporte individual nem prazo de resposta.</p></div>
 </div>
 </div>
@@ -333,14 +321,14 @@ export default {
 <div class="faq">
 <details><summary>O Kairos é um bot? Posso ser banido?</summary><p>Não é bot. O Kairos nunca clica, digita ou joga por você: ele só lê o que já está na tela, como você leria. Mesmo assim, cada jogo tem as próprias regras (inclusive sobre várias contas) e quem decide é o jogo. Confira as regras do seu; ninguém pode garantir o que um jogo vai decidir.</p></details>
 <details><summary>Meus dados saem do meu PC?</summary><p>Suas lutas, histórico, senhas, abas e leituras de tela ficam no seu computador, e o Kairos não tem telemetria. Ele só fala com a internet para abrir os sites que você visita, procurar atualizações, conferir a licença VIP (a chave e um código do PC; para o teste grátis, também resumos dos números de série do PC e do seu nome de jogador; nunca suas lutas) e enviar um comentário quando você clica em enviar. Veja a <a href="{page:privacy}">privacidade</a>.</p></details>
-<details><summary>Funciona sem internet?</summary><p>A leitura de tela e o OCR rodam no seu PC, sem nuvem nem serviço pago. O VIP confere a licença ao abrir e uma vez por dia, e funciona até 7 dias sem conexão. Os jogos, claro, precisam de internet.</p></details>
-<details><summary>Preciso pagar para usar o navegador?</summary><p>Não. Navegador, perfis, modo idle, mosaico, campos ensinados, avisos e captura de lutas são grátis para sempre. O VIP é só para as análises da Central de Batalhas.</p></details>
+<details><summary>Funciona sem internet?</summary><p>A leitura de tela e o OCR rodam no seu PC, sem nuvem nem serviço pago. O VIP confere a licença ao abrir e uma vez por dia, e funciona até 14 dias sem conexão; a partir do 7º dia, pede para você conectar. Os jogos, claro, precisam de internet.</p></details>
+<details><summary>Preciso pagar para usar o navegador?</summary><p>Não. Navegador, perfis, modo idle, mosaico, campos ensinados, avisos e captura de lutas são grátis para sempre. O VIP abre a Central de Batalhas; a captura das lutas continua grátis.</p></details>
 <details><summary>Posso testar o VIP antes?</summary><p>Sim: um teste grátis de 2 dias, uma vez por PC e por jogador do Sigma. Capture uma luta ranqueada, depois abra Configurações (Settings) → Conta (Account) no Kairos e comece o teste. Não precisa de cartão nem de e-mail.</p></details>
-<details><summary>O VIP renova sozinho?</summary><p>Não. É um pagamento único por 12 meses. No fim você escolhe se renova, pelo preço publicado no dia. A oferta de fundador vale só para o primeiro ano.</p></details>
-<details><summary>O que acontece quando o VIP vence?</summary><p>As análises ficam bloqueadas até você renovar, mas nada é apagado. As lutas capturadas enquanto o VIP estava ativo continuam abertas por completo, com CSV. O navegador e a captura continuam funcionando.</p></details>
+<details><summary>O VIP renova sozinho?</summary><p>Não. É um pagamento único por 12 meses. No fim você escolhe se renova, pelo preço publicado no dia.</p></details>
+<details><summary>O que acontece quando o VIP vence?</summary><p>A Central de Batalhas fica bloqueada até você renovar, mas nada é apagado. O navegador e a captura continuam funcionando, e todo o histórico volta a abrir quando você renova.</p></details>
 <details><summary>Posso usar em dois PCs?</summary><p>Um PC por vez. Para trocar, desative no PC antigo ou só ative a chave no novo (1 troca a cada 30 dias).</p></details>
 <details><summary>Perdi minha chave. E agora?</summary><p>Em <a href="{page:recover}">Recuperar a chave</a> (ou “Perdeu sua chave?” em Configurações (Settings) → Conta (Account)), informe o e-mail da compra e o código da transação (txn_…) do recibo da Paddle: a chave nova aparece na hora. A antiga deixa de ativar novos PCs; o PC já ativado continua funcionando.</p></details>
-<details><summary>Posso pedir reembolso?</summary><p>Sim: 7 dias de direito de arrependimento a partir da compra <span class="pending">PENDING REVIEW</span>. O reembolso integral desativa a licença e não mexe nas suas lutas. Veja <a href="{page:refunds}">reembolso</a>.</p></details>
+<details><summary>Posso pedir reembolso?</summary><p>Sim: garantia de 30 dias a partir da compra, pedida direto ao Paddle em <a href="https://paddle.net" rel="noopener">paddle.net</a>. O reembolso total desativa a licença (um parcial mantém o VIP) e não mexe nas suas lutas. Veja <a href="{page:refunds}">reembolso</a>.</p></details>
 <details><summary>Como é o pagamento?</summary><p>Pelo checkout da Paddle, a revendedora que vende e cobra o Kairos VIP. Os meios de pagamento disponíveis aparecem no checkout. O Kairos nunca vê os dados do seu cartão.</p></details>
 <details><summary>O login com Google não funciona no Kairos</summary><p>O Google recusa login em alguns navegadores que não são o Chrome. O Kairos nunca finge ser o Chrome nem copia cookies de outro navegador, então nem sempre dá. Quando o jogo tiver login por e-mail e senha, use esse; o Kairos explica isso na barra de ferramentas quando acontece.</p></details>
 <details><summary>Como funciona o suporte?</summary><p>Só pela comunidade no Discord: dúvidas, bugs e ideias. É um projeto pessoal, então não há suporte individual nem prazo de resposta garantido, inclusive para quem é VIP.</p></details>
@@ -390,7 +378,7 @@ export default {
       title: 'Comprar o Kairos VIP',
       description: 'Pagamento do Kairos VIP pela Paddle: 12 meses, pagamento único, sem renovação automática.',
       body: `<h1>Comprar o Kairos VIP</h1>
-<p class="lead">12 meses de análises da Central de Batalhas, pagamento único, sem renovação automática.</p>
+<p class="lead">12 meses da Central de Batalhas, pagamento único, sem renovação automática.</p>
 <div data-mode="buy">{journey:1}</div>
 {checkout}`,
     },
@@ -490,7 +478,7 @@ export default {
 <p>O suporte é pela comunidade no Discord, com canais para dúvidas, bugs, sugestões e pedidos de jogos. É um projeto pessoal: não há suporte individual nem prazo de resposta garantido.</p>
 <div class="actions">{discord}</div>
 <p>No Kairos, você também pode mandar um comentário (com captura e diagnóstico, se quiser) pelo botão de comentários.</p>
-<p>Para assuntos privados (pagamento, reembolso, privacidade): <span class="ph">[e-mail de contato a definir]</span>. Pagamentos e recibos também podem ser tratados direto com a Paddle, pelo link do recibo.</p>`,
+<p>Pagamentos, recibos e reembolsos são tratados direto com o Paddle, em <a href="https://paddle.net" rel="noopener">paddle.net</a> ou pelo link do recibo. Pedidos sobre os seus dados: veja a <a href="{page:privacy}">Política de Privacidade</a>.</p>`,
     },
 
     terms: {
