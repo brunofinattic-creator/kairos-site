@@ -6,3 +6,7 @@ dist/
 !.dev.vars.example
 .env*
 !.env.example
+
+# internal notes and drafts, not public
+docs/plans/
+docs/legal/
