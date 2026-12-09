@@ -27,7 +27,12 @@
   const other = document.querySelector('a[data-lang]')
   other?.addEventListener('click', (e) => store.set('lang', e.currentTarget.dataset.lang))
   const wanted =
-    store.get('lang') ?? (navigator.language.toLowerCase().startsWith('pt') ? 'pt-BR' : 'en')
+    store.get('lang') ??
+    // Any Portuguese in the browser's languages keeps PT; crawlers are never redirected.
+    ((navigator.languages ?? [navigator.language]).some((l) => l.toLowerCase().startsWith('pt')) ||
+    /bot|crawl|spider|slurp/i.test(navigator.userAgent)
+      ? 'pt-BR'
+      : 'en')
   if (other && !english && wanted === 'en' && !document.referrer.includes('/en/')) {
     // Keep the query: a checkout link carries its transaction there.
     location.replace(other.getAttribute('href') + location.search + location.hash)

@@ -189,8 +189,8 @@ header.site { position: sticky; top: 0; z-index: 10; background: rgba(18, 19, 21
 /* Licence cards */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
-.card h3 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-.card h3 .i { color: var(--accent); width: 22px; height: 22px; }
+.card h3, .grid2 .card h2 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.card h3 .i, .grid2 .card h2 .i { color: var(--accent); width: 22px; height: 22px; }
 .card p { color: var(--muted); margin: 8px 0 0; font-size: 15px; }
 .card.wide { grid-column: span 2; }
 
@@ -259,7 +259,7 @@ footer.site { border-top: 1px solid var(--border); background: var(--bg-2); padd
 .foot-top { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .foot-top p { margin: 0; }
 footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-footer.site nav a { color: var(--muted); text-decoration: none; }
+footer.site nav a { color: var(--muted); text-decoration: none; padding: 6px 0; }
 footer.site nav a:hover, footer.site nav a[aria-current='page'] { color: var(--accent); }
 .tag { font-size: 11px; border: 1px solid var(--border-strong); border-radius: 5px; padding: 0 5px; }
 .fine { margin: 18px 0 0; font-size: 13px; }
@@ -331,7 +331,7 @@ footer.site nav a:hover, footer.site nav a[aria-current='page'] { color: var(--a
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 18px; }
 .split > div { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-2); }
 .split .vip-side { border-color: rgba(245, 181, 68, 0.45); }
-.split h3 { margin: 0; }
+.split h2 { margin: 0; font-size: 1.15rem; }
 .split .ticks { margin-top: 10px; font-size: 15px; }
 .prose .split .ticks, .prose .ticks { padding-left: 0; }
 @media (max-width: 640px) {

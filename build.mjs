@@ -26,6 +26,11 @@ if (api && !/^https:\/\/[^/]+$|^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(api
   problems.push(`api must be an https origin (or a local http one), not ${api}`)
 }
 
+// A live checkout must talk to a real https server, never a local test one.
+if (/^live_/.test(process.env.PADDLE_CLIENT_TOKEN || '') && !/^https:/.test(api)) {
+  problems.push('a live Paddle token needs an https api (unset SITE_API)')
+}
+
 const paddle = {
   environment: process.env.PADDLE_ENV || config.paddle?.environment || 'sandbox',
   token: process.env.PADDLE_CLIENT_TOKEN || config.paddle?.token || '',
@@ -254,6 +259,10 @@ function page(content, other, slug) {
   const footLink = (id) =>
     `<a href="${content.pages[id].file}"${id === slug ? ' aria-current="page"' : ''}>${escape(content.pages[id].nav)}${content.pages[id].draft ? ` <span class="tag">${escape(s.draftTag)}</span>` : ''}</a>`
   let body = fill(p.body, content, slug, assets)
+  // No video is set yet: leave the whole section out rather than show empty frames.
+  if (!Object.values(config.videos ?? {}).some(Boolean)) {
+    body = body.replace(/<section class="section alt" id="videos">[\s\S]*?<\/section>\n*/, '')
+  }
   if (p.layout !== 'home') {
     body = `<div class="wrap prose">
 ${p.draft ? `<p class="draft" role="note"><strong>PENDING REVIEW</strong> · ${escape(s.draft)}</p>` : ''}
@@ -273,9 +282,9 @@ ${body}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(p.title)}</title>
+<title>${escape(p.layout === 'home' ? p.title : `${p.title} · Kairos`)}</title>
 <meta name="description" content="${escape(p.description)}">
-${config.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta name="theme-color" content="#121315">
+${config.noindex || p.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta name="theme-color" content="#121315">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="${escape(cspFor(slug === 'buy'))}">
 <meta name="referrer" content="strict-origin-when-cross-origin">

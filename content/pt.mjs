@@ -84,8 +84,8 @@ export default {
   footerNav: ['download', 'changelog', 'games', 'creators', 'contact', 'terms', 'privacy', 'refunds'],
 
   // The checkout page's middle part: one version without a Paddle token, one with.
-  checkoutClosed: `{facts}
-<div class="callout">{icon:lock}<p><strong>As compras ainda não estão abertas.</strong> Primeiro vem um beta pequeno; quando as vendas abrirem, o aviso sai no Discord. Nada é cobrado hoje.</p></div>`,
+  checkoutClosed: `<div class="callout">{icon:lock}<p><strong>As compras ainda não estão abertas.</strong> Primeiro vem um beta pequeno; quando as vendas abrirem, o aviso sai no Discord. Nada é cobrado hoje.</p></div>
+{facts}`,
   checkoutOpen: `{sandbox}<div id="checkout" class="checkout">
 <div data-state="start">
 <div data-mode="buy">{facts}</div>
@@ -113,8 +113,8 @@ export default {
 <div><dt>{icon:shield}Quem vende</dt><dd>A Paddle (Paddle.com) cuida da cobrança. O Kairos nunca vê o seu cartão.</dd></div>
 </dl>
 <div class="split">
-<div><h3>Grátis, para sempre</h3><ul class="ticks"><li>{icon:check}<span>O navegador inteiro: abas verticais, perfis, modo idle, mosaico</span></li><li>{icon:check}<span>Campos ensinados, avisos, regras e caçadas</span></li><li>{icon:check}<span>Captura de lutas e o resumo das últimas 20</span></li></ul></div>
-<div class="vip-side"><h3>O VIP adiciona</h3><ul class="ticks"><li>{icon:spark}<span>Relatórios completos com Veredito e medidas justas</span></li><li>{icon:spark}<span>Scout, adversários, Meu time e comparar lutas</span></li><li>{icon:spark}<span>Todas as lutas, não só as últimas 20, e exportar CSV</span></li></ul></div>
+<div><h2>Grátis, para sempre</h2><ul class="ticks"><li>{icon:check}<span>O navegador inteiro: abas verticais, perfis, modo idle, mosaico</span></li><li>{icon:check}<span>Campos ensinados, avisos, regras e caçadas</span></li><li>{icon:check}<span>Captura de lutas e o resumo das últimas 20</span></li></ul></div>
+<div class="vip-side"><h2>O VIP adiciona</h2><ul class="ticks"><li>{icon:spark}<span>Relatórios completos com Veredito e medidas justas</span></li><li>{icon:spark}<span>Scout, adversários, Meu time e comparar lutas</span></li><li>{icon:spark}<span>Todas as lutas, não só as últimas 20, e exportar CSV</span></li></ul></div>
 </div>
 <p class="note">Leia os <a href="{page:terms}">termos</a>, a <a href="{page:privacy}">privacidade</a> e o <a href="{page:refunds}">reembolso</a> (rascunhos em revisão). O suporte é na comunidade do Discord.</p>`,
   slip: `<div class="slip">
@@ -381,6 +381,7 @@ export default {
     },
 
     buy: {
+      noindex: true,
       file: 'comprar.html',
       nav: 'Comprar',
       title: 'Comprar o Kairos VIP',
@@ -392,6 +393,7 @@ export default {
     },
 
     recover: {
+      noindex: true,
       file: 'recuperar.html',
       nav: 'Recuperar a chave',
       title: 'Recuperar a chave do Kairos VIP',
@@ -416,6 +418,7 @@ export default {
     },
 
     invite: {
+      noindex: true,
       file: 'convite.html',
       nav: 'Convite VIP',
       title: 'Seu convite Kairos VIP',
@@ -455,8 +458,8 @@ export default {
       title: 'Jogos no Kairos',
       description: 'O que funciona em cada jogo e como pedir o seu.',
       body: `<h1>Jogos</h1>
-<div class="grid2"><div class="card"><h3>{icon:swords}Sigma Project</h3><p>Suporte completo: idle, avisos, caçadas e Central de Batalhas.</p></div>
-<div class="card"><h3>{icon:tabs}Outros jogos de navegador</h3><p>Ferramentas genéricas: modo idle, perfis, cronômetros, leitura de tela e regras.</p></div></div>
+<div class="grid2"><div class="card"><h2>{icon:swords}Sigma Project</h2><p>Suporte completo: idle, avisos, caçadas e Central de Batalhas.</p></div>
+<div class="card"><h2>{icon:tabs}Outros jogos de navegador</h2><p>Ferramentas genéricas: modo idle, perfis, cronômetros, leitura de tela e regras.</p></div></div>
 <h2>Seu jogo não está aqui? Peça</h2>
 <form id="request"><label>Nome do jogo<input name="name" required maxlength="80"></label><label>Endereço<input name="url" type="url" required maxlength="300" placeholder="https://"></label><label>O que você quer que o Kairos faça?<textarea name="wants" rows="4" required maxlength="1000"></textarea></label><button class="btn" type="submit">Enviar pedido</button><p class="note" id="form-status" role="status"></p></form>
 <ul class="requests" id="requests"></ul>

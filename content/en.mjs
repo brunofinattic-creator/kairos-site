@@ -81,8 +81,8 @@ export default {
   ],
   footerNav: ['download', 'changelog', 'games', 'creators', 'contact', 'terms', 'privacy', 'refunds'],
 
-  checkoutClosed: `{facts}
-<div class="callout">{icon:lock}<p><strong>Purchases are not open yet.</strong> A small beta comes first; when sales open, it is announced on Discord. Nothing is charged today.</p></div>`,
+  checkoutClosed: `<div class="callout">{icon:lock}<p><strong>Purchases are not open yet.</strong> A small beta comes first; when sales open, it is announced on Discord. Nothing is charged today.</p></div>
+{facts}`,
   checkoutOpen: `{sandbox}<div id="checkout" class="checkout">
 <div data-state="start">
 <div data-mode="buy">{facts}</div>
@@ -110,8 +110,8 @@ export default {
 <div><dt>{icon:shield}Seller</dt><dd>Paddle (Paddle.com) handles billing. Kairos never sees your card.</dd></div>
 </dl>
 <div class="split">
-<div><h3>Free, forever</h3><ul class="ticks"><li>{icon:check}<span>The whole browser: vertical tabs, profiles, idle mode, mosaic</span></li><li>{icon:check}<span>Taught fields, alerts, rules and hunts</span></li><li>{icon:check}<span>Battle capture and the summary of your last 20 battles</span></li></ul></div>
-<div class="vip-side"><h3>VIP adds</h3><ul class="ticks"><li>{icon:spark}<span>Full reports with the Verdict and fair measures</span></li><li>{icon:spark}<span>Scout, opponents, My team and comparing battles</span></li><li>{icon:spark}<span>Every battle, not just the last 20, and CSV export</span></li></ul></div>
+<div><h2>Free, forever</h2><ul class="ticks"><li>{icon:check}<span>The whole browser: vertical tabs, profiles, idle mode, mosaic</span></li><li>{icon:check}<span>Taught fields, alerts, rules and hunts</span></li><li>{icon:check}<span>Battle capture and the summary of your last 20 battles</span></li></ul></div>
+<div class="vip-side"><h2>VIP adds</h2><ul class="ticks"><li>{icon:spark}<span>Full reports with the Verdict and fair measures</span></li><li>{icon:spark}<span>Scout, opponents, My team and comparing battles</span></li><li>{icon:spark}<span>Every battle, not just the last 20, and CSV export</span></li></ul></div>
 </div>
 <p class="note">Read the <a href="{page:terms}">terms</a>, <a href="{page:privacy}">privacy</a> and <a href="{page:refunds}">refunds</a> (drafts under review). Support is in the Discord community.</p>`,
   slip: `<div class="slip">
@@ -378,6 +378,7 @@ export default {
     },
 
     buy: {
+      noindex: true,
       file: 'buy.html',
       nav: 'Buy',
       title: 'Buy Kairos VIP',
@@ -389,6 +390,7 @@ export default {
     },
 
     recover: {
+      noindex: true,
       file: 'recover.html',
       nav: 'Recover your key',
       title: 'Recover your Kairos VIP key',
@@ -413,6 +415,7 @@ export default {
     },
 
     invite: {
+      noindex: true,
       file: 'invite.html',
       nav: 'VIP invite',
       title: 'Your Kairos VIP invite',
@@ -452,8 +455,8 @@ export default {
       title: 'Games in Kairos',
       description: 'What works in each game and how to ask for yours.',
       body: `<h1>Games</h1>
-<div class="grid2"><div class="card"><h3>{icon:swords}Sigma Project</h3><p>Full support: idle, alerts, hunts and the Battle Center.</p></div>
-<div class="card"><h3>{icon:tabs}Other browser games</h3><p>General tools: idle mode, profiles, timers, screen reading and rules.</p></div></div>
+<div class="grid2"><div class="card"><h2>{icon:swords}Sigma Project</h2><p>Full support: idle, alerts, hunts and the Battle Center.</p></div>
+<div class="card"><h2>{icon:tabs}Other browser games</h2><p>General tools: idle mode, profiles, timers, screen reading and rules.</p></div></div>
 <h2>Your game isn't here? Ask for it</h2>
 <form id="request"><label>Game name<input name="name" required maxlength="80"></label><label>Address<input name="url" type="url" required maxlength="300" placeholder="https://"></label><label>What would you like Kairos to do?<textarea name="wants" rows="4" required maxlength="1000"></textarea></label><button class="btn" type="submit">Send request</button><p class="note" id="form-status" role="status"></p></form>
 <ul class="requests" id="requests"></ul>
