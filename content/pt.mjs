@@ -42,6 +42,8 @@ export default {
       votes: 'votos',
       checkoutOpening: 'Abrindo o checkout seguro…',
       offline: 'Sem conexão com a internet. Verifique sua conexão e tente de novo.',
+      refused: 'O servidor recusou este pedido. Recarregue a página e tente de novo; se continuar, peça ajuda no Discord do Kairos.',
+      checkoutMaybePaid: 'Se você já pagou, sua chave aparece aqui em instantes. Se não, clique em Continuar para o pagamento.',
       serverDown: 'Não foi possível falar com o servidor do Kairos. Se a sua internet está funcionando, o servidor pode estar fora do ar: tente de novo em alguns minutos.',
       checkoutUnavailable: 'As compras estão fechadas agora e nada foi cobrado. Tente mais tarde ou pergunte no Discord.',
       checkoutPaddle: 'A janela de pagamento não carregou. Desligue bloqueadores de anúncio ou de scripts nesta página e tente de novo.',

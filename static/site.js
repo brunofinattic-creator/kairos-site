@@ -41,8 +41,9 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((release) => {
         const installer = release?.assets?.find((a) => a.name.endsWith('.exe'))
-        if (!installer) return
-        for (const a of downloads) a.href = installer.browser_download_url
+        const url = String(installer?.browser_download_url ?? '')
+        if (!url.startsWith('https://github.com/')) return
+        for (const a of downloads) a.href = url
         const version = release.tag_name.replace(/^v/, '')
         for (const v of document.querySelectorAll('[data-version]')) {
           v.textContent = text.latest.replace('{version}', version)
@@ -65,7 +66,18 @@
 
   // Shared by the buy, recover and invite pages.
   const toggle = (box, state) => {
-    for (const s of box.querySelectorAll('[data-state]')) s.hidden = s.dataset.state !== state
+    let shown = null
+    for (const s of box.querySelectorAll('[data-state]')) {
+      s.hidden = s.dataset.state !== state
+      if (!s.hidden) shown = s
+    }
+    // The control just used may be hidden now: keyboard and screen-reader focus moves to the new state.
+    if (shown && document.activeElement !== document.body && box.contains(document.activeElement)) {
+      if (!shown.contains(document.activeElement)) {
+        shown.tabIndex = -1
+        shown.focus({ preventScroll: true })
+      }
+    }
   }
   /** A message next to the control that caused it: 'ok' green, 'err' red, else neutral. */
   const say = (el, message, tone = '') => {
@@ -98,12 +110,16 @@
         : text.serverDown
       : answer.status === 429
         ? text.busy
-        : text.serverDown
+        : answer.status >= 400 && answer.status < 500
+          ? text.refused
+          : text.serverDown
 
   // The key on screen: copy, download as .txt, and a warning before leaving until one was done.
   let keptKey = false
+  let waitingKey = false
   window.addEventListener('beforeunload', (e) => {
-    if (document.getElementById('vip-key')?.textContent && !keptKey) e.preventDefault()
+    const unkept = document.getElementById('vip-key')?.textContent && !keptKey
+    if (waitingKey || unkept) e.preventDefault()
   })
   function showKey(key, extra = {}) {
     const out = document.getElementById('vip-key')
@@ -178,9 +194,12 @@
   /** Reads a one-time token from #t=… and takes it out of the address bar and history at once. */
   const fragmentToken = () => {
     const token = /^#t=([A-Za-z0-9_-]{43})$/.exec(location.hash)?.[1] ?? null
+    hadLink = location.hash.startsWith('#t=')
     if (location.hash) history.replaceState(null, '', location.pathname + location.search)
     return token
   }
+  /** A #t= link was there but cut or changed (a mail app added a character): say so. */
+  let hadLink = false
 
   checkout()
   recover()
@@ -242,23 +261,28 @@
         const script = document.createElement('script')
         script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'
         script.onload = () => {
-          const Paddle = window.Paddle
-          if (site.paddle.environment === 'sandbox') Paddle.Environment.set('sandbox')
-          Paddle.Initialize({
-            token: site.paddle.token,
-            checkout: {
-              settings: {
-                displayMode: 'overlay',
-                theme: 'dark',
-                locale: english ? 'en' : 'pt-BR',
-                allowDiscountRemoval: false,
+          try {
+            const Paddle = window.Paddle
+            if (site.paddle.environment === 'sandbox') Paddle.Environment.set('sandbox')
+            Paddle.Initialize({
+              token: site.paddle.token,
+              checkout: {
+                settings: {
+                  displayMode: 'overlay',
+                  theme: 'dark',
+                  locale: english ? 'en' : 'pt-BR',
+                  allowDiscountRemoval: false,
+                },
               },
-            },
-            eventCallback: (event) => {
-              if (event?.name === 'checkout.completed') claim(true)
-            },
-          })
-          resolve(Paddle)
+              eventCallback: (event) => {
+                if (event?.name === 'checkout.completed') claim(true)
+              },
+            })
+            resolve(Paddle)
+          } catch {
+            loaded = null
+            reject(new Error(text.checkoutPaddle))
+          }
         }
         script.onerror = () => {
           loaded = null
@@ -274,6 +298,7 @@
       if (paid) {
         show('waiting')
         step(2)
+        waitingKey = true
       }
       const started = Date.now()
       clearTimeout(polling)
@@ -281,6 +306,7 @@
       const once = () =>
         api('/v1/vip/claim', { transactionId: purchase.txn, claim: purchase.claim })
           .then(({ status: code, body }) => {
+            if (body.status === 'paid' || body.status === 'failed' || code === 404) waitingKey = false
             if (body.status === 'paid') {
               if (body.key) {
                 show('key')
@@ -307,7 +333,16 @@
               purchase = null
               return show('start')
             }
-            if (!paid) return show('start')
+            if (!paid) {
+              // Back on the page with an order still open: maybe paid, maybe not. Keep asking quietly
+              // for a while, and say so next to the Pay button.
+              show('start')
+              if (Date.now() - (purchase.at ?? 0) < 30 * 60_000) {
+                say(status, text.checkoutMaybePaid)
+                again(10_000)
+              }
+              return
+            }
             const elapsed = Date.now() - started
             if (code >= 500 || code === 429) say(wait, trouble({ status: code }), 'err')
             else if (elapsed > 2 * 60_000) say(wait, text.checkoutSlow)
@@ -467,6 +502,7 @@
         .finally(() => (confirm.disabled = false))
     })
     show(token ? 'confirm' : 'ask')
+    if (!token && hadLink) say(status, text.recoverLinkGone, 'err')
 
     receipt.addEventListener('submit', (e) => {
       e.preventDefault()

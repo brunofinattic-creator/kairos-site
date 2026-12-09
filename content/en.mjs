@@ -40,6 +40,8 @@ export default {
       votes: 'votes',
       checkoutOpening: 'Opening the secure checkout…',
       offline: 'No internet connection. Check your connection and try again.',
+      refused: 'The server refused this request. Reload the page and try again; if it keeps happening, ask in the Kairos Discord.',
+      checkoutMaybePaid: 'If you already paid, your key appears here in a moment. If not, click Continue to payment to finish.',
       serverDown: "Couldn't reach the Kairos server. If your internet works, the server may be down: try again in a few minutes.",
       checkoutUnavailable: 'Purchases are closed right now and nothing was charged. Try again later, or ask on Discord.',
       checkoutPaddle: "The payment window didn't load. Turn off ad or script blockers for this page and try again.",

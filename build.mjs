@@ -169,6 +169,14 @@ function journey(current, s, variant) {
  * the Kairos server, GitHub's release list and YouTube's player. Also sent as a header where the
  * host allows it (dist/_headers), which adds what a <meta> can't: frame-ancestors.
  */
+// Video files come from this site or from the hosts of the .mp4 addresses in site.config.json.
+const mediaHosts = [
+  ...new Set(
+    Object.values(config.videos ?? {})
+      .filter((v) => /^https:\/\/.+\.mp4$/i.test(v))
+      .map((v) => new URL(v).origin),
+  ),
+]
 const csp = [
   "default-src 'self'",
   "script-src 'self' https://cdn.paddle.com",
@@ -178,7 +186,7 @@ const csp = [
   "font-src 'self' https://*.paddle.com",
   `connect-src 'self'${api ? ` ${api}` : ''} https://api.github.com https://*.paddle.com`,
   'frame-src https://*.paddle.com https://www.youtube-nocookie.com',
-  "media-src 'self' https:",
+  `media-src ${["'self'", ...mediaHosts].join(' ')}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
