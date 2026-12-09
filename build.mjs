@@ -230,6 +230,9 @@ function fill(text, content, slug, assets) {
         return icon(a)
       case 'checkout':
         return fill(paddle.token ? content.checkoutOpen : content.checkoutClosed, content, slug, assets)
+      case 'sales':
+        // Home pricing: the closed notice until a Paddle token is set, then a buy button.
+        return fill(paddle.token ? content.salesOpen : content.salesClosed, content, slug, assets)
       case 'facts':
       case 'slip':
         return fill(content[name], content, slug, assets)

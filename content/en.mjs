@@ -99,6 +99,9 @@ export default {
 <div data-state="failed" hidden><div class="callout">{icon:lock}<p><strong>The payment wasn't completed.</strong> Nothing was charged for this order.</p></div><p><button class="btn" id="pay-again" type="button">Try again</button></p></div>
 <noscript><p class="callout">{icon:lock}The payment needs JavaScript on this page.</p></noscript>
 </div>`,
+  // Home pricing ({sales}): closed until a Paddle token is set.
+  salesClosed: `<div class="callout">{icon:lock}<p><strong>Sales are not open yet.</strong> A small beta with a few players comes first. When they open, you buy here on the site, with Paddle's checkout, and the key shows on screen right after payment. It will be announced on Discord. <a href="{page:buy}">How buying works</a></p></div>`,
+  salesOpen: `<div class="actions"><a class="btn btn-lg" href="{page:buy}">{icon:lock}Buy Kairos VIP</a></div><p class="note">You pay on this site with Paddle's checkout, and the key shows on screen right after payment.</p>`,
   // Shared by the buy, recover and invite pages ({facts}, {slip}, {open-kairos}).
   facts: `<dl class="facts">
 <div><dt>{icon:card}Price</dt><dd><strong>{price:standard}</strong> for 12 months, in Brazilian reais. Founding offer: <strong>{price:founding}</strong> for the first year, first {slots:foundingSlots} purchases only. The checkout shows the final amount before you pay.</dd></div>
@@ -288,7 +291,7 @@ export default {
 <p>{icon:lock}<span>Paid through Paddle; Kairos never sees your card</span></p>
 </div>
 <div class="howbuy">
-<div class="callout">{icon:lock}<p><strong>Sales are not open yet.</strong> A small beta with a few players comes first. When they open, you buy here on the site, with Paddle's checkout, and the key shows on screen right after payment. It will be announced on Discord. <a href="{page:buy}">How buying works</a></p></div>
+{sales}
 <p class="note">The places-left count is updated by hand. Prices in Brazilian reais (BRL); the final amount is shown in the checkout before you pay. <a href="{page:refunds}">Refunds</a> · <a href="{page:terms}">Terms</a></p>
 </div>
 </div>

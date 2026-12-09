@@ -102,6 +102,9 @@ export default {
 <div data-state="failed" hidden><div class="callout">{icon:lock}<p><strong>O pagamento não foi concluído.</strong> Nada foi cobrado por este pedido.</p></div><p><button class="btn" id="pay-again" type="button">Tentar de novo</button></p></div>
 <noscript><p class="callout">{icon:lock}O pagamento precisa de JavaScript ligado nesta página.</p></noscript>
 </div>`,
+  // Home pricing ({sales}): closed until a Paddle token is set.
+  salesClosed: `<div class="callout">{icon:lock}<p><strong>As vendas ainda não abriram.</strong> Primeiro vem um beta com poucos jogadores. Quando abrirem, a compra é feita aqui no site, pelo checkout da Paddle, e a chave aparece na tela logo depois do pagamento. O aviso sai no Discord. <a href="{page:buy}">Como funciona a compra</a></p></div>`,
+  salesOpen: `<div class="actions"><a class="btn btn-lg" href="{page:buy}">{icon:lock}Comprar o Kairos VIP</a></div><p class="note">Você paga aqui no site, pelo checkout da Paddle, e a chave aparece na tela logo depois do pagamento.</p>`,
   // Shared by the buy, recover and invite pages ({facts}, {slip}, {open-kairos}).
   facts: `<dl class="facts">
 <div><dt>{icon:card}Preço</dt><dd><strong>{price:standard}</strong> por 12 meses, em reais. Oferta de fundador: <strong>{price:founding}</strong> no primeiro ano, só para as {slots:foundingSlots} primeiras compras. O checkout mostra o valor final antes de você pagar.</dd></div>
@@ -291,7 +294,7 @@ export default {
 <p>{icon:lock}<span>Pagamento pela Paddle; o Kairos nunca vê seu cartão</span></p>
 </div>
 <div class="howbuy">
-<div class="callout">{icon:lock}<p><strong>As vendas ainda não abriram.</strong> Primeiro vem um beta com poucos jogadores. Quando abrirem, a compra é feita aqui no site, pelo checkout da Paddle, e a chave aparece na tela logo depois do pagamento. O aviso sai no Discord. <a href="{page:buy}">Como funciona a compra</a></p></div>
+{sales}
 <p class="note">O contador de vagas é atualizado à mão. Preços em reais (BRL); o valor final aparece no checkout antes de você pagar. <a href="{page:refunds}">Reembolso</a> · <a href="{page:terms}">Termos</a></p>
 </div>
 </div>
