@@ -298,7 +298,7 @@ export default {
 <div class="card wide"><h3>{icon:calendar}Quando o VIP vence</h3><p>A Central de Batalhas fica bloqueada, mas <strong>nada é apagado</strong>. A captura continua guardando suas lutas, e todo o histórico volta a abrir se você renovar. O navegador continua grátis. O Kairos avisa 30, 7 e 1 dia antes.</p></div>
 <div class="card"><h3>{icon:refresh}Renovação manual</h3><p>Nada é cobrado automaticamente. Você renova se quiser, pelo preço publicado no dia.</p></div>
 <div class="card"><h3>{icon:undo}Perdeu a chave?</h3><p>Em <a href="{page:recover}">Recuperar a chave</a>, digite o e-mail da compra e receba um link para uma chave nova. A antiga deixa de ativar novos PCs.</p></div>
-<div class="card"><h3>{icon:shield}Garantia de 30 dias</h3><p>Peça o reembolso ao Paddle em <a href="https://paddle.net" rel="noopener">paddle.net</a>, em até 30 dias. O reembolso total desativa a licença; suas lutas continuam no PC. <a href="{page:refunds}">Detalhes</a></p></div>
+<div class="card"><h3>{icon:shield}Garantia de 30 dias</h3><p>Peça o reembolso ao Paddle em <a href="https://paddle.net" rel="noopener">paddle.net</a>, em até 30 dias. O reembolso total desativa a licença; suas lutas ficam guardadas no PC, bloqueadas até você ter VIP de novo. <a href="{page:refunds}">Detalhes</a></p></div>
 <div class="card"><h3>{icon:chat}Suporte na comunidade</h3><p>Dúvidas e problemas no Discord. É um projeto pessoal: não há suporte individual nem prazo de resposta.</p></div>
 </div>
 </div>

@@ -295,7 +295,7 @@ export default {
 <div class="card wide"><h3>{icon:calendar}When VIP expires</h3><p>The Battle Center locks, but <strong>nothing is deleted</strong>. Capture keeps saving your battles, and your whole history opens again if you renew. The browser stays free. Kairos reminds you 30, 7 and 1 day before.</p></div>
 <div class="card"><h3>{icon:refresh}Manual renewal</h3><p>We never charge you on our own. You renew if you want to, at the price published that day.</p></div>
 <div class="card"><h3>{icon:undo}Lost your key?</h3><p>On <a href="{page:recover}">Recover your key</a>, enter the e-mail you paid with and the transaction code (txn_…) from Paddle's receipt to get a new key. The old one stops activating new PCs.</p></div>
-<div class="card"><h3>{icon:shield}30-day guarantee</h3><p>Ask Paddle for a refund at <a href="https://paddle.net" rel="noopener">paddle.net</a> within 30 days. A full refund deactivates the licence; your battles stay on your PC. <a href="{page:refunds}">Details</a></p></div>
+<div class="card"><h3>{icon:shield}30-day guarantee</h3><p>Ask Paddle for a refund at <a href="https://paddle.net" rel="noopener">paddle.net</a> within 30 days. A full refund deactivates the licence; your battles are kept on your PC, locked until you have VIP again. <a href="{page:refunds}">Details</a></p></div>
 <div class="card"><h3>{icon:chat}Community support</h3><p>Questions and problems go to Discord. This is a personal project: there is no one-to-one support or response time.</p></div>
 </div>
 </div>
