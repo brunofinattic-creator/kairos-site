@@ -283,6 +283,7 @@ ${body}
   }
   const data = {
     releases: config.releases,
+    prereleases: config.prereleases === true,
     api,
     lang: content.lang,
     strings: s.js,

@@ -5,6 +5,7 @@
   "discord": "https://discord.gg/z8Nmn9Ffv8",
   "noindex": true,
   "releases": "brunofinattic-creator/kairos-releases",
+  "prereleases": true,
   "contactEmail": "contato@kairosbrowser.com",
   "vip": {
     "standard": 49.9

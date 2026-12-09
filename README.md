@@ -19,6 +19,8 @@ game requests). Fonts (Inter, Space Grotesk, OFL) are self-hosted in `static/fon
 - `noindex`: keeps search engines away (robots meta on every page and a `Disallow: /` robots.txt)
   until launch.
 - `releases`: the repository the download buttons read.
+- `prereleases`: `true` during the closed beta, so the download buttons offer the newest release
+  including pre-releases; set it to `false` at public launch (`releases/latest`, stable only).
 - `contactEmail`: the official / data-protection contact, shown only on the legal pages through
   `{email}` (support is Discord only). 
 - `vip`: the price in BRL (`standard`, R$49,90 for 12 months; there is no founding offer).
