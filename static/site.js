@@ -63,10 +63,26 @@
     })
   }
 
-  // Shared by the buy and recover pages.
+  // Shared by the buy, recover and invite pages.
   const toggle = (box, state) => {
     for (const s of box.querySelectorAll('[data-state]')) s.hidden = s.dataset.state !== state
   }
+  /** A message next to the control that caused it: 'ok' green, 'err' red, else neutral. */
+  const say = (el, message, tone = '') => {
+    if (!el) return
+    el.className = tone ? `msg ${tone}` : 'msg'
+    el.textContent = message
+  }
+  /** The three steps at the top: `n` is the current one, the ones before it are done. */
+  const step = (n) => {
+    for (const li of document.querySelectorAll('.journey li')) {
+      const at = Number(li.dataset.step)
+      li.classList.toggle('done', at < n)
+      if (at === n) li.setAttribute('aria-current', 'step')
+      else li.removeAttribute('aria-current')
+    }
+  }
+  /** Answers { status, body }; a network failure rejects. */
   function api(path, body) {
     return fetch(`${site.api}${path}`, {
       method: 'POST',
@@ -74,16 +90,77 @@
       body: JSON.stringify(body),
     }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => ({})) }))
   }
-  function showKey(key) {
-    document.getElementById('vip-key').value = key
-    document.getElementById('vip-key').textContent = key
+  /** What a failed call means for the person: offline, too many tries, or the server is down. */
+  const trouble = (answer) =>
+    !answer
+      ? navigator.onLine === false
+        ? text.offline
+        : text.serverDown
+      : answer.status === 429
+        ? text.busy
+        : text.serverDown
+
+  // The key on screen: copy, download as .txt, and a warning before leaving until one was done.
+  let keptKey = false
+  window.addEventListener('beforeunload', (e) => {
+    if (document.getElementById('vip-key')?.textContent && !keptKey) e.preventDefault()
+  })
+  function showKey(key, extra = {}) {
+    const out = document.getElementById('vip-key')
+    out.value = key
+    out.textContent = key
+    keptKey = false
+    // Copying (or saving) is the step now; pasting in Kairos comes once it is done.
+    step(2)
+    for (const m of document.querySelectorAll('[data-mail]')) {
+      m.hidden = m.dataset.mail !== (extra.mail ? 'on' : 'off')
+    }
     const copy = document.getElementById('copy-key')
     const status = document.getElementById('copy-status')
+    let reset = null
     copy.onclick = () =>
       navigator.clipboard
         .writeText(key)
-        .then(() => (status.textContent = text.copied))
-        .catch(() => (status.textContent = text.copyFailed))
+        .then(() => {
+          keptKey = true
+          step(3)
+          copy.textContent = text.copied
+          clearTimeout(reset)
+          reset = setTimeout(() => (copy.textContent = text.copy), 2500)
+          say(status, text.copyDone, 'ok')
+        })
+        .catch(() => {
+          getSelection()?.selectAllChildren(out)
+          say(status, text.copyFailed, 'err')
+        })
+    document.getElementById('save-key').onclick = () => {
+      const recoverUrl = new URL(site.recover, location.href).href
+      const lines = [
+        text.txtTitle,
+        '',
+        key,
+        '',
+        ...(extra.until ? [text.until.replace('{date}', dateText(extra.until)), ''] : []),
+        text.txtHow,
+        text.txtLost.replace('{url}', recoverUrl),
+        text.txtPrivate,
+        '',
+      ]
+      const file = new Blob([lines.join('\r\n')], { type: 'text/plain;charset=utf-8' })
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(file)
+      link.download = 'kairos-vip-key.txt'
+      document.body.append(link)
+      link.click()
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+      keptKey = true
+      step(3)
+      say(status, text.saved, 'ok')
+    }
+    // The person's next move: the key, ready to copy.
+    out.closest('.slip')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    copy.focus({ preventScroll: true })
   }
   const b64url = (bytes) =>
     btoa(String.fromCharCode(...bytes))
@@ -98,6 +175,12 @@
       month: 'long',
       year: 'numeric',
     })
+  /** Reads a one-time token from #t=… and takes it out of the address bar and history at once. */
+  const fragmentToken = () => {
+    const token = /^#t=([A-Za-z0-9_-]{43})$/.exec(location.hash)?.[1] ?? null
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+    return token
+  }
 
   checkout()
   recover()
@@ -108,16 +191,17 @@
   // (claim), opens Paddle's overlay for that transaction, then shows the key to whoever holds the
   // secret. Nothing here is trusted by the server beyond that secret: the price, the payment and
   // the key all come from the server and Paddle. ?renew=<licence id> renews instead.
+  // The secret lives in sessionStorage only (this tab, gone when it closes), never localStorage.
   function checkout() {
     const box = document.getElementById('checkout')
     if (!box || !site.paddle || !site.api) return
     const show = (state) => toggle(box, state)
     const STORE = 'kairos-vip-purchase'
-    const WEEK = 7 * 86_400_000
+    const DAY = 86_400_000
     const params = new URLSearchParams(location.search)
     const renewParam = params.get('renew')
     const renew = renewParam && /^[A-Za-z0-9_-]{8,64}$/.test(renewParam) ? renewParam : null
-    for (const m of box.querySelectorAll('[data-mode]')) {
+    for (const m of document.querySelectorAll('[data-mode]')) {
       m.hidden = m.dataset.mode !== (renew ? 'renew' : 'buy')
     }
     // A link from Paddle (?_ptxn) is not used: the page opens Paddle itself.
@@ -125,18 +209,24 @@
       params.delete('_ptxn')
       history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : ''))
     }
+    try {
+      // Left by an older version of this page: the secret must not stay on disk.
+      localStorage.removeItem(STORE)
+    } catch {
+      // Storage blocked: nothing was kept either.
+    }
     const read = () => {
       try {
-        const p = JSON.parse(localStorage.getItem(STORE) ?? 'null')
-        return p && Date.now() - p.at < WEEK && (p.renew ?? null) === renew ? p : null
+        const p = JSON.parse(sessionStorage.getItem(STORE) ?? 'null')
+        return p && Date.now() - p.at < DAY && (p.renew ?? null) === renew ? p : null
       } catch {
         return null
       }
     }
     const write = (p) => {
       try {
-        if (p) localStorage.setItem(STORE, JSON.stringify(p))
-        else localStorage.removeItem(STORE)
+        if (p) sessionStorage.setItem(STORE, JSON.stringify(p))
+        else sessionStorage.removeItem(STORE)
       } catch {
         // Storage blocked: the key is shown only while this page stays open.
       }
@@ -172,7 +262,7 @@
         }
         script.onerror = () => {
           loaded = null
-          reject(new Error('paddle.js'))
+          reject(new Error(text.checkoutPaddle))
         }
         document.head.append(script)
       }))
@@ -181,16 +271,20 @@
     let polling = null
     function claim(paid) {
       if (!purchase) return
-      if (paid) show('waiting')
+      if (paid) {
+        show('waiting')
+        step(2)
+      }
       const started = Date.now()
       clearTimeout(polling)
+      const again = (ms) => (polling = setTimeout(once, ms))
       const once = () =>
         api('/v1/vip/claim', { transactionId: purchase.txn, claim: purchase.claim })
           .then(({ status: code, body }) => {
             if (body.status === 'paid') {
               if (body.key) {
-                showKey(body.key)
                 show('key')
+                showKey(body.key, { mail: body.mail === true })
               } else if (body.renewed) {
                 document.getElementById('renewed-until').textContent = body.until
                   ? text.until.replace('{date}', dateText(body.until))
@@ -215,39 +309,41 @@
             }
             if (!paid) return show('start')
             const elapsed = Date.now() - started
-            if (elapsed > 30 * 60_000) return (wait.textContent = text.checkoutSlow)
-            if (elapsed > 2 * 60_000) wait.textContent = text.checkoutSlow
-            polling = setTimeout(once, elapsed < 2 * 60_000 ? 2000 : 10_000)
+            if (code >= 500 || code === 429) say(wait, trouble({ status: code }), 'err')
+            else if (elapsed > 2 * 60_000) say(wait, text.checkoutSlow)
+            if (elapsed > 30 * 60_000) return say(wait, text.checkoutSlow)
+            again(elapsed < 2 * 60_000 && code < 400 ? 2000 : 10_000)
           })
           .catch(() => {
-            if (paid) polling = setTimeout(once, 10_000)
+            if (!paid) return
+            say(wait, navigator.onLine === false ? text.offline : text.checkoutRetrying, 'err')
+            again(10_000)
           })
       once()
     }
 
     async function start() {
-      // An order already made in this browser: the same transaction, never a second one.
+      // An order already made in this tab: the same transaction, never a second one.
       if (!purchase) {
         const secret = b64url(crypto.getRandomValues(new Uint8Array(32)))
-        const { status: code, body } = await api('/v1/vip/purchase', {
+        const answer = await api('/v1/vip/purchase', {
           claimHash: await sha256(secret),
           locale: english ? 'en' : 'pt-BR',
           ...(renew ? { renew } : {}),
-        })
-        if (code !== 200 || typeof body.transactionId !== 'string') {
+        }).catch(() => null)
+        if (answer?.status !== 200 || typeof answer.body.transactionId !== 'string') {
+          const error = answer?.body?.error
           throw new Error(
-            body.error === 'notFound'
+            error === 'notFound'
               ? text.checkoutRenewUnknown
-              : body.error === 'revoked'
+              : error === 'revoked'
                 ? text.checkoutRevoked
-                : body.error === 'rateLimited'
-                  ? text.checkoutBusy
-                  : body.error === 'unavailable'
-                    ? text.checkoutUnavailable
-                    : text.checkoutError,
+                : error === 'unavailable'
+                  ? text.checkoutUnavailable
+                  : trouble(answer),
           )
         }
-        purchase = { txn: body.transactionId, claim: secret, at: Date.now(), renew }
+        purchase = { txn: answer.body.transactionId, claim: secret, at: Date.now(), renew }
         write(purchase)
       }
       const Paddle = await load()
@@ -256,10 +352,10 @@
 
     const begin = () => {
       pay.disabled = true
-      status.textContent = text.checkoutOpening
+      say(status, text.checkoutOpening)
       start()
-        .then(() => (status.textContent = ''))
-        .catch((e) => (status.textContent = e.message === 'paddle.js' ? text.checkoutError : e.message))
+        .then(() => say(status, ''))
+        .catch((e) => say(status, e.message, 'err'))
         .finally(() => (pay.disabled = false))
     }
     pay.addEventListener('click', begin)
@@ -268,7 +364,7 @@
       begin()
     })
     show('start')
-    // Coming back to the page: a paid order shows its key again (for 7 days).
+    // Back on the page in the same tab (a reload): a paid order shows its key again.
     if (purchase) claim(false)
   }
 
@@ -278,9 +374,7 @@
     const box = document.getElementById('invite')
     if (!box || !site.api) return
     const show = (state) => toggle(box, state)
-    const token = /^#t=([A-Za-z0-9_-]{43})$/.exec(location.hash)?.[1] ?? null
-    // The token stays out of the address bar and the history once read.
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+    const token = fragmentToken()
     const gone = (message) => {
       document.getElementById('invite-gone').textContent = message
       show('gone')
@@ -290,100 +384,124 @@
     const status = document.getElementById('invite-status')
     open.addEventListener('click', () => {
       open.disabled = true
+      say(status, '')
       api('/v1/vip/invite', { token })
-        .then(({ body }) => {
+        .then((answer) => {
+          const { body } = answer
           if (typeof body.key !== 'string') {
-            if (body.error === 'rateLimited') return (status.textContent = text.checkoutBusy)
+            if (answer.status === 429 || answer.status >= 500) {
+              return say(status, trouble(answer), 'err')
+            }
             return gone(text.inviteGone)
           }
-          showKey(body.key)
           document.getElementById('invite-until').textContent = text.until.replace(
             '{date}',
             dateText(body.vipUntil),
           )
           show('key')
+          showKey(body.key, { until: body.vipUntil })
         })
-        .catch(() => (status.textContent = text.inviteError))
+        .catch(() => say(status, trouble(null), 'err'))
         .finally(() => (open.disabled = false))
     })
     show('open')
   }
 
-  // The recover page: ask for a link by e-mail; the link (#t=…) makes a new key once.
+  // The recover page: ask for a link by e-mail; the link (#t=…) makes a new key once. Without a
+  // mail provider the server says so (the same answer for every e-mail) and the receipt form opens.
   function recover() {
     const box = document.getElementById('recover')
     if (!box || !site.api) return
     const show = (state) => toggle(box, state)
-    const token = /^#t=([A-Za-z0-9_-]{43})$/.exec(location.hash)?.[1] ?? null
-    // The token stays out of the address bar and the history once read.
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+    const token = fragmentToken()
     const form = document.getElementById('recover-form')
     const status = document.getElementById('recover-status')
+    const receiptBox = document.getElementById('receipt')
+    const receipt = document.getElementById('receipt-form')
+    const receiptStatus = document.getElementById('receipt-status')
     form.addEventListener('submit', (e) => {
       e.preventDefault()
       const email = form.elements.email.value.trim()
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say(status, text.recoverBadEmail, 'err')
       form.querySelector('button').disabled = true
+      say(status, text.recoverSending)
       api('/v1/vip/recover', { email, locale: english ? 'en' : 'pt-BR' })
-        .then(({ status: code }) => {
-          status.textContent =
-            code === 202
-              ? text.recoverSent
-              : code === 429
-                ? text.checkoutBusy
-                : code === 400
-                  ? text.recoverBadEmail
-                  : text.recoverError
+        .then((answer) => {
+          const { status: code, body } = answer
+          if (code !== 202) {
+            return say(status, code === 400 ? text.recoverBadEmail : trouble(answer), 'err')
+          }
+          if (body.mail === false) {
+            // No e-mail goes out (a local test prints the link in the server window instead).
+            say(status, body.test ? text.recoverTest : text.recoverMailOff)
+            receiptBox.open = true
+            receipt.elements.email.value ||= email
+            receipt.elements.transactionId.focus()
+            return
+          }
+          say(status, text.recoverSent, 'ok')
         })
-        .catch(() => (status.textContent = text.recoverError))
+        .catch(() => say(status, trouble(null), 'err'))
         .finally(() => (form.querySelector('button').disabled = false))
     })
     const confirm = document.getElementById('recover-confirm')
     const confirmStatus = document.getElementById('confirm-status')
     confirm.addEventListener('click', () => {
       confirm.disabled = true
+      say(confirmStatus, '')
       api('/v1/vip/recover/confirm', { token })
-        .then(({ body }) => {
-          if (typeof body.key === 'string') {
-            showKey(body.key)
-            return show('key')
+        .then((answer) => {
+          if (typeof answer.body.key === 'string') {
+            show('key')
+            return showKey(answer.body.key)
+          }
+          if (answer.status === 429 || answer.status >= 500) {
+            return say(confirmStatus, trouble(answer), 'err')
           }
           show('ask')
-          status.textContent =
-            body.error === 'rateLimited' ? text.checkoutBusy : text.recoverLinkGone
+          step(2)
+          say(status, text.recoverLinkGone, 'err')
+          form.elements.email.focus()
         })
-        .catch(() => (confirmStatus.textContent = text.recoverError))
+        .catch(() => say(confirmStatus, trouble(null), 'err'))
         .finally(() => (confirm.disabled = false))
     })
     show(token ? 'confirm' : 'ask')
 
-    const receipt = document.getElementById('receipt-form')
-    const receiptStatus = document.getElementById('receipt-status')
     receipt.addEventListener('submit', (e) => {
       e.preventDefault()
       const body = {
         email: receipt.elements.email.value.trim(),
         transactionId: receipt.elements.transactionId.value.trim(),
       }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) {
+        return say(receiptStatus, text.recoverBadEmail, 'err')
+      }
+      if (!/^txn_[a-z0-9]{1,64}$/.test(body.transactionId)) {
+        return say(receiptStatus, text.recoverBadTxn, 'err')
+      }
       receipt.querySelector('button').disabled = true
+      say(receiptStatus, '')
       api('/v1/vip/recover/receipt', body)
-        .then(({ status: code, body: answer }) => {
-          if (typeof answer.key === 'string') {
-            showKey(answer.key)
-            receiptStatus.textContent = ''
-            return show('key')
+        .then((answer) => {
+          const { status: code, body: reply } = answer
+          if (typeof reply.key === 'string') {
+            show('key')
+            return showKey(reply.key)
           }
-          receiptStatus.textContent =
-            answer.error === 'unavailable'
+          say(
+            receiptStatus,
+            reply.error === 'unavailable' && reply.mail === true
               ? text.recoverByEmail
-              : code === 429
-                ? text.checkoutBusy
-                : code === 400
-                  ? text.recoverBadEmail
-                  : code === 404
-                    ? text.recoverNotFound
-                    : text.recoverError
+              : code === 400
+                ? text.recoverBadTxn
+                : code === 404
+                  ? text.recoverNotFound
+                  : trouble(answer),
+            'err',
+          )
         })
-        .catch(() => (receiptStatus.textContent = text.recoverError))
+        .catch(() => say(receiptStatus, trouble(null), 'err'))
         .finally(() => (receipt.querySelector('button').disabled = false))
     })
   }

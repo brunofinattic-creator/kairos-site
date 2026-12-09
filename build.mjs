@@ -146,6 +146,44 @@ function price(kind, lang) {
     .replace(/\s/, '\u00a0')
 }
 
+/**
+ * The way to VIP as three steps (pay, copy the key, paste it in Kairos), with the page's step
+ * marked; site.js moves the mark when the page moves on (paid → key shown).
+ */
+function journey(current, s, variant) {
+  if (!(current >= 1 && current <= 3)) problems.push(`journey: no step ${current}`)
+  // A friend's invite starts by opening it, not by paying.
+  const texts = variant === 'invite' ? [s.journeyInvite, ...s.journey.slice(1)] : s.journey
+  const steps = texts
+    .map((text, i) => {
+      const n = i + 1
+      const state = n < current ? ' class="done"' : n === current ? ' aria-current="step"' : ''
+      return `<li data-step="${n}"${state}><span class="n" aria-hidden="true">${n}</span><span>${text}</span></li>`
+    })
+    .join('')
+  return `<ol class="journey" aria-label="${escape(s.journeyLabel)}">${steps}</ol>`
+}
+
+/**
+ * The Content-Security-Policy: our own files, Paddle's checkout (script, frames and its calls),
+ * the Kairos server, GitHub's release list and YouTube's player. Also sent as a header where the
+ * host allows it (dist/_headers), which adds what a <meta> can't: frame-ancestors.
+ */
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' https://cdn.paddle.com",
+  // Paddle's overlay styles itself; nothing of ours is inline but one creators' snippet.
+  "style-src 'self' 'unsafe-inline' https://*.paddle.com",
+  "img-src 'self' data: https://*.paddle.com",
+  "font-src 'self' https://*.paddle.com",
+  `connect-src 'self'${api ? ` ${api}` : ''} https://api.github.com https://*.paddle.com`,
+  'frame-src https://*.paddle.com https://www.youtube-nocookie.com',
+  "media-src 'self' https:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ')
+
 /** Replaces the {tokens} in a page body. */
 function fill(text, content, slug, assets) {
   const s = content.strings
@@ -175,6 +213,13 @@ function fill(text, content, slug, assets) {
         return icon(a)
       case 'checkout':
         return fill(paddle.token ? content.checkoutOpen : content.checkoutClosed, content, slug, assets)
+      case 'facts':
+      case 'slip':
+        return fill(content[name], content, slug, assets)
+      case 'open-kairos':
+        return fill(content.openKairos, content, slug, assets)
+      case 'journey':
+        return journey(Number(a), s, b)
       case 'sandbox':
         return paddle.token && paddle.environment === 'sandbox'
           ? `<p class="callout warn" role="note">${escape(s.sandbox)}</p>`
@@ -208,6 +253,7 @@ ${body}
     api,
     lang: content.lang,
     strings: s.js,
+    recover: content.pages.recover.file,
     ...(slug === 'buy' && paddle.token ? { paddle } : {}),
   }
   return `<!doctype html>
@@ -219,6 +265,8 @@ ${body}
 <meta name="description" content="${escape(p.description)}">
 ${config.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta name="theme-color" content="#121315">
 <meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="${escape(csp)}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="${assets}icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="${other.lang}" href="${switchTo}">
 <link rel="preload" href="${assets}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -256,6 +304,20 @@ ${body}
 rmSync(out, { recursive: true, force: true })
 mkdirSync(join(out, 'en'), { recursive: true })
 cpSync(join(root, 'static'), out, { recursive: true })
+// Hosts that read _headers (Cloudflare Pages / Workers assets) send these on every file. HSTS is
+// ignored on plain http, so local copies are unaffected.
+writeFileSync(
+  join(out, '_headers'),
+  `/*
+  Content-Security-Policy: ${csp}; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://buy.paddle.com" "https://sandbox-buy.paddle.com")
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+`,
+)
 // Search engines stay away until launch (the robots meta tag says the same on every page).
 writeFileSync(
   join(out, 'robots.txt'),
@@ -298,7 +360,7 @@ for (const name of written.filter((f) => /\.(html|svg|js|css)$/.test(f))) {
     problems.push(`${name}: a word the site must not use`)
   }
   if (!name.endsWith('.html')) continue
-  if (/\{[a-z-]+(:[^{}]*)?\}/.test(text.replace(/<script[\s\S]*?<\/script>/g, ''))) {
+  if (/\{[A-Za-z-]+(:[^{}]*)?\}/.test(text.replace(/<script[\s\S]*?<\/script>/g, ''))) {
     problems.push(`${name}: a {token} was left in the page`)
   }
   for (const [, target] of text.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {

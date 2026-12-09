@@ -23,6 +23,13 @@ export default {
     discordSoon: 'The Discord invite will be posted here soon.',
     discordJoin: 'Join the Discord',
     sandbox: 'Test environment (Paddle sandbox): no real money is charged.',
+    journeyLabel: 'How to get Kairos VIP',
+    journeyInvite: '<strong>Open</strong> your invite',
+    journey: [
+      '<strong>Pay</strong> on this site',
+      '<strong>Copy</strong> your key',
+      '<strong>Paste</strong> it in Kairos → Settings → Account',
+    ],
     js: {
       latest: 'Version {version} · Windows 10 and 11',
       formSoon: 'The form opens soon. Meanwhile, ask on Discord.',
@@ -31,24 +38,36 @@ export default {
       vote: 'Vote',
       voted: 'Voted',
       votes: 'votes',
-      checkoutOpening: 'Opening the payment…',
-      checkoutError: "Couldn't open the payment. Check your connection and try again.",
-      checkoutUnavailable: "Purchases aren't available right now. Please try later.",
-      checkoutRenewUnknown: "We couldn't find the licence to renew. You can buy a new one.",
-      checkoutRevoked: 'This licence was refunded and cannot be renewed. You can buy a new one.',
-      checkoutBusy: 'Too many tries. Wait a few minutes and try again.',
-      checkoutSlow: "Paddle hasn't confirmed it yet. Keep this page open, or come back to it in this browser later.",
+      checkoutOpening: 'Opening the secure checkout…',
+      offline: 'No internet connection. Check your connection and try again.',
+      serverDown: "Couldn't reach the Kairos server. If your internet works, the server may be down: try again in a few minutes.",
+      checkoutUnavailable: 'Purchases are closed right now and nothing was charged. Try again later, or ask on Discord.',
+      checkoutPaddle: "The payment window didn't load. Turn off ad or script blockers for this page and try again.",
+      checkoutRenewUnknown: "We couldn't find the licence to renew. You can buy a new key instead.",
+      checkoutRevoked: 'This licence was refunded, so it cannot be renewed. You can buy a new key instead.',
+      busy: 'Too many tries from this connection. Wait an hour and try again.',
+      checkoutSlow: "Paddle hasn't confirmed the payment yet. Keep this page open: your key appears here as soon as it does.",
+      checkoutRetrying: 'Connection lost while confirming. Trying again…',
       until: 'until {date}',
+      copy: 'Copy key',
       copied: 'Copied!',
-      copyFailed: 'Select the key and copy it with Ctrl+C.',
-      recoverSent: 'If this e-mail bought Kairos VIP, a link arrives in a moment. It works for 30 minutes, once. Check your spam folder too.',
-      recoverBadEmail: 'Check the e-mail you typed.',
-      recoverLinkGone: 'This link has expired or was already used. Ask for another one below.',
-      recoverNotFound: "We couldn't find a purchase with this e-mail and this code.",
-      recoverByEmail: 'Recovery now works with the e-mail link, in the form above.',
-      recoverError: "Couldn't reach the server. Try again in a moment.",
+      copyDone: 'Key copied. Now paste it in Kairos → Settings → Account.',
+      copyFailed: "Couldn't copy automatically. Select the key and press Ctrl+C.",
+      saved: 'Saved as kairos-vip-key.txt in your downloads folder.',
+      txtTitle: 'Kairos VIP licence key',
+      txtHow: 'To activate: open Kairos → Settings → Account, paste the key in "Licence key" and click Activate. It works on 1 PC at a time (1 move every 30 days).',
+      txtLost: 'Lost it? Get a new key at {url} with the e-mail you paid with.',
+      txtPrivate: 'Keep this file private: anyone with the key can use your VIP.',
+      recoverSending: 'Sending…',
+      recoverSent: 'If this e-mail bought Kairos VIP, a link is on its way. It works once, for 30 minutes. Check your spam folder too.',
+      recoverMailOff: "E-mail sending isn't on yet, so no link will arrive. Use your Paddle receipt below instead.",
+      recoverTest: 'Test mode: no e-mail is sent. If this e-mail bought VIP, the link is printed in the server window.',
+      recoverBadEmail: 'That e-mail looks incomplete. Check it and try again.',
+      recoverBadTxn: 'The transaction code starts with txn_. Copy it from the Paddle receipt e-mail.',
+      recoverLinkGone: 'This link has expired or was already used (links work once, for 30 minutes). Ask for a new one below.',
+      recoverNotFound: 'No purchase matches this e-mail and this transaction code. Check both against the Paddle receipt (the e-mail you paid with).',
+      recoverByEmail: 'E-mail recovery is on: use the e-mail form above instead.',
       inviteGone: 'This invite was already opened or has ended. Ask the person who sent it for a new one.',
-      inviteError: "Couldn't reach the server. Try again in a moment.",
     },
   },
   nav: [
@@ -59,21 +78,49 @@ export default {
   ],
   footerNav: ['download', 'changelog', 'games', 'creators', 'contact', 'terms', 'privacy', 'refunds'],
 
-  checkoutClosed: `<div class="callout">{icon:lock}<p><strong>Purchases are not open yet.</strong> A small beta with a few players comes first; when sales open, it is announced on Discord. Nothing is charged today.</p></div>
-<h2>How it will work</h2>
-<ol><li>On this page, click <strong>Continue to payment</strong> and pay with Paddle's secure checkout.</li><li>Your licence key shows up here as soon as Paddle confirms it (and arrives by e-mail once sending is on).</li><li>In Kairos, open <strong>Settings → Account</strong>, paste the key and click <strong>Activate</strong>.</li></ol>`,
+  checkoutClosed: `{facts}
+<div class="callout">{icon:lock}<p><strong>Purchases are not open yet.</strong> A small beta comes first; when sales open, it is announced on Discord. Nothing is charged today.</p></div>`,
   checkoutOpen: `{sandbox}<div id="checkout" class="checkout">
-<div data-state="start"><div class="callout">{icon:shield}<p><span data-mode="buy">Pay with Paddle's secure checkout. Your licence key shows up <strong>on this page</strong> right after payment; the final amount is shown in the checkout before you confirm.</span><span data-mode="renew" hidden><strong>Renewal:</strong> 12 more months for your current licence. The key stays the same; after paying, click <strong>Check now</strong> in Kairos.</span></p></div><p><button class="btn btn-lg" id="pay" type="button">{icon:lock}Continue to payment</button></p><p class="note" id="pay-status" role="status"></p></div>
-<div data-state="waiting" hidden><div class="callout">{icon:refresh}<p><strong>Confirming the payment…</strong> It usually takes a few seconds. Don't close this page.</p></div><p class="note" id="wait-status" role="status"></p></div>
-<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Payment confirmed. Thank you!</strong> This is your licence key:</p></div>
-<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copy key</button></p><p class="note" id="copy-status" role="status"></p>
-<ol><li>In Kairos, open <strong>Settings → Account</strong>.</li><li>Paste the key in <strong>Licence key</strong> and click <strong>Activate</strong>.</li></ol>
-<p class="note">Keep the key somewhere safe: it works on 1 PC at a time. Lost it? Use <a href="{page:recover}">Recover your key</a> with the purchase e-mail.</p></div>
-<div data-state="renewed" hidden><div class="callout ok">{icon:check}<p><strong>Renewal confirmed. Thank you!</strong> Your VIP now runs <span id="renewed-until"></span>. In Kairos, click <strong>Check now</strong> in Settings → Account.</p></div></div>
-<div data-state="gone" hidden><div class="callout">{icon:key}<p><strong>Payment confirmed.</strong> The key can no longer be shown here (the time ran out or it was replaced). Get a new key from <a href="{page:recover}">Recover your key</a> with the purchase e-mail.</p></div></div>
+<div data-state="start">
+<div data-mode="buy">{facts}</div>
+<div data-mode="renew" hidden><div class="callout">{icon:refresh}<p><strong>Renewal:</strong> 12 more months for your current licence, added to its end (or from today if it has ended). Your key stays the same; after paying, click <strong>Check now</strong> in Kairos → Settings → Account.</p></div></div>
+<div class="pay-row"><button class="btn btn-lg" id="pay" type="button">{icon:lock}Continue to payment</button><p class="msg" id="pay-status" role="status" aria-live="polite"></p></div>
+<p class="note">Paddle's secure checkout opens over this page. Your key shows up <strong>here</strong> right after payment.</p>
+</div>
+<div data-state="waiting" hidden><div class="callout">{icon:refresh}<p><strong>Confirming the payment…</strong> It usually takes a few seconds. Don't close this page.</p></div><p class="msg" id="wait-status" role="status" aria-live="polite"></p></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Payment confirmed. Thank you!</strong></p></div>
+{slip}
+{open-kairos}</div>
+<div data-state="renewed" hidden><div class="callout ok">{icon:check}<p><strong>Renewal confirmed. Thank you!</strong> Your VIP now runs <span id="renewed-until"></span>. In Kairos, open Settings → Account and click <strong>Check now</strong>.</p></div></div>
+<div data-state="gone" hidden><div class="callout">{icon:key}<p><strong>Payment confirmed.</strong> The key can no longer be shown here (it was already shown in another tab, 7 days passed, or it was replaced). Get a new key in <a href="{page:recover}">Recover your key</a>.</p></div></div>
 <div data-state="failed" hidden><div class="callout">{icon:lock}<p><strong>The payment wasn't completed.</strong> Nothing was charged for this order.</p></div><p><button class="btn" id="pay-again" type="button">Try again</button></p></div>
 <noscript><p class="callout">{icon:lock}The payment needs JavaScript on this page.</p></noscript>
 </div>`,
+  // Shared by the buy, recover and invite pages ({facts}, {slip}, {open-kairos}).
+  facts: `<dl class="facts">
+<div><dt>{icon:card}Price</dt><dd><strong>{price:standard}</strong> for 12 months, in Brazilian reais. Founding offer: <strong>{price:founding}</strong> for the first year, first {slots:foundingSlots} purchases only. The checkout shows the final amount before you pay.</dd></div>
+<div><dt>{icon:refresh}Renewal</dt><dd>Never automatic. One payment; when it ends, you choose.</dd></div>
+<div><dt>{icon:pc}PCs</dt><dd>1 PC at a time. Moving to another PC: once every 30 days.</dd></div>
+<div><dt>{icon:undo}Refund</dt><dd>7 days to change your mind <span class="pending">PENDING REVIEW</span>. A refund turns the key off.</dd></div>
+<div><dt>{icon:calendar}When it ends</dt><dd>Nothing is deleted. The analysis locks; battles captured with VIP stay fully open, with CSV.</dd></div>
+<div><dt>{icon:shield}Seller</dt><dd>Paddle (Paddle.com) handles billing. Kairos never sees your card.</dd></div>
+</dl>
+<div class="split">
+<div><h3>Free, forever</h3><ul class="ticks"><li>{icon:check}<span>The whole browser: vertical tabs, profiles, idle mode, mosaic</span></li><li>{icon:check}<span>Taught fields, alerts, rules and hunts</span></li><li>{icon:check}<span>Battle capture and the summary of your last 20 battles</span></li></ul></div>
+<div class="vip-side"><h3>VIP adds</h3><ul class="ticks"><li>{icon:spark}<span>Full reports with the Verdict and fair measures</span></li><li>{icon:spark}<span>Scout, opponents, My team and comparing battles</span></li><li>{icon:spark}<span>Every battle, not just the last 20, and CSV export</span></li></ul></div>
+</div>
+<p class="note">Read the <a href="{page:terms}">terms</a>, <a href="{page:privacy}">privacy</a> and <a href="{page:refunds}">refunds</a> (drafts under review). Support is in the Discord community.</p>`,
+  slip: `<div class="slip">
+<p class="slip-label" id="key-label">{icon:key}Your licence key</p>
+<output id="vip-key" class="key" aria-labelledby="key-label"></output>
+<div class="slip-actions"><button class="btn" id="copy-key" type="button">Copy key</button><button class="btn ghost" id="save-key" type="button">{icon:download}Download as .txt</button></div>
+<p class="msg" id="copy-status" role="status" aria-live="polite"></p>
+</div>
+<div class="callout warn" data-mail="off">{icon:lock}<p><strong>Shown only once, and not e-mailed.</strong> Copy it or download it now: closing this page loses it.</p></div>
+<div class="callout" data-mail="on" hidden>{icon:check}<p>We also e-mailed the key to you. Keep it anyway: this page shows it only once.</p></div>`,
+  openKairos: `<section class="open-kairos" aria-labelledby="open-kairos"><h2 id="open-kairos">Now open Kairos</h2>
+<ol><li>In Kairos, click <strong>Settings</strong> (the gear) and open <strong>Account</strong>.</li><li>Paste the key in <strong>Licence key</strong> and click <strong>Activate</strong>.</li></ol>
+<p class="note">No Kairos yet? <a href="{page:download}">Download it</a>, free for Windows 10 and 11, then paste the key.</p></section>`,
 
   pages: {
     index: {
@@ -331,21 +378,9 @@ export default {
       title: 'Buy Kairos VIP',
       description: 'Kairos VIP payment through Paddle: 12 months, one payment, no automatic renewal.',
       body: `<h1>Buy Kairos VIP</h1>
-<p class="lead">12 months of VIP, one payment, through Paddle's checkout.</p>
-{checkout}
-<section class="summary-box" id="before">
-<h2>Before you pay</h2>
-<ul>
-<li><strong>Price:</strong> {price:standard} for 12 months. Founding offer: {price:founding} for the first 12 months, only for the first {slots:foundingSlots} paid purchases (not for life). The checkout shows your price before you confirm.</li>
-<li><strong>No automatic renewal.</strong> One payment; renewing is a new purchase, at the price published that day.</li>
-<li><strong>1 PC at a time</strong>, with 1 move every 30 days.</li>
-<li><strong>When it expires:</strong> the analysis locks, nothing is deleted; battles captured while VIP was active stay viewable, with CSV.</li>
-<li><strong>Refunds:</strong> a 7-day right of withdrawal <span class="pending">PENDING REVIEW</span>.</li>
-<li><strong>Support:</strong> only through the community on Discord, with no response time.</li>
-<li><strong>Seller:</strong> Paddle (Paddle.com), the reseller that handles billing.</li>
-</ul>
-<p class="note">Please also read the <a href="{page:terms}">terms</a>, <a href="{page:privacy}">privacy</a> and <a href="{page:refunds}">refunds</a> pages (drafts under review).</p>
-</section>`,
+<p class="lead">12 months of Battle Center analysis, one payment, no automatic renewal.</p>
+<div data-mode="buy">{journey:1}</div>
+{checkout}`,
     },
 
     recover: {
@@ -354,19 +389,22 @@ export default {
       title: 'Recover your Kairos VIP key',
       description: 'Get a new Kairos VIP key with your purchase e-mail.',
       body: `<h1>Recover your key</h1>
-<p class="lead">Type the e-mail you bought with. If it bought Kairos VIP, you get a link that makes a new key.</p>
+<p class="lead">Get a new key with the e-mail you paid with. The old key stops working on new PCs; a PC where VIP is already active keeps it.</p>
+{journey:2}
 <div id="recover" class="checkout">
-<div data-state="ask"><form id="recover-form" class="form"><label for="recover-email">Purchase e-mail</label><input id="recover-email" name="email" type="email" autocomplete="email" required maxlength="254"><button class="btn" type="submit">{icon:undo}Send link</button></form><p class="note" id="recover-status" role="status"></p></div>
-<div data-state="confirm" hidden><div class="callout">{icon:key}<p><strong>Almost there.</strong> Click to make your new key. The old key stops activating new PCs; the PC where VIP is already active keeps working.</p></div><p><button class="btn btn-lg" id="recover-confirm" type="button">{icon:key}Make a new key</button></p><p class="note" id="confirm-status" role="status"></p></div>
-<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Done.</strong> This is your new key:</p></div>
-<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copy key</button></p><p class="note" id="copy-status" role="status"></p>
-<p>In Kairos, open <strong>Settings → Account</strong>, paste the key and click <strong>Activate</strong>. It is shown only once: keep it.</p></div>
-<noscript><p class="callout">{icon:lock}This page needs JavaScript.</p></noscript>
+<div data-state="ask">
+<form id="recover-form" class="form" novalidate><label for="recover-email">E-mail you paid with</label><input id="recover-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="recover-status"><button class="btn" type="submit">{icon:undo}Send me a link</button><p class="msg" id="recover-status" role="status" aria-live="polite"></p></form>
+<details id="receipt"><summary>No e-mail? Use your Paddle receipt</summary>
+<p>Use the e-mail you paid with and the transaction code (starts with txn_) from the receipt Paddle e-mailed you.</p>
+<form id="receipt-form" class="form" novalidate><label for="receipt-email">E-mail you paid with</label><input id="receipt-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="receipt-txn">Transaction code</label><input id="receipt-txn" name="transactionId" type="text" required maxlength="80" placeholder="txn_…" spellcheck="false" autocomplete="off" aria-describedby="receipt-status"><button class="btn" type="submit">{icon:key}Get a new key</button><p class="msg" id="receipt-status" role="status" aria-live="polite"></p></form>
+</details>
 </div>
-<details id="receipt"><summary>No e-mail? Use Paddle's receipt</summary>
-<p>Until e-mail sending is on, use the purchase e-mail and the transaction code (txn_…) from the receipt Paddle sent you.</p>
-<form id="receipt-form" class="form"><label for="receipt-email">Purchase e-mail</label><input id="receipt-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="receipt-txn">Transaction code</label><input id="receipt-txn" name="transactionId" type="text" required maxlength="80" placeholder="txn_…" spellcheck="false"><button class="btn" type="submit">Make a new key</button></form><p class="note" id="receipt-status" role="status"></p>
-</details>`,
+<div data-state="confirm" hidden><div class="callout">{icon:key}<p><strong>Almost there.</strong> Click to get your new key. The old key stops working on new PCs; a PC where VIP is already active keeps it.</p></div><div class="pay-row"><button class="btn btn-lg" id="recover-confirm" type="button">{icon:key}Get my new key</button><p class="msg" id="confirm-status" role="status" aria-live="polite"></p></div></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Done.</strong> This is your new key.</p></div>
+{slip}
+{open-kairos}</div>
+<noscript><p class="callout">{icon:lock}This page needs JavaScript.</p></noscript>
+</div>`,
     },
 
     invite: {
@@ -375,11 +413,12 @@ export default {
       title: 'Your Kairos VIP invite',
       description: 'A friend gave you a few days of Kairos VIP.',
       body: `<h1>Kairos VIP invite</h1>
+{journey:2|invite}
 <div id="invite" class="checkout">
-<div data-state="open" hidden><div class="callout">{icon:key}<p><strong>Someone gave you a few days of Kairos VIP.</strong> Click to see your key. This link works once: after that, only you have the key.</p></div><p><button class="btn btn-lg" id="invite-open" type="button">{icon:key}Show my key</button></p><p class="note" id="invite-status" role="status"></p></div>
-<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Here is your key</strong> (VIP <span id="invite-until"></span>):</p></div>
-<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copy key</button></p><p class="note" id="copy-status" role="status"></p>
-<p>In Kairos, open <strong>Settings → Account</strong>, paste the key and click <strong>Activate</strong>. It works on one PC and is shown only once: keep it. No Kairos yet? <a href="{page:download}">Download it</a>.</p></div>
+<div data-state="open" hidden><div class="callout">{icon:key}<p><strong>Someone gave you a few days of Kairos VIP.</strong> This link works once: the key is shown when you click, then only you have it.</p></div><div class="pay-row"><button class="btn btn-lg" id="invite-open" type="button">{icon:key}Show my key</button><p class="msg" id="invite-status" role="status" aria-live="polite"></p></div></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Your VIP key</strong>, valid <span id="invite-until"></span>.</p></div>
+{slip}
+{open-kairos}</div>
 <div data-state="gone" hidden><div class="callout">{icon:lock}<p id="invite-gone"></p></div></div>
 <noscript><p class="callout">{icon:lock}This page needs JavaScript.</p></noscript>
 </div>`,

@@ -25,6 +25,13 @@ export default {
     discordSoon: 'O convite do Discord será publicado aqui em breve.',
     discordJoin: 'Entrar no Discord',
     sandbox: 'Ambiente de teste (sandbox da Paddle): nenhum valor real é cobrado.',
+    journeyLabel: 'Como ter o Kairos VIP',
+    journeyInvite: '<strong>Abra</strong> seu convite',
+    journey: [
+      '<strong>Pague</strong> neste site',
+      '<strong>Copie</strong> sua chave',
+      '<strong>Cole</strong> no Kairos → Configurações (Settings) → Conta (Account)',
+    ],
     js: {
       latest: 'Versão {version} · Windows 10 e 11',
       formSoon: 'O formulário abre em breve. Enquanto isso, peça no Discord.',
@@ -33,25 +40,36 @@ export default {
       vote: 'Votar',
       voted: 'Votado',
       votes: 'votos',
-      checkoutOpening: 'Abrindo o pagamento…',
-      checkoutError:
-        'Não deu para abrir o pagamento. Confira sua conexão e tente de novo.',
-      checkoutUnavailable: 'As compras não estão disponíveis agora. Tente mais tarde.',
-      checkoutRenewUnknown: 'Não encontramos a licença para renovar. Você pode comprar uma nova.',
-      checkoutRevoked: 'Esta licença foi reembolsada e não pode ser renovada. Você pode comprar uma nova.',
-      checkoutBusy: 'Tentativas demais. Espere alguns minutos e tente de novo.',
-      checkoutSlow: 'A Paddle ainda não confirmou. Deixe esta página aberta ou volte a ela neste navegador mais tarde.',
+      checkoutOpening: 'Abrindo o checkout seguro…',
+      offline: 'Sem conexão com a internet. Verifique sua conexão e tente de novo.',
+      serverDown: 'Não foi possível falar com o servidor do Kairos. Se a sua internet está funcionando, o servidor pode estar fora do ar: tente de novo em alguns minutos.',
+      checkoutUnavailable: 'As compras estão fechadas agora e nada foi cobrado. Tente mais tarde ou pergunte no Discord.',
+      checkoutPaddle: 'A janela de pagamento não carregou. Desligue bloqueadores de anúncio ou de scripts nesta página e tente de novo.',
+      checkoutRenewUnknown: 'Não encontramos a licença para renovar. Você pode comprar uma chave nova.',
+      checkoutRevoked: 'Esta licença foi reembolsada e não pode ser renovada. Você pode comprar uma chave nova.',
+      busy: 'Tentativas demais desta conexão. Espere uma hora e tente de novo.',
+      checkoutSlow: 'A Paddle ainda não confirmou o pagamento. Deixe esta página aberta: sua chave aparece aqui assim que confirmar.',
+      checkoutRetrying: 'A conexão caiu durante a confirmação. Tentando de novo…',
       until: 'até {date}',
+      copy: 'Copiar chave',
       copied: 'Copiada!',
-      copyFailed: 'Selecione a chave e copie com Ctrl+C.',
-      recoverSent: 'Se esse e-mail comprou o Kairos VIP, um link chega em instantes. Ele vale 30 minutos e funciona uma vez. Confira também o spam.',
-      recoverBadEmail: 'Confira o e-mail digitado.',
-      recoverLinkGone: 'Este link expirou ou já foi usado. Peça outro abaixo.',
-      recoverNotFound: 'Não encontramos uma compra com esse e-mail e esse código.',
-      recoverByEmail: 'A recuperação agora é pelo link por e-mail, no formulário acima.',
-      recoverError: 'Não deu para falar com o servidor. Tente de novo em instantes.',
+      copyDone: 'Chave copiada. Agora cole no Kairos → Configurações (Settings) → Conta (Account).',
+      copyFailed: 'Não deu para copiar sozinho. Selecione a chave e aperte Ctrl+C.',
+      saved: 'Salva como kairos-vip-key.txt na sua pasta de downloads.',
+      txtTitle: 'Chave de licença Kairos VIP',
+      txtHow: 'Para ativar: abra o Kairos → Configurações (Settings) → Conta (Account), cole a chave em "Chave de licença" e clique em Ativar. Funciona em 1 PC por vez (1 troca a cada 30 dias).',
+      txtLost: 'Perdeu? Receba uma chave nova em {url} com o e-mail da compra.',
+      txtPrivate: 'Guarde este arquivo só para você: quem tiver a chave pode usar o seu VIP.',
+      recoverSending: 'Enviando…',
+      recoverSent: 'Se esse e-mail comprou o Kairos VIP, um link está a caminho. Ele funciona uma vez, por 30 minutos. Confira também o spam.',
+      recoverMailOff: 'O envio de e-mails ainda não está ligado, então nenhum link vai chegar. Use o recibo da Paddle logo abaixo.',
+      recoverTest: 'Modo de teste: nenhum e-mail é enviado. Se esse e-mail comprou o VIP, o link aparece na janela do servidor.',
+      recoverBadEmail: 'Esse e-mail parece incompleto. Confira e tente de novo.',
+      recoverBadTxn: 'O código da transação começa com txn_. Copie do e-mail de recibo da Paddle.',
+      recoverLinkGone: 'Este link expirou ou já foi usado (cada link funciona uma vez, por 30 minutos). Peça outro abaixo.',
+      recoverNotFound: 'Nenhuma compra tem esse e-mail e esse código de transação. Confira os dois no recibo da Paddle (o e-mail com que você pagou).',
+      recoverByEmail: 'A recuperação por e-mail está ligada: use o formulário de e-mail acima.',
       inviteGone: 'Este convite já foi aberto ou terminou. Peça um novo a quem enviou.',
-      inviteError: 'Não deu para falar com o servidor. Tente de novo em instantes.',
     },
   },
   nav: [
@@ -63,21 +81,49 @@ export default {
   footerNav: ['download', 'changelog', 'games', 'creators', 'contact', 'terms', 'privacy', 'refunds'],
 
   // The checkout page's middle part: one version without a Paddle token, one with.
-  checkoutClosed: `<div class="callout">{icon:lock}<p><strong>As compras ainda não estão abertas.</strong> Primeiro vem um beta com poucos jogadores; quando as vendas abrirem, o aviso sai no Discord. Nada é cobrado hoje.</p></div>
-<h2>Como vai funcionar</h2>
-<ol><li>Nesta página, clique em <strong>Continuar para o pagamento</strong> e pague pelo checkout seguro da Paddle.</li><li>Sua chave de licença aparece aqui assim que a Paddle confirmar (e chega por e-mail, quando o envio estiver ligado).</li><li>No Kairos, abra <strong>Configurações → Conta</strong>, cole a chave e clique em <strong>Ativar</strong>.</li></ol>`,
+  checkoutClosed: `{facts}
+<div class="callout">{icon:lock}<p><strong>As compras ainda não estão abertas.</strong> Primeiro vem um beta pequeno; quando as vendas abrirem, o aviso sai no Discord. Nada é cobrado hoje.</p></div>`,
   checkoutOpen: `{sandbox}<div id="checkout" class="checkout">
-<div data-state="start"><div class="callout">{icon:shield}<p><span data-mode="buy">Pague pelo checkout seguro da Paddle. Sua chave de licença aparece <strong>nesta página</strong> logo depois do pagamento; o valor final aparece no checkout antes de você confirmar.</span><span data-mode="renew" hidden><strong>Renovação:</strong> mais 12 meses para a sua licença atual. A chave continua a mesma; depois do pagamento, clique em <strong>Verificar agora</strong> no Kairos.</span></p></div><p><button class="btn btn-lg" id="pay" type="button">{icon:lock}Continuar para o pagamento</button></p><p class="note" id="pay-status" role="status"></p></div>
-<div data-state="waiting" hidden><div class="callout">{icon:refresh}<p><strong>Confirmando o pagamento…</strong> Normalmente leva alguns segundos. Não feche esta página.</p></div><p class="note" id="wait-status" role="status"></p></div>
-<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Pagamento confirmado. Obrigado!</strong> Esta é a sua chave de licença:</p></div>
-<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copiar chave</button></p><p class="note" id="copy-status" role="status"></p>
-<ol><li>No Kairos, abra <strong>Configurações → Conta</strong>.</li><li>Cole a chave em <strong>Chave de licença</strong> e clique em <strong>Ativar</strong>.</li></ol>
-<p class="note">Guarde a chave em um lugar seguro: ela funciona em 1 PC por vez. Perdeu? Use <a href="{page:recover}">Recuperar a chave</a> com o e-mail da compra.</p></div>
-<div data-state="renewed" hidden><div class="callout ok">{icon:check}<p><strong>Renovação confirmada. Obrigado!</strong> Seu VIP vai <span id="renewed-until"></span>. No Kairos, clique em <strong>Verificar agora</strong> em Configurações → Conta.</p></div></div>
-<div data-state="gone" hidden><div class="callout">{icon:key}<p><strong>Pagamento confirmado.</strong> A chave não pode mais ser mostrada aqui (já passou o prazo ou ela foi trocada). Peça uma chave nova em <a href="{page:recover}">Recuperar a chave</a> com o e-mail da compra.</p></div></div>
+<div data-state="start">
+<div data-mode="buy">{facts}</div>
+<div data-mode="renew" hidden><div class="callout">{icon:refresh}<p><strong>Renovação:</strong> mais 12 meses para a sua licença atual, somados ao fim dela (ou a partir de hoje, se já terminou). A chave continua a mesma; depois de pagar, clique em <strong>Verificar agora</strong> no Kairos → Configurações (Settings) → Conta (Account).</p></div></div>
+<div class="pay-row"><button class="btn btn-lg" id="pay" type="button">{icon:lock}Continuar para o pagamento</button><p class="msg" id="pay-status" role="status" aria-live="polite"></p></div>
+<p class="note">O checkout seguro da Paddle abre por cima desta página. Sua chave aparece <strong>aqui</strong> logo depois do pagamento.</p>
+</div>
+<div data-state="waiting" hidden><div class="callout">{icon:refresh}<p><strong>Confirmando o pagamento…</strong> Normalmente leva alguns segundos. Não feche esta página.</p></div><p class="msg" id="wait-status" role="status" aria-live="polite"></p></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Pagamento confirmado. Obrigado!</strong></p></div>
+{slip}
+{open-kairos}</div>
+<div data-state="renewed" hidden><div class="callout ok">{icon:check}<p><strong>Renovação confirmada. Obrigado!</strong> Seu VIP agora vai <span id="renewed-until"></span>. No Kairos, abra Configurações (Settings) → Conta (Account) e clique em <strong>Verificar agora</strong>.</p></div></div>
+<div data-state="gone" hidden><div class="callout">{icon:key}<p><strong>Pagamento confirmado.</strong> A chave não pode mais ser mostrada aqui (já foi mostrada em outra aba, passaram 7 dias ou ela foi trocada). Receba uma chave nova em <a href="{page:recover}">Recuperar a chave</a>.</p></div></div>
 <div data-state="failed" hidden><div class="callout">{icon:lock}<p><strong>O pagamento não foi concluído.</strong> Nada foi cobrado por este pedido.</p></div><p><button class="btn" id="pay-again" type="button">Tentar de novo</button></p></div>
 <noscript><p class="callout">{icon:lock}O pagamento precisa de JavaScript ligado nesta página.</p></noscript>
 </div>`,
+  // Shared by the buy, recover and invite pages ({facts}, {slip}, {open-kairos}).
+  facts: `<dl class="facts">
+<div><dt>{icon:card}Preço</dt><dd><strong>{price:standard}</strong> por 12 meses, em reais. Oferta de fundador: <strong>{price:founding}</strong> no primeiro ano, só para as {slots:foundingSlots} primeiras compras. O checkout mostra o valor final antes de você pagar.</dd></div>
+<div><dt>{icon:refresh}Renovação</dt><dd>Nunca automática. Pagamento único; quando terminar, você decide.</dd></div>
+<div><dt>{icon:pc}PCs</dt><dd>1 PC por vez. Trocar de PC: uma vez a cada 30 dias.</dd></div>
+<div><dt>{icon:undo}Reembolso</dt><dd>7 dias de arrependimento <span class="pending">PENDING REVIEW</span>. O reembolso desliga a chave.</dd></div>
+<div><dt>{icon:calendar}Quando terminar</dt><dd>Nada é apagado. As análises travam; as lutas capturadas com o VIP continuam abertas, com CSV.</dd></div>
+<div><dt>{icon:shield}Quem vende</dt><dd>A Paddle (Paddle.com) cuida da cobrança. O Kairos nunca vê o seu cartão.</dd></div>
+</dl>
+<div class="split">
+<div><h3>Grátis, para sempre</h3><ul class="ticks"><li>{icon:check}<span>O navegador inteiro: abas verticais, perfis, modo idle, mosaico</span></li><li>{icon:check}<span>Campos ensinados, avisos, regras e caçadas</span></li><li>{icon:check}<span>Captura de lutas e o resumo das últimas 20</span></li></ul></div>
+<div class="vip-side"><h3>O VIP adiciona</h3><ul class="ticks"><li>{icon:spark}<span>Relatórios completos com Veredito e medidas justas</span></li><li>{icon:spark}<span>Scout, adversários, Meu time e comparar lutas</span></li><li>{icon:spark}<span>Todas as lutas, não só as últimas 20, e exportar CSV</span></li></ul></div>
+</div>
+<p class="note">Leia os <a href="{page:terms}">termos</a>, a <a href="{page:privacy}">privacidade</a> e o <a href="{page:refunds}">reembolso</a> (rascunhos em revisão). O suporte é na comunidade do Discord.</p>`,
+  slip: `<div class="slip">
+<p class="slip-label" id="key-label">{icon:key}Sua chave de licença</p>
+<output id="vip-key" class="key" aria-labelledby="key-label"></output>
+<div class="slip-actions"><button class="btn" id="copy-key" type="button">Copiar chave</button><button class="btn ghost" id="save-key" type="button">{icon:download}Baixar como .txt</button></div>
+<p class="msg" id="copy-status" role="status" aria-live="polite"></p>
+</div>
+<div class="callout warn" data-mail="off">{icon:lock}<p><strong>Aparece só uma vez e não vai por e-mail.</strong> Copie ou baixe agora: fechar esta página perde a chave.</p></div>
+<div class="callout" data-mail="on" hidden>{icon:check}<p>Também mandamos a chave para o seu e-mail. Guarde mesmo assim: esta página mostra a chave só uma vez.</p></div>`,
+  openKairos: `<section class="open-kairos" aria-labelledby="open-kairos"><h2 id="open-kairos">Agora abra o Kairos</h2>
+<ol><li>No Kairos, clique em <strong>Configurações (Settings)</strong>, a engrenagem, e abra <strong>Conta (Account)</strong>.</li><li>Cole a chave em <strong>Chave de licença</strong> e clique em <strong>Ativar</strong>.</li></ol>
+<p class="note">Ainda não tem o Kairos? <a href="{page:download}">Baixe aqui</a>, grátis para Windows 10 e 11, e depois cole a chave.</p></section>`,
 
   pages: {
     index: {
@@ -335,21 +381,9 @@ export default {
       title: 'Comprar o Kairos VIP',
       description: 'Pagamento do Kairos VIP pela Paddle: 12 meses, pagamento único, sem renovação automática.',
       body: `<h1>Comprar o Kairos VIP</h1>
-<p class="lead">12 meses de VIP, pagamento único, pelo checkout da Paddle.</p>
-{checkout}
-<section class="summary-box" id="before">
-<h2>Antes de pagar</h2>
-<ul>
-<li><strong>Preço:</strong> {price:standard} por 12 meses. Oferta de fundador: {price:founding} pelos primeiros 12 meses, só para as {slots:foundingSlots} primeiras compras pagas (não é vitalícia). O checkout mostra o preço da sua compra antes de você confirmar.</li>
-<li><strong>Sem renovação automática.</strong> Pagamento único; renovar é uma nova compra, pelo preço publicado no dia.</li>
-<li><strong>1 PC por vez</strong>, com 1 troca a cada 30 dias.</li>
-<li><strong>Quando vence:</strong> as análises travam, nada é apagado; as lutas capturadas com o VIP ativo continuam abertas, com CSV.</li>
-<li><strong>Reembolso:</strong> 7 dias de direito de arrependimento <span class="pending">PENDING REVIEW</span>.</li>
-<li><strong>Suporte:</strong> só pela comunidade no Discord, sem prazo de resposta.</li>
-<li><strong>Quem vende:</strong> a Paddle (Paddle.com), revendedora responsável pela cobrança.</li>
-</ul>
-<p class="note">Leia também os <a href="{page:terms}">termos</a>, a <a href="{page:privacy}">privacidade</a> e o <a href="{page:refunds}">reembolso</a> (rascunhos em revisão).</p>
-</section>`,
+<p class="lead">12 meses de análises da Central de Batalhas, pagamento único, sem renovação automática.</p>
+<div data-mode="buy">{journey:1}</div>
+{checkout}`,
     },
 
     recover: {
@@ -358,19 +392,22 @@ export default {
       title: 'Recuperar a chave do Kairos VIP',
       description: 'Receba uma chave nova do Kairos VIP com o e-mail da compra.',
       body: `<h1>Recuperar a chave</h1>
-<p class="lead">Digite o e-mail usado na compra. Se ele comprou o Kairos VIP, você recebe um link que gera uma chave nova.</p>
+<p class="lead">Receba uma chave nova com o e-mail da compra. A chave antiga deixa de funcionar em PCs novos; o PC onde o VIP já está ativo continua com ele.</p>
+{journey:2}
 <div id="recover" class="checkout">
-<div data-state="ask"><form id="recover-form" class="form"><label for="recover-email">E-mail da compra</label><input id="recover-email" name="email" type="email" autocomplete="email" required maxlength="254"><button class="btn" type="submit">{icon:undo}Enviar link</button></form><p class="note" id="recover-status" role="status"></p></div>
-<div data-state="confirm" hidden><div class="callout">{icon:key}<p><strong>Quase lá.</strong> Clique para gerar sua chave nova. A chave antiga deixa de ativar novos PCs; o PC onde o VIP já está ativo continua funcionando.</p></div><p><button class="btn btn-lg" id="recover-confirm" type="button">{icon:key}Gerar chave nova</button></p><p class="note" id="confirm-status" role="status"></p></div>
-<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Pronto.</strong> Esta é a sua chave nova:</p></div>
-<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copiar chave</button></p><p class="note" id="copy-status" role="status"></p>
-<p>No Kairos, abra <strong>Configurações → Conta</strong>, cole a chave e clique em <strong>Ativar</strong>. Ela aparece só uma vez: guarde-a.</p></div>
-<noscript><p class="callout">{icon:lock}Esta página precisa de JavaScript.</p></noscript>
+<div data-state="ask">
+<form id="recover-form" class="form" novalidate><label for="recover-email">E-mail da compra</label><input id="recover-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="recover-status"><button class="btn" type="submit">{icon:undo}Enviar link</button><p class="msg" id="recover-status" role="status" aria-live="polite"></p></form>
+<details id="receipt"><summary>Sem e-mail? Use o recibo da Paddle</summary>
+<p>Use o e-mail da compra e o código da transação (começa com txn_) do recibo que a Paddle mandou por e-mail.</p>
+<form id="receipt-form" class="form" novalidate><label for="receipt-email">E-mail da compra</label><input id="receipt-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="receipt-txn">Código da transação</label><input id="receipt-txn" name="transactionId" type="text" required maxlength="80" placeholder="txn_…" spellcheck="false" autocomplete="off" aria-describedby="receipt-status"><button class="btn" type="submit">{icon:key}Receber chave nova</button><p class="msg" id="receipt-status" role="status" aria-live="polite"></p></form>
+</details>
 </div>
-<details id="receipt"><summary>Não recebeu o e-mail? Use o recibo da Paddle</summary>
-<p>Enquanto o envio de e-mails não estiver ligado, use o e-mail da compra e o código da transação (txn_…) do recibo que a Paddle mandou.</p>
-<form id="receipt-form" class="form"><label for="receipt-email">E-mail da compra</label><input id="receipt-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="receipt-txn">Código da transação</label><input id="receipt-txn" name="transactionId" type="text" required maxlength="80" placeholder="txn_…" spellcheck="false"><button class="btn" type="submit">Gerar chave nova</button></form><p class="note" id="receipt-status" role="status"></p>
-</details>`,
+<div data-state="confirm" hidden><div class="callout">{icon:key}<p><strong>Quase lá.</strong> Clique para receber sua chave nova. A chave antiga deixa de funcionar em PCs novos; o PC onde o VIP já está ativo continua com ele.</p></div><div class="pay-row"><button class="btn btn-lg" id="recover-confirm" type="button">{icon:key}Receber minha chave nova</button><p class="msg" id="confirm-status" role="status" aria-live="polite"></p></div></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Pronto.</strong> Esta é a sua chave nova.</p></div>
+{slip}
+{open-kairos}</div>
+<noscript><p class="callout">{icon:lock}Esta página precisa de JavaScript.</p></noscript>
+</div>`,
     },
 
     invite: {
@@ -379,11 +416,12 @@ export default {
       title: 'Seu convite Kairos VIP',
       description: 'Um amigo te deu alguns dias de Kairos VIP.',
       body: `<h1>Convite Kairos VIP</h1>
+{journey:2|invite}
 <div id="invite" class="checkout">
-<div data-state="open" hidden><div class="callout">{icon:key}<p><strong>Alguém te deu alguns dias de Kairos VIP.</strong> Clique para ver sua chave. Este link funciona uma vez: depois disso, só você tem a chave.</p></div><p><button class="btn btn-lg" id="invite-open" type="button">{icon:key}Mostrar minha chave</button></p><p class="note" id="invite-status" role="status"></p></div>
-<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Esta é a sua chave</strong> (VIP <span id="invite-until"></span>):</p></div>
-<p class="key-box"><output id="vip-key" class="key"></output><button class="btn" id="copy-key" type="button">Copiar chave</button></p><p class="note" id="copy-status" role="status"></p>
-<p>No Kairos, abra <strong>Configurações → Conta</strong>, cole a chave e clique em <strong>Ativar</strong>. Ela funciona em um PC e aparece só uma vez: guarde-a. Ainda não tem o Kairos? <a href="{page:download}">Baixe aqui</a>.</p></div>
+<div data-state="open" hidden><div class="callout">{icon:key}<p><strong>Alguém te deu alguns dias de Kairos VIP.</strong> Este link funciona uma vez: a chave aparece quando você clica, e depois só você a tem.</p></div><div class="pay-row"><button class="btn btn-lg" id="invite-open" type="button">{icon:key}Mostrar minha chave</button><p class="msg" id="invite-status" role="status" aria-live="polite"></p></div></div>
+<div data-state="key" hidden><div class="callout ok">{icon:check}<p><strong>Sua chave VIP</strong>, válida <span id="invite-until"></span>.</p></div>
+{slip}
+{open-kairos}</div>
 <div data-state="gone" hidden><div class="callout">{icon:lock}<p id="invite-gone"></p></div></div>
 <noscript><p class="callout">{icon:lock}Esta página precisa de JavaScript.</p></noscript>
 </div>`,
