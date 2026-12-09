@@ -1,10 +1,11 @@
 {
   "name": "Kairos",
-  "api": "https://kairos-api.kairos-browser.workers.dev",
+  "origin": "https://kairosbrowser.com",
+  "api": "https://api.kairosbrowser.com",
   "discord": "https://discord.gg/z8Nmn9Ffv8",
   "noindex": true,
   "releases": "brunofinattic-creator/kairos-releases",
-  "contactEmail": "kairosbrowser@gmail.com",
+  "contactEmail": "contato@kairosbrowser.com",
   "vip": {
     "standard": 49.9
   },

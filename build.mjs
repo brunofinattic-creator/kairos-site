@@ -26,6 +26,10 @@ if (api && !/^https:\/\/[^/]+$|^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(api
   problems.push(`api must be an https origin (or a local http one), not ${api}`)
 }
 
+// The site's absolute origin: canonical, hreflang and og:url need it.
+const origin = config.origin || ''
+if (!/^https:\/\/[^/]+$/.test(origin)) problems.push(`origin must be an https origin in site.config.json, not ${origin}`)
+
 // A live checkout must talk to a real https server, never a local test one.
 if (/^live_/.test(process.env.PADDLE_CLIENT_TOKEN || '') && !/^https:/.test(api)) {
   problems.push('a live Paddle token needs an https api (unset SITE_API)')
@@ -259,6 +263,9 @@ function page(content, other, slug) {
   const p = content.pages[slug]
   const s = content.strings
   const switchTo = english ? `../${other.pages[slug].file}` : `en/${other.pages[slug].file}`
+  const abs = (c) => `${origin}/${c === pt ? '' : 'en/'}${c.pages[slug].file}`.replace(/index\.html$/, '')
+  const selfUrl = abs(content)
+  const otherUrl = abs(other)
   const navLink = ([label, target]) =>
     `<a href="${fill(target, content, slug, assets)}">${escape(label)}</a>`
   const footLink = (id) =>
@@ -294,7 +301,10 @@ ${config.noindex || p.noindex ? '<meta name="robots" content="noindex, nofollow"
 <meta http-equiv="Content-Security-Policy" content="${escape(cspFor(slug === 'buy'))}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="${assets}icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="${other.lang}" href="${switchTo}">
+<link rel="canonical" href="${selfUrl}">
+<link rel="alternate" hreflang="${content.lang}" href="${selfUrl}">
+<link rel="alternate" hreflang="${other.lang}" href="${otherUrl}">
+<meta property="og:url" content="${selfUrl}">
 <link rel="preload" href="${assets}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${assets}fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets}style.css">
