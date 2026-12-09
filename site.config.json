@@ -8,7 +8,7 @@
     "standard": 49.9,
     "founding": 39.9,
     "foundingSlots": 100,
-    "foundingLeft": "X"
+    "foundingLeft": 100
   },
   "paddle": {
     "environment": "sandbox",
