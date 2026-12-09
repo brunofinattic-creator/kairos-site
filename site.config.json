@@ -3,5 +3,20 @@
   "api": "https://kairos-api.kairos-browser.workers.dev",
   "discord": "https://discord.gg/z8Nmn9Ffv8",
   "noindex": true,
-  "releases": "brunofinattic-creator/kairos-releases"
+  "releases": "brunofinattic-creator/kairos-releases",
+  "vip": {
+    "standard": 49.9,
+    "founding": 39.9,
+    "foundingSlots": 100,
+    "foundingLeft": "X"
+  },
+  "paddle": {
+    "environment": "sandbox",
+    "token": ""
+  },
+  "videos": {
+    "install": "",
+    "center": "",
+    "scout": ""
+  }
 }
